@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سامانه آزمون آنلاین</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Tahoma, 'Segoe UI', sans-serif; background: #f1f5f9; color: #1e293b; line-height: 1.7; min-height: 100vh; display: flex; flex-direction: column; }
+    header { background: #3730a3; color: #fff; padding: 14px 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    .container { max-width: 860px; width: 100%; margin: 0 auto; }
+    .header-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .brand { font-size: 18px; font-weight: bold; }
+    .nav-btns { display: flex; gap: 8px; }
+    button { font-family: inherit; cursor: pointer; border: none; border-radius: 10px; padding: 9px 16px; font-size: 13px; font-weight: bold; transition: 0.15s; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-white { background: #fff; color: #3730a3; }
+    .btn-indigo-light { background: #4f46e5; color: #fff; }
+    .btn-primary { background: #4338ca; color: #fff; width: 100%; padding: 12px; font-size: 15px; }
+    .btn-primary:hover { background: #3730a3; }
+    .btn-success { background: #059669; color: #fff; padding: 11px 22px; font-size: 14px; }
+    .btn-success:hover { background: #047857; }
+    .btn-dark { background: #334155; color: #fff; }
+    .btn-outline { background: #fff; color: #334155; border: 1px solid #cbd5e1; padding: 6px 12px; font-size: 12px; }
+    .btn-danger { background: #fee2e2; color: #b91c1c; padding: 5px 10px; font-size: 12px; }
+    main { padding: 20px 16px; flex: 1; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); margin-bottom: 16px; }
+    .card-narrow { max-width: 480px; margin: 0 auto; }
+    h2 { font-size: 17px; color: #1e293b; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #e2e8f0; }
+    h3 { font-size: 16px; color: #3730a3; margin-bottom: 12px; }
+    .field { margin-bottom: 14px; }
+    label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 5px; color: #334155; }
+    input[type="text"], input[type="password"], input[type="number"], select, textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-family: inherit; font-size: 14px; background: #fff;
+    }
+    input:focus, select:focus, textarea:focus { outline: 2px solid #6366f1; border-color: transparent; }
+    .hidden { display: none !important; }
+    .alert-error { background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; padding: 12px; border-radius: 12px; font-size: 13px; margin-bottom: 16px; }
+    .alert-info { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; padding: 10px 12px; border-radius: 10px; font-size: 12px; margin-bottom: 14px; }
+    .sticky-bar { position: sticky; top: 8px; z-index: 10; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; background: #fff; border: 1px solid #cbd5e1; }
+    .timer-box { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; padding: 6px 14px; border-radius: 10px; font-size: 18px; font-weight: bold; direction: ltr; }
+    .q-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+    .q-title { font-weight: bold; font-size: 14px; }
+    .badge { background: #f1f5f9; color: #475569; padding: 3px 10px; border-radius: 8px; font-size: 12px; white-space: nowrap; }
+    .badge-green { background: #d1fae5; color: #065f46; }
+    .badge-red { background: #fee2e2; color: #991b1b; }
+    .opt-label { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid #e2e8f0; border-radius: 10px; margin-bottom: 8px; cursor: pointer; font-weight: normal; }
+    .opt-label:hover { background: #f8fafc; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+    .builder-item { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+    .flex-between { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .flex-gap { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .exam-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding: 12px; border: 1px solid #e2e8f0; border-radius: 12px; background: #f8fafc; margin-bottom: 8px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: right; }
+    th, td { padding: 10px; border-bottom: 1px solid #e2e8f0; }
+    th { background: #f1f5f9; font-weight: bold; }
+    .center-box { text-align: center; padding: 30px 20px; }
+    .check-circle { width: 52px; height: 52px; border-radius: 50%; background: #d1fae5; color: #059669; font-size: 26px; font-weight: bold; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; }
+  </style>
+</head>
+<body>
+
+<script>
+  const SUPABASE_URL = "https://jcqoxcakhhdrfcexfdhh.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_zpMPH01FI_1WwRqmHuqJhg_chkGu50g";
+  const TEACHER_PASSWORD = "5879";
+</script>
+
+  <!-- هدر -->
+  <header>
+    <div class="container header-inner">
+      <div class="brand">سامانه آزمون آنلاین</div>
+      <div class="nav-btns">
+        <button onclick="switchMode('student')" id="btn-mode-student" class="btn-white">ورود دانش‌آموز</button>
+        <button onclick="switchMode('teacher')" id="btn-mode-teacher" class="btn-indigo-light">پنل استاد</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="config-warning" class="alert-error hidden">
+      خطا: مقادیر <b>SUPABASE_URL</b> و <b>SUPABASE_ANON_KEY</b> در ابتدای فایل index.html تنظیم نشده‌اند.
+    </div>
+    <div id="connection-status" class="alert-info">در حال اتصال به سرور آزمون...</div>
+
+    <!-- ================= بخش دانش‌آموز ================= -->
+    <section id="student-section">
+      <!-- فرم ورود دانش‌آموز -->
+      <div id="student-login-box" class="card card-narrow">
+        <h2>ورود به جلسه آزمون</h2>
+        <div class="field">
+          <label>انتخاب آزمون فعال</label>
+          <select id="student-exam-select"><option value="">در حال دریافت لیست آزمون‌ها...</option></select>
+        </div>
+        <div class="field">
+          <label>نام و نام خانوادگی</label>
+          <input type="text" id="student-name" placeholder="مثلاً: سارا محمدی" />
+        </div>
+        <div class="field">
+          <label>شماره دانش‌آموزی / کد ملی</label>
+          <input type="text" id="student-code" placeholder="مثلاً: 4021234" />
+        </div>
+        <button onclick="startExam()" id="btn-start-exam" class="btn-primary">شروع آزمون</button>
+      </div>
+
+      <!-- محیط برگزاری آزمون -->
+      <div id="exam-room-box" class="hidden">
+        <div class="card sticky-bar">
+          <div>
+            <div id="active-exam-title" style="font-weight:bold; color:#3730a3;"></div>
+            <div id="active-student-info" style="font-size:12px; color:#64748b;"></div>
+          </div>
+          <div class="timer-box" id="exam-timer">00:00</div>
+        </div>
+
+        <div id="questions-container"></div>
+
+        <div class="card" style="text-align:left;">
+          <button onclick="submitExam(false)" id="btn-submit-exam" class="btn-success">ثبت نهایی و ارسال پاسخ‌ها</button>
+        </div>
+      </div>
+
+      <!-- پیام پایان آزمون -->
+      <div id="exam-finished-box" class="card card-narrow center-box hidden">
+        <div class="check-circle">✓</div>
+        <h2 style="border:none;">پاسخ‌های شما با موفقیت ثبت شد</h2>
+        <p style="font-size:13px; color:#475569;">پاسخ‌های شما در سیستم ذخیره شد و برای تصحیح در اختیار استاد قرار گرفت. می‌توانید این صفحه را ببندید.</p>
+      </div>
+    </section>
+
+    <!-- ================= بخش استاد ================= -->
+    <section id="teacher-section" class="hidden">
+      <!-- لاگین استاد -->
+      <div id="teacher-login-box" class="card card-narrow">
+        <h2>ورود به پنل مدیریت استاد</h2>
+        <div class="field">
+          <input type="password" id="teacher-pass-input" placeholder="رمز عبور پنل استاد را وارد کنید" />
+        </div>
+        <button onclick="loginTeacher()" class="btn-primary">ورود</button>
+      </div>
+
+      <!-- داشبورد استاد -->
+      <div id="teacher-dashboard" class="hidden">
+        <div class="flex-gap" style="margin-bottom:16px;">
+          <button onclick="showTeacherTab('create')" id="tab-create" class="btn-indigo-light">+ ساخت آزمون جدید</button>
+          <button onclick="showTeacherTab('manage')" id="tab-manage" class="btn-outline">مدیریت آزمون‌ها و دریافت پاسخ‌ها</button>
+        </div>
+
+        <!-- تب ساخت آزمون -->
+        <div id="teacher-tab-create" class="card">
+          <h3>تعریف آزمون جدید</h3>
+          <div class="grid-2">
+            <div class="field">
+              <label>عنوان آزمون</label>
+              <input type="text" id="new-exam-title" placeholder="مثلاً: آزمون میان‌ترم مطالعات اجتماعی" />
+            </div>
+            <div class="field">
+              <label>مدت زمان (دقیقه)</label>
+              <input type="number" id="new-exam-duration" value="20" min="1" />
+            </div>
+          </div>
+          <div class="field">
+            <label>توضیحات کوتاه (اختیاری)</label>
+            <input type="text" id="new-exam-desc" placeholder="مثلاً: پاسخ سوالات تشریحی را دقیق و خلاصه بنویسید" />
+          </div>
+
+          <div style="border-top:1px solid #e2e8f0; padding-top:14px; margin-top:10px;">
+            <div class="flex-between" style="margin-bottom:12px;">
+              <strong>سوالات آزمون</strong>
+              <div class="flex-gap">
+                <button onclick="addQuestionField('mcq')" class="btn-outline">+ چهارگزینه‌ای</button>
+                <button onclick="addQuestionField('true_false')" class="btn-outline">+ صحیح / غلط</button>
+                <button onclick="addQuestionField('descriptive')" class="btn-outline">+ تشریحی</button>
+              </div>
+            </div>
+            <div id="builder-questions-list"></div>
+          </div>
+
+          <button onclick="saveNewExam()" id="btn-save-exam" class="btn-success" style="width:100%; margin-top:10px;">ذخیره و انتشار آزمون</button>
+        </div>
+
+        <!-- تب مدیریت و خروجی -->
+        <div id="teacher-tab-manage" class="hidden">
+          <div class="card">
+            <h3>لیست آزمون‌های شما</h3>
+            <div id="teacher-exams-list"></div>
+          </div>
+
+          <div id="submissions-panel" class="card hidden">
+            <div class="flex-between" style="border-bottom:1px solid #e2e8f0; padding-bottom:12px; margin-bottom:14px;">
+              <div>
+                <h3 id="selected-exam-heading" style="margin-bottom:2px;"></h3>
+                <div id="selected-exam-count" style="font-size:12px; color:#64748b;"></div>
+              </div>
+              <div class="flex-gap">
+                <button onclick="copyForGemini()" class="btn-indigo-light">کپی پاسخ‌ها برای تصحیح در جمینای</button>
+                <button onclick="exportCSV()" class="btn-dark">دانلود فایل اکسل (CSV)</button>
+              </div>
+            </div>
+            <div id="submissions-table-wrapper" class="table-wrap"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<script>
+  let currentExam = null;
+  let currentQuestions = [];
+  let timerInterval = null;
+  let loadedManageData = { exam: null, questions: [], submissions: [] };
+
+  function sbHeaders(extra = {}) {
+    const h = { "apikey": SUPABASE_ANON_KEY, "Content-Type": "application/json", ...extra };
+    if (SUPABASE_ANON_KEY.startsWith("eyJ")) {
+      h["Authorization"] = `Bearer ${SUPABASE_ANON_KEY}`;
+    }
+    return h;
+  }
+
+  async function sbFetch(path, options = {}) {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+      ...options,
+      headers: sbHeaders(options.headers || {})
+    });
+    if (!res.ok) {
+      const errText = await res.text();
+      throw new Error(errText || `HTTP ${res.status}`);
+    }
+    if (res.status === 204) return null;
+    const text = await res.text();
+    return text ? JSON.parse(text) : null;
+  }
+
+  window.onload = async () => {
+    const statusEl = document.getElementById("connection-status");
+    if (!SUPABASE_URL.startsWith("http") || !SUPABASE_ANON_KEY) {
+      document.getElementById("config-warning").classList.remove("hidden");
+      statusEl.classList.add("hidden");
+      return;
+    }
+    await loadActiveExamsForStudent();
+  };
+
+  function escapeHtml(text) {
+    if (!text) return "";
+    return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function normalizeFa(str) {
+    return String(str || "").replace(/ي/g, "ی").replace(/ك/g, "ک").trim();
+  }
+
+  function switchMode(mode) {
+    document.getElementById("student-section").classList.toggle("hidden", mode !== "student");
+    document.getElementById("teacher-section").classList.toggle("hidden", mode !== "teacher");
+    document.getElementById("btn-mode-student").className = mode === "student" ? "btn-white" : "btn-indigo-light";
+    document.getElementById("btn-mode-teacher").className = mode === "teacher" ? "btn-white" : "btn-indigo-light";
+  }
+
+  // ==================== منطق دانش‌آموز ====================
+  async function loadActiveExamsForStudent() {
+    const select = document.getElementById("student-exam-select");
+    const statusEl = document.getElementById("connection-status");
+    const urlParams = new URLSearchParams(window.location.search);
+    const presetExamId = urlParams.get("exam");
+
+    try {
+      const data = await sbFetch("exams?is_active=eq.true&order=created_at.desc");
+      statusEl.classList.add("hidden");
+      if (!data || data.length === 0) {
+        select.innerHTML = `<option value="">در حال حاضر آزمون فعالی وجود ندارد</option>`;
+        return;
+      }
+      select.innerHTML = data.map(ex => `<option value="${ex.id}" ${ex.id === presetExamId ? "selected" : ""}>${escapeHtml(ex.title)} (${ex.duration_minutes} دقیقه)</option>`).join("");
+    } catch (e) {
+      statusEl.className = "alert-error";
+      statusEl.innerText = "خطا در اتصال به دیتابیس: " + e.message;
+      select.innerHTML = `<option value="">خطا در بارگذاری آزمون‌ها</option>`;
+    }
+  }
+
+  async function startExam() {
+    const examId = document.getElementById("student-exam-select").value;
+    const studentName = document.getElementById("student-name").value.trim();
+    const studentCode = normalizeFa(document.getElementById("student-code").value);
+
+    if (!examId || !studentName || !studentCode) {
+      alert("لطفاً آزمون، نام کامل و شماره دانش‌آموزی را وارد کنید.");
+      return;
+    }
+
+    const btn = document.getElementById("btn-start-exam");
+    btn.disabled = true;
+    btn.innerText = "در حال بررسی...";
+
+    try {
+      const existing = await sbFetch(`submissions?select=id&exam_id=eq.${examId}&student_code=eq.${encodeURIComponent(studentCode)}`);
+      if (existing && existing.length > 0) {
+        alert("شما قبلاً با این کد دانش‌آموزی در این آزمون شرکت کرده‌اید.");
+        btn.disabled = false;
+        btn.innerText = "شروع آزمون";
+        return;
+      }
+
+      const exams = await sbFetch(`exams?id=eq.${examId}`);
+      const qData = await sbFetch(`questions?select=id,exam_id,type,question_text,options,points,order_index&exam_id=eq.${examId}&order=order_index.asc`);
+      const examData = exams && exams[0];
+
+      if (!examData || !examData.is_active || !qData) {
+        alert("این آزمون غیرفعال است یا سوالی ندارد.");
+        btn.disabled = false;
+        btn.innerText = "شروع آزمون";
+        return;
+      }
+
+      currentExam = examData;
+      currentQuestions = qData;
+
+      const storageKeyStart = `exam_start_${examId}_${studentCode}`;
+      const storageKeyAns = `exam_ans_${examId}_${studentCode}`;
+      let startTime = localStorage.getItem(storageKeyStart);
+      if (!startTime) {
+        startTime = Date.now().toString();
+        localStorage.setItem(storageKeyStart, startTime);
+      }
+      const savedAnswers = JSON.parse(localStorage.getItem(storageKeyAns) || "{}");
+
+      document.getElementById("student-login-box").classList.add("hidden");
+      document.getElementById("exam-room-box").classList.remove("hidden");
+      document.getElementById("active-exam-title").innerText = examData.title;
+      document.getElementById("active-student-info").innerText = `${studentName} | کد: ${studentCode}`;
+
+      renderQuestions(savedAnswers, storageKeyAns);
+      startTimer(parseInt(startTime, 10), examData.duration_minutes);
+    } catch (e) {
+      alert("خطا در شروع آزمون: " + e.message);
+      btn.disabled = false;
+      btn.innerText = "شروع آزمون";
+    }
+  }
+
+  function renderQuestions(savedAnswers, storageKeyAns) {
+    const container = document.getElementById("questions-container");
+    container.innerHTML = currentQuestions.map((q, idx) => {
+      const prevVal = savedAnswers[q.id] || "";
+      let inputHtml = "";
+
+      if (q.type === "mcq") {
+        inputHtml = (q.options || []).map(opt => `
+          <label class="opt-label">
+            <input type="radio" name="q_${q.id}" value="${escapeHtml(opt)}" ${prevVal === opt ? "checked" : ""} onchange="saveLocalAnswer('${storageKeyAns}', '${q.id}', this.value)" />
+            <span>${escapeHtml(opt)}</span>
+          </label>
+        `).join("");
+      } else if (q.type === "true_false") {
+        inputHtml = `
+          <div class="flex-gap">
+            <label class="opt-label" style="flex:1;">
+              <input type="radio" name="q_${q.id}" value="true" ${prevVal === "true" ? "checked" : ""} onchange="saveLocalAnswer('${storageKeyAns}', '${q.id}', 'true')" />
+              <span>صحیح</span>
+            </label>
+            <label class="opt-label" style="flex:1;">
+              <input type="radio" name="q_${q.id}" value="false" ${prevVal === "false" ? "checked" : ""} onchange="saveLocalAnswer('${storageKeyAns}', '${q.id}', 'false')" />
+              <span>غلط</span>
+            </label>
+          </div>
+        `;
+      } else {
+        inputHtml = `<textarea rows="3" placeholder="پاسخ تشریحی خود را اینجا بنویسید..." oninput="saveLocalAnswer('${storageKeyAns}', '${q.id}', this.value)">${escapeHtml(prevVal)}</textarea>`;
+      }
+
+      return `
+        <div class="card">
+          <div class="q-header">
+            <div class="q-title">${idx + 1}. ${escapeHtml(q.question_text)}</div>
+            <span class="badge">${q.points} نمره</span>
+          </div>
+          ${inputHtml}
+        </div>
+      `;
+    }).join("");
+  }
+
+  function saveLocalAnswer(key, qId, val) {
+    const current = JSON.parse(localStorage.getItem(key) || "{}");
+    current[qId] = val;
+    localStorage.setItem(key, JSON.stringify(current));
+  }
+
+  function startTimer(startTimeMs, durationMinutes) {
+    const endTimeMs = startTimeMs + durationMinutes * 60 * 1000;
+    const timerEl = document.getElementById("exam-timer");
+
+    function tick() {
+      const diffSec = Math.floor((endTimeMs - Date.now()) / 1000);
+      if (diffSec <= 0) {
+        clearInterval(timerInterval);
+        timerEl.innerText = "00:00";
+        submitExam(true);
+        return;
+      }
+      const m = String(Math.floor(diffSec / 60)).padStart(2, "0");
+      const s = String(diffSec % 60).padStart(2, "0");
+      timerEl.innerText = `${m}:${s}`;
+    }
+    tick();
+    timerInterval = setInterval(tick, 1000);
+  }
+
+  async function submitExam(isAuto) {
+    if (!isAuto && !confirm("آیا از ثبت نهایی و ارسال پاسخ‌های خود مطمئن هستید؟")) return;
+    clearInterval(timerInterval);
+
+    const btn = document.getElementById("btn-submit-exam");
+    btn.disabled = true;
+    btn.innerText = "در حال ثبت پاسخ‌ها...";
+
+    const studentName = document.getElementById("student-name").value.trim();
+    const studentCode = normalizeFa(document.getElementById("student-code").value);
+    const storageKeyStart = `exam_start_${currentExam.id}_${studentCode}`;
+    const storageKeyAns = `exam_ans_${currentExam.id}_${studentCode}`;
+    const answers = JSON.parse(localStorage.getItem(storageKeyAns) || "{}");
+
+    try {
+      const fullQuestions = await sbFetch(`questions?exam_id=eq.${currentExam.id}`);
+
+      let autoScore = 0;
+      let maxAutoScore = 0;
+      let maxTotalScore = 0;
+
+      (fullQuestions || []).forEach(q => {
+        const pts = Number(q.points) || 0;
+        maxTotalScore += pts;
+        if (q.type === "mcq" || q.type === "true_false") {
+          maxAutoScore += pts;
+          if (normalizeFa(answers[q.id]) === normalizeFa(q.correct_answer)) {
+            autoScore += pts;
+          }
+        }
+      });
+
+      await sbFetch("submissions", {
+        method: "POST",
+        headers: { "Prefer": "return=minimal" },
+        body: JSON.stringify({
+          exam_id: currentExam.id,
+          student_name: studentName,
+          student_code: studentCode,
+          answers: answers,
+          auto_score: autoScore,
+          max_auto_score: maxAutoScore,
+          max_total_score: maxTotalScore
+        })
+      });
+
+      localStorage.removeItem(storageKeyStart);
+      localStorage.removeItem(storageKeyAns);
+      document.getElementById("exam-room-box").classList.add("hidden");
+      document.getElementById("exam-finished-box").classList.remove("hidden");
+    } catch (e) {
+      alert("خطا در ثبت پاسخ: " + e.message);
+      btn.disabled = false;
+      btn.innerText = "ثبت نهایی و ارسال پاسخ‌ها";
+    }
+  }
+
+  // ==================== منطق استاد ====================
+  function loginTeacher() {
+    const pass = document.getElementById("teacher-pass-input").value;
+    if (pass !== TEACHER_PASSWORD) {
+      alert("رمز عبور اشتباه است.");
+      return;
+    }
+    document.getElementById("teacher-login-box").classList.add("hidden");
+    document.getElementById("teacher-dashboard").classList.remove("hidden");
+    if (document.getElementById("builder-questions-list").children.length === 0) {
+      addQuestionField("mcq");
+    }
+  }
+
+  function showTeacherTab(tab) {
+    document.getElementById("teacher-tab-create").classList.toggle("hidden", tab !== "create");
+    document.getElementById("teacher-tab-manage").classList.toggle("hidden", tab !== "manage");
+    document.getElementById("tab-create").className = tab === "create" ? "btn-indigo-light" : "btn-outline";
+    document.getElementById("tab-manage").className = tab === "manage" ? "btn-indigo-light" : "btn-outline";
+    if (tab === "manage") loadTeacherExams();
+  }
+
+  function addQuestionField(type) {
+    const list = document.getElementById("builder-questions-list");
+    const uid = "q_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+    const typeLabel = type === "mcq" ? "چهارگزینه‌ای" : type === "true_false" ? "صحیح و غلط" : "تشریحی";
+
+    let bodyHtml = "";
+    if (type === "mcq") {
+      bodyHtml = `
+        <div class="grid-2" style="margin-top:8px;">
+          ${[1,2,3,4].map(n => `
+            <div style="display:flex; align-items:center; gap:6px;">
+              <input type="radio" name="correct_${uid}" value="${n}" ${n === 1 ? "checked" : ""} />
+              <input type="text" class="q-opt-${n}" placeholder="گزینه ${n}" />
+            </div>
+          `).join("")}
+        </div>
+        <div style="font-size:11px; color:#64748b; margin-top:4px;">دایره کنار گزینه صحیح را انتخاب کنید.</div>
+      `;
+    } else if (type === "true_false") {
+      bodyHtml = `
+        <div class="flex-gap" style="margin-top:8px; font-size:13px;">
+          <label style="display:flex; align-items:center; gap:5px; margin:0;"><input type="radio" name="correct_${uid}" value="true" checked /> پاسخ صحیح: <b>صحیح</b></label>
+          <label style="display:flex; align-items:center; gap:5px; margin:0;"><input type="radio" name="correct_${uid}" value="false" /> پاسخ صحیح: <b>غلط</b></label>
+        </div>
+      `;
+    } else {
+      bodyHtml = `<textarea class="q-rubric" style="margin-top:8px; background:#fffbeb;" rows="2" placeholder="پاسخ نمونه و معیار تصحیح (برای هوش مصنوعی)..."></textarea>`;
+    }
+
+    const div = document.createElement("div");
+    div.className = "builder-item question-builder-item";
+    div.dataset.type = type;
+    div.dataset.uid = uid;
+    div.innerHTML = `
+      <div class="flex-between" style="margin-bottom:8px;">
+        <span class="badge">${typeLabel}</span>
+        <div class="flex-gap">
+          <span style="font-size:12px;">بارم:</span>
+          <input type="number" step="0.25" value="1" class="q-points" style="width:65px; padding:4px; text-align:center;" />
+          <button onclick="this.closest('.question-builder-item').remove()" class="btn-danger">حذف</button>
+        </div>
+      </div>
+      <input type="text" class="q-text" placeholder="صورت سوال را بنویسید..." />
+      ${bodyHtml}
+    `;
+    list.appendChild(div);
+  }
+
+  async function saveNewExam() {
+    const title = document.getElementById("new-exam-title").value.trim();
+    const duration = parseInt(document.getElementById("new-exam-duration").value, 10) || 20;
+    const desc = document.getElementById("new-exam-desc").value.trim();
+    const items = document.querySelectorAll(".question-builder-item");
+
+    if (!title || items.length === 0) {
+      alert("لطفاً عنوان آزمون و حداقل یک سوال وارد کنید.");
+      return;
+    }
+
+    const btn = document.getElementById("btn-save-exam");
+    btn.disabled = true;
+    btn.innerText = "در حال ذخیره...";
+
+    try {
+      const created = await sbFetch("exams", {
+        method: "POST",
+        headers: { "Prefer": "return=representation" },
+        body: JSON.stringify({ title, description: desc, duration_minutes: duration, is_active: true })
+      });
+      const examData = created[0];
+
+      const questionsPayload = [];
+      items.forEach((item, index) => {
+        const type = item.dataset.type;
+        const uid = item.dataset.uid;
+        const qText = item.querySelector(".q-text").value.trim();
+        const points = parseFloat(item.querySelector(".q-points").value) || 1;
+        let options = null;
+        let correctAnswer = "";
+
+        if (type === "mcq") {
+          options = [1,2,3,4].map(n => item.querySelector(`.q-opt-${n}`).value.trim());
+          const checkedNum = parseInt(item.querySelector(`input[name="correct_${uid}"]:checked`).value, 10);
+          correctAnswer = options[checkedNum - 1];
+        } else if (type === "true_false") {
+          correctAnswer = item.querySelector(`input[name="correct_${uid}"]:checked`).value;
+        } else {
+          correctAnswer = item.querySelector(".q-rubric").value.trim();
+        }
+
+        questionsPayload.push({
+          exam_id: examData.id,
+          type,
+          question_text: qText,
+          options,
+          correct_answer: correctAnswer,
+          points,
+          order_index: index
+        });
+      });
+
+      await sbFetch("questions", {
+        method: "POST",
+        headers: { "Prefer": "return=minimal" },
+        body: JSON.stringify(questionsPayload)
+      });
+
+      const directLink = `${window.location.origin}${window.location.pathname}?exam=${examData.id}`;
+      alert("آزمون با موفقیت ساخته شد! لینک مستقیم آزمون در حافظه کپی شد:\n" + directLink);
+      navigator.clipboard?.writeText(directLink);
+
+      document.getElementById("new-exam-title").value = "";
+      document.getElementById("builder-questions-list").innerHTML = "";
+      showTeacherTab("manage");
+    } catch (e) {
+      alert("خطا در ساخت آزمون: " + e.message);
+    } finally {
+      btn.disabled = false;
+      btn.innerText = "ذخیره و انتشار آزمون";
+    }
+  }
+
+  async function loadTeacherExams() {
+    const listEl = document.getElementById("teacher-exams-list");
+    listEl.innerHTML = "در حال بارگذاری...";
+    try {
+      const data = await sbFetch("exams?order=created_at.desc");
+      if (!data || data.length === 0) {
+        listEl.innerHTML = `<div style="font-size:13px; color:#64748b;">هنوز آزمونی نساخته‌اید.</div>`;
+        return;
+      }
+      listEl.innerHTML = data.map(ex => {
+        const link = `${window.location.origin}${window.location.pathname}?exam=${ex.id}`;
+        return `
+          <div class="exam-row">
+            <div>
+              <strong>${escapeHtml(ex.title)}</strong>
+              <span class="badge ${ex.is_active ? 'badge-green' : 'badge-red'}" style="margin-right:6px;">${ex.is_active ? 'فعال' : 'بسته'}</span>
+            </div>
+            <div class="flex-gap">
+              <button onclick="navigator.clipboard.writeText('${link}'); alert('لینک کپی شد')" class="btn-outline">کپی لینک</button>
+              <button onclick="toggleExamStatus('${ex.id}', ${!ex.is_active})" class="btn-outline">${ex.is_active ? 'بستن آزمون' : 'فعال‌سازی'}</button>
+              <button onclick="viewSubmissions('${ex.id}')" class="btn-indigo-light" style="padding:6px 12px; font-size:12px;">مشاهده پاسخ‌ها</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    } catch (e) {
+      listEl.innerHTML = `<div class="alert-error">${e.message}</div>`;
+    }
+  }
+
+  async function toggleExamStatus(examId, newStatus) {
+    await sbFetch(`exams?id=eq.${examId}`, {
+      method: "PATCH",
+      headers: { "Prefer": "return=minimal" },
+      body: JSON.stringify({ is_active: newStatus })
+    });
+    loadTeacherExams();
+    loadActiveExamsForStudent();
+  }
+
+  async function viewSubmissions(examId) {
+    const exams = await sbFetch(`exams?id=eq.${examId}`);
+    const questions = await sbFetch(`questions?exam_id=eq.${examId}&order=order_index.asc`);
+    const submissions = await sbFetch(`submissions?exam_id=eq.${examId}&order=submitted_at.asc`);
+    const exam = exams[0];
+
+    loadedManageData = { exam, questions: questions || [], submissions: submissions || [] };
+
+    const panel = document.getElementById("submissions-panel");
+    panel.classList.remove("hidden");
+    document.getElementById("selected-exam-heading").innerText = `نتایج: ${exam.title}`;
+    document.getElementById("selected-exam-count").innerText = `تعداد شرکت‌کنندگان: ${submissions.length} نفر`;
+
+    const descQuestions = questions.filter(q => q.type === "descriptive");
+    const wrapper = document.getElementById("submissions-table-wrapper");
+
+    if (submissions.length === 0) {
+      wrapper.innerHTML = `<div style="font-size:13px; color:#64748b;">هنوز دانش‌آموزی پاسخ ثبت نکرده است.</div>`;
+      return;
+    }
+
+    wrapper.innerHTML = `
+      <table>
+        <thead>
+          <tr>
+            <th>نام دانش‌آموز</th>
+            <th>کد</th>
+            <th>نمره تستی/صحیح‌غلط</th>
+            ${descQuestions.map((dq, i) => `<th>تشریحی ${i + 1} (${dq.points} نمره)</th>`).join("")}
+          </tr>
+        </thead>
+        <tbody>
+          ${submissions.map(sub => `
+            <tr>
+              <td><strong>${escapeHtml(sub.student_name)}</strong></td>
+              <td>${escapeHtml(sub.student_code)}</td>
+              <td style="color:#059669; font-weight:bold;">${sub.auto_score} از ${sub.max_auto_score}</td>
+              ${descQuestions.map(dq => `<td>${escapeHtml((sub.answers || {})[dq.id] || "—")}</td>`).join("")}
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    `;
+  }
+
+  function copyForGemini() {
+    const { exam, questions, submissions } = loadedManageData;
+    if (!submissions.length) { alert("پاسخی برای کپی وجود ندارد."); return; }
+    const descQuestions = questions.filter(q => q.type === "descriptive");
+
+    let text = `لطفاً پاسخ‌های تشریحی دانش‌آموزان زیر را بر اساس «پاسخ نمونه و بارم» هر سوال به صورت مفهومی تصحیح کن، نمره تشریحی را با نمره تستی/صحیح‌غلط جمع بزن و در نهایت یک جدول کامل قابل کپی در اکسل (شامل نام، کد دانش‌آموزی، نمره تستی، نمره تشریحی، نمره کل از ${submissions[0].max_total_score} و بازخورد کوتاه) تحویل بده:\n\n`;
+    text += `=== عنوان آزمون: ${exam.title} ===\n`;
+
+    if (descQuestions.length === 0) {
+      text += `(این آزمون سوال تشریحی ندارد)\n\n`;
+    } else {
+      text += `=== سوالات تشریحی و معیار تصحیح استاد ===\n`;
+      descQuestions.forEach((q, idx) => {
+        text += `سوال تشریحی ${idx + 1} (بارم: ${q.points} نمره): ${q.question_text}\n`;
+        text += `پاسخ نمونه استاد: ${q.correct_answer || "تعیین نشده"}\n\n`;
+      });
+    }
+
+    text += `=== پاسخ‌های دانش‌آموزان (${submissions.length} نفر) ===\n`;
+    submissions.forEach((sub, idx) => {
+      text += `${idx + 1}. نام: ${sub.student_name} | کد: ${sub.student_code} | نمره بخش تستی/صحیح‌غلط: ${sub.auto_score} از ${sub.max_auto_score}\n`;
+      descQuestions.forEach((q, qIdx) => {
+        const ans = ((sub.answers || {})[q.id] || "بدون پاسخ").replace(/\n/g, " ");
+        text += `   - پاسخ تشریحی ${qIdx + 1}: ${ans}\n`;
+      });
+      text += `\n`;
+    });
+
+    navigator.clipboard.writeText(text);
+    alert("تمام پاسخ‌ها و معیارهای تصحیح کپی شد! اکنون وارد چت جمینای شوید و Paste کنید.");
+  }
+
+  function exportCSV() {
+    const { exam, questions, submissions } = loadedManageData;
+    if (!submissions.length) return;
+    const descQuestions = questions.filter(q => q.type === "descriptive");
+
+    let csv = "\uFEFF";
+    const headers = ["نام دانش‌آموز", "کد دانش‌آموزی", "نمره تستی", "سقف نمره تستی", ...descQuestions.map((_, i) => `پاسخ تشریحی ${i + 1}`)];
+    csv += headers.join(",") + "\n";
+
+    submissions.forEach(sub => {
+      const row = [
+        `"${sub.student_name.replace(/"/g, '""')}"`,
+        `"${sub.student_code}"`,
+        sub.auto_score,
+        sub.max_auto_score,
+        ...descQuestions.map(q => `"${((sub.answers || {})[q.id] || "").replace(/"/g, '""').replace(/\n/g, ' ')}"`)
+      ];
+      csv += row.join(",") + "\n";
+    });
+
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${exam.title}_results.csv`;
+    a.click();
+  }
+</script>
+</body>
+</html>
