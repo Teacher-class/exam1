@@ -30,7 +30,8 @@
     .btn-danger { background: #fee2e2; color: #b91c1c; padding: 5px 10px; font-size: 12px; }
     main { padding: 20px 14px; flex: 1; }
     .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); margin-bottom: 16px; }
-    .card-narrow { max-width: 500px; margin: 0 auto; }
+    .card-narrow { max-width: 520px; margin: 0 auto; }
+    .card-intro { max-width: 660px; margin: 0 auto; }
     h2 { font-size: 17px; color: #1e293b; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #e2e8f0; }
     h3 { font-size: 15px; color: #312e81; margin-bottom: 12px; }
     .field { margin-bottom: 13px; }
@@ -105,6 +106,65 @@
       border-radius: 8px;
       border: 1px solid #a7f3d0;
     }
+    .intro-banner {
+      background: linear-gradient(135deg, #312e81 0%, #4338ca 100%);
+      color: #fff;
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+    .intro-student-pill {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .intro-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 600px) { .intro-stat-grid { grid-template-columns: 1fr; } }
+    .intro-stat-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .intro-rules-list {
+      list-style: none;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+    .intro-rules-list li {
+      padding: 4px 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .intro-wish-box {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: center;
+      font-weight: bold;
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
     .ans-snippet { font-size: 12px; color: #334155; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 5px 8px; margin-bottom: 4px; max-width: 260px; }
     .ltr { direction: ltr; display: inline-block; }
   </style>
@@ -133,6 +193,7 @@
 
     <!-- ================= ۱. بخش دانش‌آموز ================= -->
     <section id="student-section">
+      <!-- گام اول: انتخاب آزمون و وارد کردن مشخصات -->
       <div id="student-login-box" class="card card-narrow">
         <div class="flex-between" style="border-bottom:1px solid #e2e8f0; padding-bottom:10px; margin-bottom:14px;">
           <h2 style="border:none; margin:0; padding:0;">ورود به جلسه آزمون</h2>
@@ -156,10 +217,62 @@
           <label>شماره دانش‌آموزی / کد ملی</label>
           <input type="text" id="student-code" placeholder="مثلاً: 4021234" />
         </div>
-        <button onclick="startExam()" id="btn-start-exam" class="btn-primary">شروع آزمون</button>
+        <button onclick="prepareExamIntro()" id="btn-start-exam" class="btn-primary">ادامه و مشاهده مشخصات آزمون</button>
       </div>
 
-      <!-- اتاق آزمون -->
+      <!-- گام دوم: صفحه شروع و شناسنامه خودکار آزمون -->
+      <div id="exam-intro-box" class="card card-intro hidden">
+        <div class="intro-banner">
+          <div style="font-size:11px; opacity:0.85; margin-bottom:3px;">شناسنامه و دستورالعمل جلسه آزمون</div>
+          <div id="intro-exam-title" style="font-size:19px; font-weight:bold;"></div>
+          <div id="intro-teacher-row" class="hidden" style="font-size:13px; margin-top:4px; opacity:0.95;"></div>
+        </div>
+
+        <div class="intro-student-pill">
+          <div style="font-size:13px;">
+            مشخصات تو: <strong id="intro-student-name" style="color:#312e81;"></strong> | کد: <strong id="intro-student-code" class="ltr"></strong>
+          </div>
+          <button type="button" onclick="editStudentInfoFromIntro()" class="btn-outline">ویرایش مشخصات</button>
+        </div>
+
+        <div class="intro-stat-grid">
+          <div class="intro-stat-box">
+            <div style="font-size:11px; color:#64748b;">تعداد کل سوالات</div>
+            <div id="intro-total-questions" style="font-size:17px; font-weight:bold; color:#312e81;"></div>
+          </div>
+          <div class="intro-stat-box">
+            <div style="font-size:11px; color:#64748b;">بارم کل آزمون</div>
+            <div id="intro-total-points" style="font-size:17px; font-weight:bold; color:#059669;"></div>
+          </div>
+          <div class="intro-stat-box">
+            <div style="font-size:11px; color:#64748b;">زمان و تاریخ برگزاری</div>
+            <div id="intro-time-summary" style="font-size:13px; font-weight:bold; color:#92400e; margin-top:2px;"></div>
+          </div>
+        </div>
+
+        <!-- تفکیک خودکار سوالات به تستی و تشریحی و سایر -->
+        <div style="margin-bottom:14px;">
+          <div style="font-size:12px; font-weight:bold; color:#334155; margin-bottom:6px;">ترکیب سوالات این آزمون:</div>
+          <div id="intro-types-breakdown" class="flex-gap"></div>
+        </div>
+
+        <!-- توضیحات اختیاری دبیر -->
+        <div id="intro-teacher-desc-box" class="alert-info hidden" style="font-size:13px;"></div>
+
+        <!-- قوانین و نکات خودکار جلسه -->
+        <ul id="intro-rules-list" class="intro-rules-list"></ul>
+
+        <!-- پیام انگیزشی صمیمی با ضمیر دوم شخص مفرد -->
+        <div class="intro-wish-box">
+          نفس عمیق بکش و با آرامش شروع کن؛ مطمئنم از پسش برمیای، موفق باشی :)
+        </div>
+
+        <button type="button" onclick="confirmAndEnterExam()" id="btn-confirm-enter-exam" class="btn-success" style="width:100%; padding:13px; font-size:15px;">
+          آماده‌ام، شروع رسمی آزمون
+        </button>
+      </div>
+
+      <!-- گام سوم: اتاق آزمون -->
       <div id="exam-room-box" class="hidden">
         <div class="card sticky-bar">
           <div>
@@ -200,7 +313,7 @@
         </div>
       </div>
 
-      <!-- پایان آزمون -->
+      <!-- گام چهارم: پایان آزمون -->
       <div id="exam-finished-box" class="card card-narrow center-box hidden">
         <div class="check-circle">✓</div>
         <h2 style="border:none;">پاسخ‌های شما با موفقیت ثبت شد</h2>
@@ -313,6 +426,15 @@
             <div>
               <div style="font-size:13px; font-weight:bold; color:#1e293b;">نمایش سوالات با ترتیب تصادفی برای هر دانش‌آموز (با حفظ دسته‌بندی تیپ سوال)</div>
               <div style="font-size:11px; color:#64748b; font-weight:normal;">سوالات هم‌تیپ پشت سر هم نمایش داده می‌شوند (ابتدا تستی‌ها، سپس صحیح‌غلط‌ها، بعد تشریحی‌ها و...)، اما ترتیب سوالات درون هر بخش برای هر دانش‌آموز تصادفی خواهد بود.</div>
+            </div>
+          </label>
+
+          <!-- گزینه نمایش نام دبیر در صفحه شروع -->
+          <label class="check-card" for="new-exam-show-teacher">
+            <input type="checkbox" id="new-exam-show-teacher" />
+            <div>
+              <div style="font-size:13px; font-weight:bold; color:#1e293b;">نمایش نام دبیر طراح در صفحه شروع آزمون</div>
+              <div style="font-size:11px; color:#64748b; font-weight:normal;">در صورت فعال بودن این گزینه، نام شما به عنوان طراح آزمون در صفحه خوش‌آمدگویی و مشخصات آزمون به دانش‌آموز نمایش داده می‌شود.</div>
             </div>
           </label>
 
@@ -529,6 +651,8 @@
   // ==================== متغیرهای سراسری ====================
   let serverTimeOffsetMs = 0;
   let activeExamsCache = [];
+  let preparedExamSession = null;
+  let introCountdownInterval = null;
   let currentExam = null;
   let currentQuestions = [];
   let examPages = [];
@@ -738,6 +862,7 @@
   }
 
   function switchMode(mode) {
+    clearInterval(introCountdownInterval);
     document.getElementById("student-section").classList.toggle("hidden", mode !== "student");
     document.getElementById("teacher-section").classList.toggle("hidden", mode !== "teacher");
     document.getElementById("admin-section").classList.toggle("hidden", mode !== "admin");
@@ -747,7 +872,7 @@
     document.getElementById("btn-mode-admin").className = mode === "admin" ? "btn-tab-active" : "btn-tab-idle";
   }
 
-  // ==================== ۱. منطق دانش‌آموز + حالت‌های نمایش سوالات ====================
+  // ==================== ۱. منطق دانش‌آموز + صفحه شروع و شناسنامه آزمون ====================
   function groupQuestionsByType(rawQuestions) {
     const typeOrder = ["mcq", "true_false", "descriptive", "voice", "image"];
     const groups = {};
@@ -766,7 +891,6 @@
   function getOrderedQuestionsForStudent(exam, studentCode, rawQuestions) {
     const displayMode = exam.display_mode || "all_in_one";
 
-    // اگر حالت نمایش دسته‌بندی بر اساس تیپ سوال باشد، سوالات هم‌تیپ پشت سر هم چیده می‌شوند
     if (!exam.shuffle_questions) {
       if (displayMode === "by_type") {
         const grouped = groupQuestionsByType(rawQuestions);
@@ -903,11 +1027,11 @@
       }
       box.innerHTML = `تاریخ برگزاری: <b>${escapeHtml(ex.exam_date_shamsi || "")}</b> | ساعت <b>${escapeHtml(ex.start_time_str)}</b> تا <b>${escapeHtml(ex.end_time_str)}</b> (به وقت ایران)${stateText}`;
     } else {
-      box.innerHTML = `مدت زمان پاسخ‌گویی: <b>${ex.duration_minutes} دقیقه</b> از لحظه ورود شما به جلسه.`;
+      box.innerHTML = `مدت زمان پاسخ‌گویی: <b>${ex.duration_minutes} دقیقه</b> از لحظه شروع رسمی آزمون.`;
     }
   }
 
-  async function startExam() {
+  async function prepareExamIntro() {
     const examId = document.getElementById("student-exam-select").value;
     const studentName = document.getElementById("student-name").value.trim();
     const studentCode = normalizeFa(document.getElementById("student-code").value);
@@ -919,7 +1043,7 @@
 
     const btn = document.getElementById("btn-start-exam");
     btn.disabled = true;
-    btn.innerText = "در حال بررسی و دریافت سوالات...";
+    btn.innerText = "در حال دریافت مشخصات آزمون...";
 
     try {
       const [existing, exams, qData] = await Promise.all([
@@ -931,7 +1055,7 @@
       if (existing && existing.length > 0) {
         alert("شما قبلاً با این کد دانش‌آموزی در این آزمون شرکت کرده‌اید.");
         btn.disabled = false;
-        btn.innerText = "شروع آزمون";
+        btn.innerText = "ادامه و مشاهده مشخصات آزمون";
         return;
       }
 
@@ -939,64 +1063,213 @@
       if (!examData || !examData.is_active || !qData || qData.length === 0) {
         alert("این آزمون غیرفعال است یا هنوز سوالی برای آن ثبت نشده است.");
         btn.disabled = false;
-        btn.innerText = "شروع آزمون";
+        btn.innerText = "ادامه و مشاهده مشخصات آزمون";
         return;
       }
 
       const nowMs = getTrueNowMs();
-      let targetEndTimeMs = 0;
-
-      if (examData.schedule_type === "timed" && examData.start_at && examData.end_at) {
-        const startMs = new Date(examData.start_at).getTime();
+      if (examData.schedule_type === "timed" && examData.end_at) {
         const endMs = new Date(examData.end_at).getTime();
-
-        if (nowMs < startMs) {
-          const waitSec = Math.ceil((startMs - nowMs) / 1000);
-          alert(`این آزمون رأس ساعت ${examData.start_time_str} شروع می‌شود.\nزمان باقی‌مانده تا شروع آزمون: ${formatDurationCountdown(waitSec)}`);
-          btn.disabled = false;
-          btn.innerText = "شروع آزمون";
-          return;
-        }
         if (nowMs >= endMs) {
           alert(`مهلت شرکت در این آزمون در ساعت ${examData.end_time_str} به پایان رسیده است.`);
           btn.disabled = false;
-          btn.innerText = "شروع آزمون";
+          btn.innerText = "ادامه و مشاهده مشخصات آزمون";
           return;
         }
-        targetEndTimeMs = endMs;
-      } else {
-        const storageKeyStart = `exam_start_${examId}_${studentCode}`;
-        let startTime = localStorage.getItem(storageKeyStart);
-        if (!startTime) {
-          startTime = nowMs.toString();
-          localStorage.setItem(storageKeyStart, startTime);
-        }
-        targetEndTimeMs = parseInt(startTime, 10) + (examData.duration_minutes || 20) * 60 * 1000;
       }
 
-      currentExam = examData;
-      currentQuestions = getOrderedQuestionsForStudent(examData, studentCode, qData);
-      examPages = buildExamPagesForDisplayMode(examData, currentQuestions);
+      // دریافت نام دبیر فقط در صورتی که تیک نمایش نام دبیر فعال باشد
+      let teacherName = "";
+      if (examData.show_teacher_name && examData.teacher_id) {
+        try {
+          const tRows = await sbFetch(`teachers?select=name&id=eq.${examData.teacher_id}`);
+          if (tRows && tRows[0]) teacherName = tRows[0].name;
+        } catch (_) {}
+      }
 
-      const stepKey = `exam_step_${examId}_${studentCode}`;
-      const savedStep = parseInt(localStorage.getItem(stepKey) || "0", 10);
-      currentStepIndex = (!isNaN(savedStep) && savedStep >= 0 && savedStep < examPages.length) ? savedStep : 0;
+      preparedExamSession = {
+        exam: examData,
+        questions: qData,
+        teacherName,
+        studentName,
+        studentCode
+      };
 
-      const storageKeyAns = `exam_ans_${examId}_${studentCode}`;
-      studentAnswersMap = JSON.parse(localStorage.getItem(storageKeyAns) || "{}");
-
-      document.getElementById("student-login-box").classList.add("hidden");
-      document.getElementById("exam-room-box").classList.remove("hidden");
-      document.getElementById("active-exam-title").innerText = examData.title;
-      document.getElementById("active-student-info").innerText = `${studentName} | کد: ${studentCode}`;
-
-      renderCurrentExamStep();
-      startTimerToExactEnd(targetEndTimeMs);
+      renderExamIntroScreen();
     } catch (e) {
-      alert("خطا در شروع آزمون: " + e.message);
+      alert("خطا در دریافت اطلاعات آزمون: " + e.message);
+    } finally {
       btn.disabled = false;
-      btn.innerText = "شروع آزمون";
+      btn.innerText = "ادامه و مشاهده مشخصات آزمون";
     }
+  }
+
+  function renderExamIntroScreen() {
+    if (!preparedExamSession) return;
+    const { exam, questions, teacherName, studentName, studentCode } = preparedExamSession;
+
+    document.getElementById("student-login-box").classList.add("hidden");
+    document.getElementById("exam-intro-box").classList.remove("hidden");
+
+    document.getElementById("intro-exam-title").innerText = exam.title;
+    const teacherRow = document.getElementById("intro-teacher-row");
+    if (exam.show_teacher_name && teacherName) {
+      teacherRow.classList.remove("hidden");
+      teacherRow.innerText = `طراح آزمون: ${teacherName}`;
+    } else {
+      teacherRow.classList.add("hidden");
+    }
+
+    document.getElementById("intro-student-name").innerText = studentName;
+    document.getElementById("intro-student-code").innerText = studentCode;
+
+    // محاسبه خودکار تعداد کل، بارم کل و تفکیک تیپ سوالات
+    let totalPoints = 0;
+    const counts = { mcq: 0, true_false: 0, descriptive: 0, voice: 0, image: 0 };
+    questions.forEach(q => {
+      totalPoints += Number(q.points) || 0;
+      if (counts[q.type] !== undefined) counts[q.type]++;
+      else counts.descriptive++;
+    });
+    totalPoints = Math.round(totalPoints * 100) / 100;
+
+    document.getElementById("intro-total-questions").innerText = `${questions.length} سوال`;
+    document.getElementById("intro-total-points").innerText = `از ${totalPoints} نمره`;
+
+    if (exam.schedule_type === "timed" && exam.start_time_str && exam.end_time_str) {
+      document.getElementById("intro-time-summary").innerHTML = `${escapeHtml(exam.exam_date_shamsi || "")}<br>ساعت ${escapeHtml(exam.start_time_str)} تا ${escapeHtml(exam.end_time_str)}`;
+    } else {
+      document.getElementById("intro-time-summary").innerText = `${exam.duration_minutes} دقیقه از لحظه شروع`;
+    }
+
+    const breakdownContainer = document.getElementById("intro-types-breakdown");
+    const badges = [];
+    if (counts.mcq > 0) badges.push(`<span class="badge badge-blue" style="font-size:12px; padding:5px 11px;">چهارگزینه‌ای (تستی): ${counts.mcq} سوال</span>`);
+    if (counts.true_false > 0) badges.push(`<span class="badge badge-blue" style="font-size:12px; padding:5px 11px;">صحیح و غلط: ${counts.true_false} سوال</span>`);
+    if (counts.descriptive > 0) badges.push(`<span class="badge badge-amber" style="font-size:12px; padding:5px 11px;">تشریحی متنی: ${counts.descriptive} سوال</span>`);
+    if (counts.voice > 0) badges.push(`<span class="badge badge-amber" style="font-size:12px; padding:5px 11px;">پاسخ ویسی: ${counts.voice} سوال</span>`);
+    if (counts.image > 0) badges.push(`<span class="badge badge-green" style="font-size:12px; padding:5px 11px;">پاسخ تصویری: ${counts.image} سوال</span>`);
+    breakdownContainer.innerHTML = badges.join("");
+
+    // توضیحات دبیر
+    const descBox = document.getElementById("intro-teacher-desc-box");
+    if (exam.description && exam.description.trim()) {
+      descBox.classList.remove("hidden");
+      descBox.innerHTML = `<strong>توضیحات دبیر:</strong> ${escapeHtml(exam.description)}`;
+    } else {
+      descBox.classList.add("hidden");
+    }
+
+    // قوانین و راهنمای خودکار بر اساس تنظیمات آزمون
+    const rules = [];
+    const mode = exam.display_mode || "all_in_one";
+    if (mode === "all_in_one") {
+      rules.push("📄 تمام سوالات به صورت یکجا در یک صفحه نمایش داده می‌شوند و می‌توانی آزادانه بین آن‌ها جابه‌جا شوی.");
+    } else if (mode === "one_by_one") {
+      rules.push("➡️ سوالات به صورت تکی (هر سوال در یک صفحه) نمایش داده می‌شوند.");
+    } else if (mode === "by_type") {
+      rules.push("📑 سوالات بر اساس نوع (چهارگزینه‌ای، صحیح‌غلط، تشریحی و...) در بخش‌های مجزا قرار گرفته‌اند.");
+    }
+
+    if (mode !== "all_in_one" && exam.allow_back === false) {
+      rules.push(`<span style="color:#b91c1c; font-weight:bold;">⚠️ توجه مهم: امکان بازگشت به سوال یا بخش قبلی وجود ندارد؛ قبل از زدن دکمه «بعدی» از پاسخ خودت مطمئن شو.</span>`);
+    }
+
+    if (exam.shuffle_questions) {
+      rules.push("🔀 ترتیب نمایش سوالات درون هر بخش به صورت تصادفی چیده شده است.");
+    }
+
+    if (counts.voice > 0 || counts.image > 0) {
+      rules.push("🎙️ این آزمون سوال ویسی یا تصویری دارد؛ مطمئن شو دسترسی میکروفون یا دوربین مرورگرت باز است.");
+    }
+
+    rules.push("✅ پاسخ‌های انتخاب‌شده در حافظه مرورگر ذخیره می‌شوند، اما حتماً قبل از اتمام زمان دکمه «ثبت نهایی و ارسال پاسخ‌ها» را بزن.");
+
+    document.getElementById("intro-rules-list").innerHTML = rules.map(r => `<li><span>•</span><div>${r}</div></li>`).join("");
+
+    // مدیریت وضعیت دکمه شروع (اگر آزمون زمان‌بندی‌شده هنوز شروع نشده باشد، شمارش معکوس زنده نشان می‌دهد)
+    clearInterval(introCountdownInterval);
+    const confirmBtn = document.getElementById("btn-confirm-enter-exam");
+    const existingStart = localStorage.getItem(`exam_start_${exam.id}_${studentCode}`);
+
+    if (exam.schedule_type === "timed" && exam.start_at) {
+      const startMs = new Date(exam.start_at).getTime();
+      const updateIntroButton = () => {
+        const diffSec = Math.ceil((startMs - getTrueNowMs()) / 1000);
+        if (diffSec > 0) {
+          confirmBtn.disabled = true;
+          confirmBtn.innerText = `شروع آزمون رأس ساعت ${exam.start_time_str} (${formatDurationCountdown(diffSec)} باقی‌مانده)`;
+        } else {
+          clearInterval(introCountdownInterval);
+          confirmBtn.disabled = false;
+          confirmBtn.innerText = "آماده‌ام، شروع رسمی آزمون";
+        }
+      };
+      updateIntroButton();
+      if (startMs > getTrueNowMs()) {
+        introCountdownInterval = setInterval(updateIntroButton, 1000);
+      }
+    } else {
+      confirmBtn.disabled = false;
+      confirmBtn.innerText = existingStart ? "ادامه جلسه آزمون" : "آماده‌ام، شروع رسمی آزمون";
+    }
+  }
+
+  function editStudentInfoFromIntro() {
+    clearInterval(introCountdownInterval);
+    document.getElementById("exam-intro-box").classList.add("hidden");
+    document.getElementById("student-login-box").classList.remove("hidden");
+  }
+
+  function confirmAndEnterExam() {
+    if (!preparedExamSession) return;
+    clearInterval(introCountdownInterval);
+
+    const { exam, questions, studentName, studentCode } = preparedExamSession;
+    const nowMs = getTrueNowMs();
+    let targetEndTimeMs = 0;
+
+    if (exam.schedule_type === "timed" && exam.start_at && exam.end_at) {
+      const startMs = new Date(exam.start_at).getTime();
+      const endMs = new Date(exam.end_at).getTime();
+      if (nowMs < startMs) {
+        alert(`هنوز زمان شروع آزمون نرسیده است (شروع رأس ساعت ${exam.start_time_str}).`);
+        return;
+      }
+      if (nowMs >= endMs) {
+        alert(`مهلت شرکت در این آزمون در ساعت ${exam.end_time_str} به پایان رسیده است.`);
+        return;
+      }
+      targetEndTimeMs = endMs;
+    } else {
+      const storageKeyStart = `exam_start_${exam.id}_${studentCode}`;
+      let startTime = localStorage.getItem(storageKeyStart);
+      if (!startTime) {
+        startTime = nowMs.toString();
+        localStorage.setItem(storageKeyStart, startTime);
+      }
+      targetEndTimeMs = parseInt(startTime, 10) + (exam.duration_minutes || 20) * 60 * 1000;
+    }
+
+    currentExam = exam;
+    currentQuestions = getOrderedQuestionsForStudent(exam, studentCode, questions);
+    examPages = buildExamPagesForDisplayMode(exam, currentQuestions);
+
+    const stepKey = `exam_step_${exam.id}_${studentCode}`;
+    const savedStep = parseInt(localStorage.getItem(stepKey) || "0", 10);
+    currentStepIndex = (!isNaN(savedStep) && savedStep >= 0 && savedStep < examPages.length) ? savedStep : 0;
+
+    const storageKeyAns = `exam_ans_${exam.id}_${studentCode}`;
+    studentAnswersMap = JSON.parse(localStorage.getItem(storageKeyAns) || "{}");
+
+    document.getElementById("exam-intro-box").classList.add("hidden");
+    document.getElementById("exam-room-box").classList.remove("hidden");
+    document.getElementById("active-exam-title").innerText = exam.title;
+    document.getElementById("active-student-info").innerText = `${studentName} | کد: ${studentCode}`;
+
+    renderCurrentExamStep();
+    startTimerToExactEnd(targetEndTimeMs);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function hasActiveVoiceRecording() {
@@ -1056,7 +1329,6 @@
       return;
     }
 
-    // حالت تک‌سوالی یا دسته‌بندی بر اساس تیپ سوال
     stepHeader.classList.remove("hidden");
     stepNavBar.classList.remove("hidden");
     allSubmitBar.classList.add("hidden");
@@ -1762,6 +2034,7 @@
     document.getElementById("new-exam-display-mode").value = "all_in_one";
     document.getElementById("new-exam-allow-back").checked = true;
     document.getElementById("new-exam-shuffle").checked = false;
+    document.getElementById("new-exam-show-teacher").checked = false;
     document.getElementById("new-exam-schedule-type").value = "timed";
     document.getElementById("new-exam-date").value = getTodayShamsiStr();
     document.getElementById("new-exam-start-time").value = "10:00";
@@ -1933,6 +2206,7 @@
     const displayMode = document.getElementById("new-exam-display-mode").value;
     const allowBack = document.getElementById("new-exam-allow-back").checked;
     const shuffleQuestions = document.getElementById("new-exam-shuffle").checked;
+    const showTeacherName = document.getElementById("new-exam-show-teacher").checked;
     const scheduleType = document.getElementById("new-exam-schedule-type").value;
     const items = document.querySelectorAll(".question-builder-item");
 
@@ -1982,6 +2256,7 @@
         display_mode: displayMode,
         allow_back: allowBack,
         shuffle_questions: shuffleQuestions,
+        show_teacher_name: showTeacherName,
         duration_minutes: duration,
         schedule_type: scheduleType,
         exam_date_shamsi: dateShamsi,
@@ -2115,6 +2390,7 @@
       document.getElementById("new-exam-display-mode").value = ex.display_mode || "all_in_one";
       document.getElementById("new-exam-allow-back").checked = ex.allow_back !== false;
       document.getElementById("new-exam-shuffle").checked = Boolean(ex.shuffle_questions);
+      document.getElementById("new-exam-show-teacher").checked = Boolean(ex.show_teacher_name);
       document.getElementById("new-exam-schedule-type").value = ex.schedule_type || "duration_only";
       document.getElementById("new-exam-date").value = ex.exam_date_shamsi || getTodayShamsiStr();
       document.getElementById("new-exam-start-time").value = ex.start_time_str || "10:00";
@@ -2398,7 +2674,6 @@
 
     let parsedEntries = [];
 
-    // ۱. استخراج بلوک JSON از پاسخ جمینای
     const jsonFenceMatch = rawText.match(/```(?:json)?\s*(\[[\s\S]*?\])\s*```/i);
     const jsonBracketMatch = jsonFenceMatch ? jsonFenceMatch[1] : (rawText.match(/(\[[\s\S]*\])/)?.[1] || "");
 
@@ -2411,7 +2686,6 @@
       } catch (_) {}
     }
 
-    // ۲. در صورت نبودن JSON، استخراج از جدول Markdown
     if (parsedEntries.length === 0) {
       parsedEntries = parseMarkdownTableScores(rawText);
     }
