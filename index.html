@@ -76,6 +76,32 @@
     .rec-box { background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 12px; padding: 12px; margin-top: 8px; }
     .import-panel { background: #eef2ff; border: 1px solid #a5b4fc; border-radius: 14px; padding: 14px; margin-bottom: 14px; }
     .clone-panel { background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+    .points-bar {
+      position: sticky;
+      bottom: 10px;
+      z-index: 20;
+      background: #ffffff;
+      border: 2px solid #6366f1;
+      border-radius: 14px;
+      padding: 11px 15px;
+      margin-top: 14px;
+      margin-bottom: 10px;
+      box-shadow: 0 6px 20px rgba(49, 46, 129, 0.14);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .points-total-num {
+      font-size: 19px;
+      font-weight: bold;
+      color: #059669;
+      background: #ecfdf5;
+      padding: 1px 10px;
+      border-radius: 8px;
+      border: 1px solid #a7f3d0;
+    }
     .ltr { direction: ltr; display: inline-block; }
   </style>
 </head>
@@ -293,6 +319,22 @@
             </div>
 
             <div id="builder-questions-list"></div>
+
+            <!-- نوار زنده محاسبه بارم و تعداد سوالات -->
+            <div id="points-tracker-bar" class="points-bar">
+              <div class="flex-gap">
+                <span style="font-size:13px; font-weight:bold; color:#312e81;">جمع بارم تا الان:</span>
+                <span id="live-total-points" class="points-total-num">0</span>
+                <span style="font-size:13px; font-weight:bold;">نمره</span>
+                <span id="live-questions-count" class="badge badge-blue">0 سوال</span>
+                <span id="live-breakdown" style="font-size:11px; color:#475569;"></span>
+              </div>
+              <div class="flex-gap">
+                <label for="target-exam-points" style="margin:0; font-size:12px; color:#334155;">سقف نمره مدنظر:</label>
+                <input type="number" id="target-exam-points" value="20" min="0" step="0.5" oninput="updateTotalPointsSummary()" onchange="updateTotalPointsSummary()" style="width:72px; padding:5px 8px; text-align:center; font-weight:bold;" />
+                <span id="live-target-status" class="badge badge-amber">20 نمره باقی‌مانده تا 20</span>
+              </div>
+            </div>
           </div>
 
           <button onclick="saveNewOrEditedExam()" id="btn-save-exam" class="btn-success" style="width:100%; margin-top:10px;">ذخیره و انتشار آزمون</button>
@@ -650,7 +692,6 @@
       }
     } catch (_) {}
 
-    // دسته‌بندی بر اساس تیپ سوال تا سوالات هم‌تیپ پشت سر هم بیایند
     const typeOrder = ["mcq", "true_false", "descriptive", "voice", "image"];
     const groups = {};
     rawQuestions.forEach(q => {
@@ -1099,7 +1140,63 @@
     }
   }
 
-  // ==================== ۲. منطق دبیران + ورود یکجا + داپلیکیت آزمون و سوال ====================
+  // ==================== ۲. منطق دبیران + محاسبه زنده بارم + داپلیکیت ====================
+  function updateTotalPointsSummary() {
+    const items = document.querySelectorAll("#builder-questions-list .question-builder-item");
+    let total = 0;
+    let autoPts = 0;
+    let manualPts = 0;
+
+    items.forEach(item => {
+      const val = parseFloat(toEnglishDigits(item.querySelector(".q-points").value));
+      const pts = isNaN(val) ? 0 : val;
+      total += pts;
+      const type = item.dataset.type;
+      if (type === "mcq" || type === "true_false") {
+        autoPts += pts;
+      } else {
+        manualPts += pts;
+      }
+    });
+
+    total = Math.round(total * 100) / 100;
+    autoPts = Math.round(autoPts * 100) / 100;
+    manualPts = Math.round(manualPts * 100) / 100;
+
+    const totalEl = document.getElementById("live-total-points");
+    const countEl = document.getElementById("live-questions-count");
+    const breakEl = document.getElementById("live-breakdown");
+    if (!totalEl) return;
+
+    totalEl.innerText = total;
+    countEl.innerText = `${items.length} سوال`;
+    breakEl.innerText = items.length > 0
+      ? `(تستی/صحیح‌غلط: ${autoPts} | تشریحی/سایر: ${manualPts})`
+      : "";
+
+    const targetInput = document.getElementById("target-exam-points");
+    const statusEl = document.getElementById("live-target-status");
+    const targetVal = parseFloat(toEnglishDigits(targetInput ? targetInput.value : ""));
+
+    if (isNaN(targetVal) || targetVal <= 0) {
+      statusEl.className = "badge";
+      statusEl.innerText = "بدون سقف مشخص";
+      return;
+    }
+
+    const diff = Math.round((targetVal - total) * 100) / 100;
+    if (diff === 0) {
+      statusEl.className = "badge badge-green";
+      statusEl.innerText = `✓ دقیقاً تکمیل شد (${total} از ${targetVal})`;
+    } else if (diff > 0) {
+      statusEl.className = "badge badge-amber";
+      statusEl.innerText = `${diff} نمره باقی‌مانده تا ${targetVal}`;
+    } else {
+      statusEl.className = "badge badge-red";
+      statusEl.innerText = `⚠️ ${Math.abs(diff)} نمره بیشتر از ${targetVal}`;
+    }
+  }
+
   async function loginTeacher() {
     const code = normalizeFa(document.getElementById("teacher-pass-input").value);
     if (!code) {
@@ -1118,7 +1215,6 @@
       }
       const teacher = rows[0];
 
-      // بررسی انقضای محدوده زمانی استفاده معلم
       if (isTeacherExpired(teacher)) {
         if (teacher.is_active) {
           sbFetch(`teachers?id=eq.${teacher.id}`, {
@@ -1237,6 +1333,7 @@
       }
 
       questions.forEach(q => addQuestionField(q.type, { ...q, id: null }));
+      updateTotalPointsSummary();
 
       document.getElementById("copy-from-exam-box").classList.add("hidden");
       alert(`${questions.length} سوال از آزمون انتخاب‌شده کپی و به فرم اضافه شد.`);
@@ -1418,6 +1515,7 @@
     }
 
     validQuestions.forEach(q => addQuestionField(q.type, q));
+    updateTotalPointsSummary();
 
     document.getElementById("bulk-import-textarea").value = "";
     document.getElementById("bulk-import-box").classList.add("hidden");
@@ -1438,6 +1536,7 @@
     document.getElementById("new-exam-start-time").value = "10:00";
     document.getElementById("new-exam-end-time").value = "10:45";
     document.getElementById("new-exam-duration").value = "20";
+    document.getElementById("target-exam-points").value = "20";
     document.getElementById("bulk-import-box").classList.add("hidden");
     document.getElementById("copy-from-exam-box").classList.add("hidden");
     toggleScheduleInputs();
@@ -1445,6 +1544,7 @@
     const list = document.getElementById("builder-questions-list");
     list.innerHTML = "";
     addQuestionField("mcq");
+    updateTotalPointsSummary();
   }
 
   function cancelEditExam() {
@@ -1514,7 +1614,7 @@
         <span class="badge badge-blue">${typeLabel}</span>
         <div class="flex-gap">
           <span style="font-size:12px;">بارم:</span>
-          <input type="number" step="0.25" value="${existingQ ? existingQ.points : 1}" class="q-points" style="width:65px; padding:4px; text-align:center;" />
+          <input type="number" step="0.25" min="0" value="${existingQ ? existingQ.points : 1}" oninput="updateTotalPointsSummary()" onchange="updateTotalPointsSummary()" class="q-points" style="width:65px; padding:4px; text-align:center;" />
           <button type="button" onclick="duplicateSingleQuestion(this)" class="btn-outline" style="padding:4px 9px;" title="تکثیر این سوال">کپی سوال</button>
           <button type="button" onclick="removeBuilderQuestion(this)" class="btn-danger">حذف</button>
         </div>
@@ -1536,6 +1636,7 @@
     } else {
       list.appendChild(div);
     }
+    updateTotalPointsSummary();
   }
 
   function duplicateSingleQuestion(btn) {
@@ -1574,6 +1675,7 @@
       deletedQuestionIds.push(item.dataset.qid);
     }
     item.remove();
+    updateTotalPointsSummary();
   }
 
   async function handleQuestionMediaUpload(input, uid) {
@@ -1787,6 +1889,7 @@
       (questions || []).forEach(q => {
         addQuestionField(q.type, isDuplicate ? { ...q, id: null } : q);
       });
+      updateTotalPointsSummary();
 
       showTeacherTab("create");
     } catch (e) {
@@ -2022,7 +2125,6 @@
       adminAllTeachers = teachers || [];
       adminAllExams = exams || [];
 
-      // همگام‌سازی خودکار وضعیت دبیرانی که تاریخ اعتبارشان تمام شده است
       const expiredToSuspend = adminAllTeachers.filter(t => t.is_active && isTeacherExpired(t));
       if (expiredToSuspend.length > 0) {
         expiredToSuspend.forEach(t => { t.is_active = false; });
