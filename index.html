@@ -8,7 +8,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: Tahoma, 'Segoe UI', sans-serif; background: #f1f5f9; color: #1e293b; line-height: 1.7; min-height: 100vh; display: flex; flex-direction: column; }
     header { background: #312e81; color: #fff; padding: 13px 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
-    .container { max-width: 960px; width: 100%; margin: 0 auto; }
+    .container { max-width: 980px; width: 100%; margin: 0 auto; }
     .header-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
     .brand { font-size: 17px; font-weight: bold; }
     .nav-btns { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -51,11 +51,15 @@
     .badge-green { background: #d1fae5; color: #065f46; }
     .badge-red { background: #fee2e2; color: #991b1b; }
     .badge-blue { background: #dbeafe; color: #1e40af; }
+    .badge-amber { background: #fef3c7; color: #92400e; }
     .opt-label { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid #e2e8f0; border-radius: 10px; margin-bottom: 8px; cursor: pointer; font-weight: normal; }
     .opt-label:hover { background: #f8fafc; }
+    .check-card { display: flex; align-items: flex-start; gap: 10px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 11px 14px; margin-bottom: 14px; cursor: pointer; }
+    .check-card input[type="checkbox"] { width: 18px; height: 18px; margin-top: 3px; accent-color: #4338ca; cursor: pointer; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
-    @media (max-width: 640px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+    .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 10px; }
+    @media (max-width: 720px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
     .builder-item { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
     .flex-between { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
     .flex-gap { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
@@ -169,6 +173,7 @@
           <div>
             <strong id="logged-teacher-name" style="color:#312e81;"></strong>
             <span id="logged-teacher-subject" class="badge badge-blue" style="margin-right:6px;"></span>
+            <span id="logged-teacher-expiry" class="badge badge-amber" style="margin-right:4px;"></span>
           </div>
           <button onclick="logoutTeacher()" class="btn-outline">خروج از حساب</button>
         </div>
@@ -232,6 +237,15 @@
             <input type="text" id="new-exam-desc" placeholder="مثلاً: پاسخ سوالات تشریحی و ویسی را با دقت ثبت کنید" />
           </div>
 
+          <!-- گزینه ترتیب تصادفی هوشمند -->
+          <label class="check-card" for="new-exam-shuffle">
+            <input type="checkbox" id="new-exam-shuffle" />
+            <div>
+              <div style="font-size:13px; font-weight:bold; color:#1e293b;">نمایش سوالات با ترتیب تصادفی برای هر دانش‌آموز (با حفظ دسته‌بندی تیپ سوال)</div>
+              <div style="font-size:11px; color:#64748b; font-weight:normal;">سوالات هم‌تیپ پشت سر هم نمایش داده می‌شوند (ابتدا تستی‌ها، سپس صحیح‌غلط‌ها، بعد تشریحی‌ها و...)، اما ترتیب سوالات درون هر بخش برای هر دانش‌آموز تصادفی خواهد بود.</div>
+            </div>
+          </label>
+
           <div style="border-top:1px solid #e2e8f0; padding-top:14px; margin-top:10px;">
             <div class="flex-between" style="margin-bottom:12px;">
               <strong>سوالات آزمون</strong>
@@ -267,7 +281,7 @@
             <div id="copy-from-exam-box" class="clone-panel hidden">
               <strong style="font-size:13px; color:#0f766e; display:block; margin-bottom:6px;">افزودن سوالات از آزمون‌های قبلی شما:</strong>
               <p style="font-size:12px; color:#334155; margin-bottom:8px;">
-                آزمون مبدا را انتخاب کنید تا تمام سوالات آن (همراه با گزینه‌ها، بارم و تصاویر ضمیمه) به این آزمون اضافه شوند و بتوانید در صورت نیاز ویرایششان کنید:
+                آزمون مبدا را انتخاب کنید تا تمام سوالات آن (همراه با گزینه‌ها، بارم و تصاویر ضمیمه) به این آزمون اضافه شوند:
               </p>
               <div class="flex-gap">
                 <select id="copy-source-exam-select" style="flex:1; min-width:220px;">
@@ -339,7 +353,7 @@
 
         <div class="card">
           <h3>+ تعریف دبیر / استاد جدید</h3>
-          <div class="grid-3">
+          <div class="grid-4">
             <div class="field" style="margin:0;">
               <label>نام و نام خانوادگی دبیر</label>
               <input type="text" id="admin-new-t-name" placeholder="مثلاً: استاد رضایی" />
@@ -355,6 +369,13 @@
                 <button onclick="generateRandomTeacherCode()" class="btn-outline" title="تولید کد تصادفی">تصادفی</button>
               </div>
             </div>
+            <div class="field" style="margin:0;">
+              <label>تاریخ انقضا (شمسی - اختیاری)</label>
+              <input type="text" id="admin-new-t-expires" class="ltr" style="text-align:center;" placeholder="1405/12/29" />
+            </div>
+          </div>
+          <div style="font-size:11px; color:#64748b; margin-top:6px;">
+            اگر تاریخ انقضا وارد کنید (مثلاً <b>1405/12/29</b>)، حساب دبیر پس از پایان آن روز به صورت خودکار <b>تعلیق</b> می‌شود و تمام آزمون‌ها و داده‌هایش محفوظ می‌ماند تا در صورت تمدید مجدداً فعال شود. برای دسترسی نامحدود، کادر تاریخ را خالی بگذارید.
           </div>
           <button onclick="createTeacherAccount()" class="btn-success" style="margin-top:12px;">افزودن دبیر و فعال‌سازی دسترسی</button>
         </div>
@@ -522,6 +543,11 @@
     return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
   }
 
+  function isTeacherExpired(teacher) {
+    if (!teacher || !teacher.expires_at) return false;
+    return getTrueNowMs() > new Date(teacher.expires_at).getTime();
+  }
+
   // ==================== فشرده‌سازی تصویر و آپلود استاندارد ====================
   async function compressImageFile(file, maxWidth = 1024, quality = 0.72) {
     return new Promise((resolve) => {
@@ -607,7 +633,53 @@
     document.getElementById("btn-mode-admin").className = mode === "admin" ? "btn-tab-active" : "btn-tab-idle";
   }
 
-  // ==================== ۱. منطق دانش‌آموز ====================
+  // ==================== ۱. منطق دانش‌آموز + تصادفی‌سازی درون هر تیپ سوال ====================
+  function getOrderedQuestionsForStudent(exam, studentCode, rawQuestions) {
+    if (!exam || !exam.shuffle_questions) {
+      return rawQuestions;
+    }
+    const orderKey = `exam_q_order_${exam.id}_${studentCode}`;
+    try {
+      const savedIds = JSON.parse(localStorage.getItem(orderKey) || "null");
+      if (Array.isArray(savedIds) && savedIds.length === rawQuestions.length) {
+        const qMap = new Map(rawQuestions.map(q => [q.id, q]));
+        const restored = savedIds.map(id => qMap.get(id)).filter(Boolean);
+        if (restored.length === rawQuestions.length) {
+          return restored;
+        }
+      }
+    } catch (_) {}
+
+    // دسته‌بندی بر اساس تیپ سوال تا سوالات هم‌تیپ پشت سر هم بیایند
+    const typeOrder = ["mcq", "true_false", "descriptive", "voice", "image"];
+    const groups = {};
+    rawQuestions.forEach(q => {
+      const t = q.type || "descriptive";
+      if (!groups[t]) groups[t] = [];
+      groups[t].push(q);
+    });
+
+    function shuffleWithinGroup(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    const finalOrdered = [];
+    const allTypes = [...typeOrder, ...Object.keys(groups).filter(t => !typeOrder.includes(t))];
+    allTypes.forEach(t => {
+      if (groups[t] && groups[t].length > 0) {
+        finalOrdered.push(...shuffleWithinGroup(groups[t]));
+      }
+    });
+
+    localStorage.setItem(orderKey, JSON.stringify(finalOrdered.map(q => q.id)));
+    return finalOrdered;
+  }
+
   async function loadActiveExamsForStudent(forceRefresh) {
     const select = document.getElementById("student-exam-select");
     const statusEl = document.getElementById("connection-status");
@@ -751,7 +823,7 @@
       }
 
       currentExam = examData;
-      currentQuestions = qData;
+      currentQuestions = getOrderedQuestionsForStudent(examData, studentCode, qData);
 
       const storageKeyAns = `exam_ans_${examId}_${studentCode}`;
       studentAnswersMap = JSON.parse(localStorage.getItem(storageKeyAns) || "{}");
@@ -981,6 +1053,7 @@
     const studentCode = normalizeFa(document.getElementById("student-code").value);
     const storageKeyStart = `exam_start_${currentExam.id}_${studentCode}`;
     const storageKeyAns = `exam_ans_${currentExam.id}_${studentCode}`;
+    const storageKeyOrder = `exam_q_order_${currentExam.id}_${studentCode}`;
 
     try {
       const fullQuestions = await sbFetch(`questions?exam_id=eq.${currentExam.id}`);
@@ -1016,6 +1089,7 @@
 
       localStorage.removeItem(storageKeyStart);
       localStorage.removeItem(storageKeyAns);
+      localStorage.removeItem(storageKeyOrder);
       document.getElementById("exam-room-box").classList.add("hidden");
       document.getElementById("exam-finished-box").classList.remove("hidden");
     } catch (e) {
@@ -1043,8 +1117,22 @@
         return;
       }
       const teacher = rows[0];
+
+      // بررسی انقضای محدوده زمانی استفاده معلم
+      if (isTeacherExpired(teacher)) {
+        if (teacher.is_active) {
+          sbFetch(`teachers?id=eq.${teacher.id}`, {
+            method: "PATCH",
+            headers: { "Prefer": "return=minimal" },
+            body: JSON.stringify({ is_active: false })
+          }).catch(() => {});
+        }
+        alert(`مهلت استفاده شما از سامانه در تاریخ ${teacher.expires_date_shamsi || ""} به پایان رسیده و حساب شما به حالت تعلیق درآمده است.\nتمام آزمون‌ها و اطلاعات شما محفوظ است؛ برای تمدید دسترسی با مدیر سامانه تماس بگیرید.`);
+        return;
+      }
+
       if (!teacher.is_active) {
-        alert("حساب کاربری شما توسط مدیر سامانه معلق شده است.");
+        alert("حساب کاربری شما توسط مدیر سامانه معلق شده است. اطلاعات شما محفوظ است و پس از رفع تعلیق دوباره قابل استفاده خواهد بود.");
         return;
       }
 
@@ -1053,6 +1141,14 @@
       document.getElementById("teacher-dashboard").classList.remove("hidden");
       document.getElementById("logged-teacher-name").innerText = `خوش آمدید، ${teacher.name}`;
       document.getElementById("logged-teacher-subject").innerText = teacher.subject || "دبیر";
+
+      const expBadge = document.getElementById("logged-teacher-expiry");
+      if (teacher.expires_date_shamsi) {
+        expBadge.classList.remove("hidden");
+        expBadge.innerText = `اعتبار تا: ${teacher.expires_date_shamsi}`;
+      } else {
+        expBadge.classList.add("hidden");
+      }
 
       resetExamBuilderForm();
       showTeacherTab("manage");
@@ -1140,7 +1236,6 @@
         existingItems[0].remove();
       }
 
-      // انتقال تمام سوالات به عنوان سوالات جدید (id: null)
       questions.forEach(q => addQuestionField(q.type, { ...q, id: null }));
 
       document.getElementById("copy-from-exam-box").classList.add("hidden");
@@ -1337,6 +1432,7 @@
     document.getElementById("btn-save-exam").innerText = "ذخیره و انتشار آزمون";
     document.getElementById("new-exam-title").value = "";
     document.getElementById("new-exam-desc").value = "";
+    document.getElementById("new-exam-shuffle").checked = false;
     document.getElementById("new-exam-schedule-type").value = "timed";
     document.getElementById("new-exam-date").value = getTodayShamsiStr();
     document.getElementById("new-exam-start-time").value = "10:00";
@@ -1500,6 +1596,7 @@
     if (!loggedTeacher) return;
     const title = document.getElementById("new-exam-title").value.trim();
     const desc = document.getElementById("new-exam-desc").value.trim();
+    const shuffleQuestions = document.getElementById("new-exam-shuffle").checked;
     const scheduleType = document.getElementById("new-exam-schedule-type").value;
     const items = document.querySelectorAll(".question-builder-item");
 
@@ -1546,6 +1643,7 @@
         teacher_id: loggedTeacher.id,
         title,
         description: desc,
+        shuffle_questions: shuffleQuestions,
         duration_minutes: duration,
         schedule_type: scheduleType,
         exam_date_shamsi: dateShamsi,
@@ -1676,6 +1774,7 @@
       }
 
       document.getElementById("new-exam-desc").value = ex.description || "";
+      document.getElementById("new-exam-shuffle").checked = Boolean(ex.shuffle_questions);
       document.getElementById("new-exam-schedule-type").value = ex.schedule_type || "duration_only";
       document.getElementById("new-exam-date").value = ex.exam_date_shamsi || getTodayShamsiStr();
       document.getElementById("new-exam-start-time").value = ex.start_time_str || "10:00";
@@ -1686,7 +1785,6 @@
       const list = document.getElementById("builder-questions-list");
       list.innerHTML = "";
       (questions || []).forEach(q => {
-        // در حالت داپلیکیت، شناسه سوال null می‌شود تا سوال جدید ساخته شود
         addQuestionField(q.type, isDuplicate ? { ...q, id: null } : q);
       });
 
@@ -1720,11 +1818,13 @@
         const timeInfo = ex.schedule_type === "timed" && ex.start_time_str
           ? `${escapeHtml(ex.exam_date_shamsi || "")} | ${ex.start_time_str} تا ${ex.end_time_str}`
           : `${ex.duration_minutes} دقیقه`;
+        const shuffleBadge = ex.shuffle_questions ? `<span class="badge badge-blue" style="margin-right:4px;">تصادفی‌سازی تیپ‌محور</span>` : "";
         return `
           <div class="exam-row">
             <div>
               <strong>${escapeHtml(ex.title)}</strong>
               <span class="badge ${ex.is_active ? 'badge-green' : 'badge-red'}" style="margin-right:6px;">${ex.is_active ? 'فعال' : 'بسته'}</span>
+              ${shuffleBadge}
               <div style="font-size:11px; color:#64748b; margin-top:2px;">زمان‌بندی: ${timeInfo}</div>
             </div>
             <div class="flex-gap">
@@ -1893,7 +1993,7 @@
     a.click();
   }
 
-  // ==================== ۳. منطق پنل مدیریت کل (سازنده سامانه) ====================
+  // ==================== ۳. منطق پنل مدیریت کل + محدوده زمانی معلم ====================
   function loginSuperAdmin() {
     const pass = document.getElementById("admin-pass-input").value;
     if (pass !== MASTER_ADMIN_PASSWORD) {
@@ -1922,6 +2022,19 @@
       adminAllTeachers = teachers || [];
       adminAllExams = exams || [];
 
+      // همگام‌سازی خودکار وضعیت دبیرانی که تاریخ اعتبارشان تمام شده است
+      const expiredToSuspend = adminAllTeachers.filter(t => t.is_active && isTeacherExpired(t));
+      if (expiredToSuspend.length > 0) {
+        expiredToSuspend.forEach(t => { t.is_active = false; });
+        Promise.all(expiredToSuspend.map(t =>
+          sbFetch(`teachers?id=eq.${t.id}`, {
+            method: "PATCH",
+            headers: { "Prefer": "return=minimal" },
+            body: JSON.stringify({ is_active: false })
+          })
+        )).catch(() => {});
+      }
+
       document.getElementById("stat-teachers-count").innerText = adminAllTeachers.length;
       document.getElementById("stat-exams-count").innerText = adminAllExams.length;
       document.getElementById("stat-subs-count").innerText = (subs || []).length;
@@ -1937,25 +2050,86 @@
     const name = document.getElementById("admin-new-t-name").value.trim();
     const subject = document.getElementById("admin-new-t-subject").value.trim();
     const code = normalizeFa(document.getElementById("admin-new-t-code").value);
+    const expiresDateShamsi = toEnglishDigits(document.getElementById("admin-new-t-expires").value).trim();
 
     if (!name || !code) {
       alert("نام دبیر و کد ورود اختصاصی الزامی است.");
       return;
     }
 
+    let expiresAtIso = null;
+    if (expiresDateShamsi) {
+      expiresAtIso = buildIranIsoTimestamp(expiresDateShamsi, "23:59");
+      if (!expiresAtIso) {
+        alert("فرمت تاریخ انقضا صحیح نیست. مثال صحیح: 1405/12/29 (یا برای نامحدود خالی بگذارید)");
+        return;
+      }
+    }
+
     try {
       await sbFetch("teachers", {
         method: "POST",
         headers: { "Prefer": "return=minimal" },
-        body: JSON.stringify({ name, subject, access_code: code, is_active: true })
+        body: JSON.stringify({
+          name,
+          subject,
+          access_code: code,
+          is_active: true,
+          expires_date_shamsi: expiresDateShamsi || null,
+          expires_at: expiresAtIso
+        })
       });
-      alert(`دبیر «${name}» با کد ورود ${code} ثبت شد.`);
+      alert(`دبیر «${name}» با کد ورود ${code} ${expiresDateShamsi ? `و اعتبار تا ${expiresDateShamsi}` : "(نامحدود)"} ثبت شد.`);
       document.getElementById("admin-new-t-name").value = "";
       document.getElementById("admin-new-t-subject").value = "";
+      document.getElementById("admin-new-t-expires").value = "";
       generateRandomTeacherCode();
       loadSuperAdminData();
     } catch (e) {
       alert("خطا در ایجاد دبیر (ممکن است کد ورود تکراری باشد): " + e.message);
+    }
+  }
+
+  async function editTeacherExpiry(teacherId) {
+    const teacher = adminAllTeachers.find(t => t.id === teacherId);
+    if (!teacher) return;
+
+    const currentVal = teacher.expires_date_shamsi || "";
+    const input = prompt(
+      `تعیین یا تمدید تاریخ پایان اعتبار برای «${teacher.name}» (فرمت شمسی مثل 1406/03/31).\nاگر می‌خواهید دسترسی نامحدود باشد، کادر را خالی بگذارید و OK بزنید:`,
+      currentVal
+    );
+    if (input === null) return;
+
+    const cleanDate = toEnglishDigits(input).trim();
+    let expiresAtIso = null;
+
+    if (cleanDate) {
+      expiresAtIso = buildIranIsoTimestamp(cleanDate, "23:59");
+      if (!expiresAtIso) {
+        alert("فرمت تاریخ واردشده نامعتبر است. مثال: 1406/03/31");
+        return;
+      }
+    }
+
+    const shouldActivate = !cleanDate || (new Date(expiresAtIso).getTime() > getTrueNowMs());
+
+    try {
+      await sbFetch(`teachers?id=eq.${teacherId}`, {
+        method: "PATCH",
+        headers: { "Prefer": "return=minimal" },
+        body: JSON.stringify({
+          expires_date_shamsi: cleanDate || null,
+          expires_at: expiresAtIso,
+          is_active: shouldActivate
+        })
+      });
+      alert(shouldActivate
+        ? `محدوده زمانی «${teacher.name}» بروزرسانی شد و حساب او فعال است.`
+        : `تاریخ ثبت شد اما چون در گذشته است، حساب همچنان در حالت تعلیق باقی ماند.`);
+      loadSuperAdminData();
+    } catch (e) {
+      alert("خطا در بروزرسانی تاریخ اعتبار: " + e.message);
     }
   }
 
@@ -1973,6 +2147,7 @@
             <th>نام دبیر</th>
             <th>درس</th>
             <th>کد ورود</th>
+            <th>محدوده زمانی</th>
             <th>تعداد آزمون</th>
             <th>وضعیت</th>
             <th>عملیات مدیریت</th>
@@ -1981,18 +2156,32 @@
         <tbody>
           ${adminAllTeachers.map(t => {
             const examCount = adminAllExams.filter(ex => ex.teacher_id === t.id).length;
+            const expired = isTeacherExpired(t);
+            let statusBadge = `<span class="badge badge-green">فعال</span>`;
+            if (expired) {
+              statusBadge = `<span class="badge badge-red">معلق (پایان مهلت)</span>`;
+            } else if (!t.is_active) {
+              statusBadge = `<span class="badge badge-red">معلق دستی</span>`;
+            }
+
+            const expiryLabel = t.expires_date_shamsi
+              ? `<span class="badge ${expired ? 'badge-red' : 'badge-amber'} ltr">تا ${escapeHtml(t.expires_date_shamsi)}</span>`
+              : `<span class="badge">نامحدود</span>`;
+
             return `
               <tr>
                 <td><strong>${escapeHtml(t.name)}</strong></td>
                 <td>${escapeHtml(t.subject || "—")}</td>
                 <td><span class="badge badge-blue ltr">${escapeHtml(t.access_code)}</span></td>
+                <td>${expiryLabel}</td>
                 <td>${examCount} آزمون</td>
-                <td><span class="badge ${t.is_active ? 'badge-green' : 'badge-red'}">${t.is_active ? 'فعال' : 'معلق'}</span></td>
+                <td>${statusBadge}</td>
                 <td>
                   <div class="flex-gap">
                     <button onclick="navigator.clipboard.writeText('${escapeHtml(t.access_code)}'); alert('کد ورود دبیر کپی شد')" class="btn-outline">کپی کد</button>
+                    <button onclick="editTeacherExpiry('${t.id}')" class="btn-teal">تمدید / تاریخ انقضا</button>
                     <button onclick="renderAdminExamsList('${t.id}')" class="btn-tab-idle" style="padding:5px 10px; font-size:12px;">بررسی آزمون‌ها</button>
-                    <button onclick="toggleTeacherSuspend('${t.id}', ${!t.is_active})" class="btn-warning">${t.is_active ? 'تعلیق' : 'رفع تعلیق'}</button>
+                    <button onclick="toggleTeacherSuspend('${t.id}', ${!t.is_active})" class="btn-warning">${t.is_active && !expired ? 'تعلیق' : 'رفع تعلیق'}</button>
                     <button onclick="deleteTeacherAccount('${t.id}', '${escapeHtml(t.name)}')" class="btn-danger">حذف</button>
                   </div>
                 </td>
@@ -2005,6 +2194,13 @@
   }
 
   async function toggleTeacherSuspend(teacherId, newStatus) {
+    const teacher = adminAllTeachers.find(t => t.id === teacherId);
+    if (newStatus && teacher && isTeacherExpired(teacher)) {
+      if (confirm(`مهلت این دبیر در تاریخ ${teacher.expires_date_shamsi} به پایان رسیده است. آیا مایلید تاریخ انقضای جدیدی برای تمدید وارد کنید؟`)) {
+        await editTeacherExpiry(teacherId);
+        return;
+      }
+    }
     await sbFetch(`teachers?id=eq.${teacherId}`, {
       method: "PATCH",
       headers: { "Prefer": "return=minimal" },
