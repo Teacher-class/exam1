@@ -3,120 +3,471 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>سامانه جامع آزمون آنلاین</title>
+  <title>سامانه آزمون آنلاین</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: Tahoma, 'Segoe UI', sans-serif; background: #f1f5f9; color: #1e293b; line-height: 1.7; min-height: 100vh; display: flex; flex-direction: column; }
-    header { background: #312e81; color: #fff; padding: 13px 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
-    .container { max-width: 1040px; width: 100%; margin: 0 auto; }
-    .header-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .brand { font-size: 17px; font-weight: bold; }
-    .nav-btns { display: flex; gap: 6px; flex-wrap: wrap; }
-    button { font-family: inherit; cursor: pointer; border: none; border-radius: 10px; padding: 8px 14px; font-size: 13px; font-weight: bold; transition: 0.15s; }
-    button:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn-tab-active { background: #fff; color: #312e81; }
-    .btn-tab-idle { background: #4338ca; color: #e0e7ff; }
-    .btn-tab-idle:hover { background: #4f46e5; color: #fff; }
-    .btn-primary { background: #4338ca; color: #fff; width: 100%; padding: 12px; font-size: 15px; }
-    .btn-primary:hover { background: #3730a3; }
-    .btn-success { background: #059669; color: #fff; padding: 11px 22px; font-size: 14px; }
-    .btn-success:hover { background: #047857; }
-    .btn-warning { background: #d97706; color: #fff; padding: 6px 12px; font-size: 12px; }
-    .btn-teal { background: #0d9488; color: #fff; padding: 6px 12px; font-size: 12px; }
-    .btn-teal:hover { background: #0f766e; }
-    .btn-dark { background: #334155; color: #fff; }
-    .btn-outline { background: #fff; color: #334155; border: 1px solid #cbd5e1; padding: 6px 12px; font-size: 12px; }
-    .btn-outline:hover { background: #f8fafc; }
-    .btn-danger { background: #fee2e2; color: #b91c1c; padding: 5px 10px; font-size: 12px; }
-    main { padding: 20px 14px; flex: 1; }
-    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); margin-bottom: 16px; }
-    .card-narrow { max-width: 520px; margin: 0 auto; }
-    .card-intro { max-width: 680px; margin: 0 auto; }
-    h2 { font-size: 17px; color: #1e293b; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #e2e8f0; }
-    h3 { font-size: 15px; color: #312e81; margin-bottom: 12px; }
-    .field { margin-bottom: 13px; }
-    label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 5px; color: #334155; }
-    input[type="text"], input[type="password"], input[type="number"], select, textarea {
-      width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-family: inherit; font-size: 14px; background: #fff;
+    :root {
+      --primary: #0D9488;
+      --primary-hover: #0F766E;
+      --primary-soft: #F0FDFA;
+      --primary-border: #99F6E4;
+      --primary-text: #115E59;
+      --bg-page: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-muted: #F1F5F9;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text-main: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --danger: #DC2626;
+      --danger-soft: #FEF2F2;
+      --amber: #D97706;
+      --amber-soft: #FFFBEB;
+      --radius-lg: 16px;
+      --radius-md: 11px;
+      --radius-sm: 8px;
     }
-    input:focus, select:focus, textarea:focus { outline: 2px solid #6366f1; border-color: transparent; }
-    .hidden { display: none !important; }
-    .alert-error { background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; padding: 12px; border-radius: 12px; font-size: 13px; margin-bottom: 14px; }
-    .alert-warn { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; padding: 12px; border-radius: 12px; font-size: 13px; margin-bottom: 14px; }
-    .alert-info { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; padding: 10px 12px; border-radius: 10px; font-size: 12px; margin-bottom: 14px; }
-    .sticky-bar { position: sticky; top: 8px; z-index: 10; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; background: #fff; border: 1px solid #cbd5e1; }
-    .timer-box { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; padding: 6px 14px; border-radius: 10px; font-size: 18px; font-weight: bold; direction: ltr; }
-    .q-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
-    .q-title { font-weight: bold; font-size: 14px; }
-    .badge { background: #f1f5f9; color: #475569; padding: 3px 10px; border-radius: 8px; font-size: 11px; white-space: nowrap; font-weight: bold; }
-    .badge-green { background: #d1fae5; color: #065f46; }
-    .badge-red { background: #fee2e2; color: #991b1b; }
-    .badge-blue { background: #dbeafe; color: #1e40af; }
-    .badge-amber { background: #fef3c7; color: #92400e; }
-    .opt-label { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid #e2e8f0; border-radius: 10px; margin-bottom: 8px; cursor: pointer; font-weight: normal; }
-    .opt-label:hover { background: #f8fafc; }
-    .check-card { display: flex; align-items: flex-start; gap: 10px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 11px 14px; margin-bottom: 12px; cursor: pointer; }
-    .check-card input[type="checkbox"] { width: 18px; height: 18px; margin-top: 3px; accent-color: #4338ca; cursor: pointer; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
-    .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 10px; }
-    @media (max-width: 720px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
-    .builder-item { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
-    .flex-between { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .flex-gap { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .exam-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding: 12px; border: 1px solid #e2e8f0; border-radius: 12px; background: #f8fafc; margin-bottom: 8px; }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: right; }
-    th, td { padding: 10px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
-    th { background: #f1f5f9; font-weight: bold; white-space: nowrap; }
-    .center-box { text-align: center; padding: 30px 20px; }
-    .check-circle { width: 52px; height: 52px; border-radius: 50%; background: #d1fae5; color: #059669; font-size: 26px; font-weight: bold; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; }
-    .stat-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; text-align: center; }
-    .stat-num { font-size: 22px; font-weight: bold; color: #312e81; }
-    .media-preview { max-width: 100%; max-height: 240px; border-radius: 10px; border: 1px solid #cbd5e1; margin-top: 8px; display: block; }
-    .rec-box { background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 12px; padding: 12px; margin-top: 8px; }
-    .import-panel { background: #eef2ff; border: 1px solid #a5b4fc; border-radius: 14px; padding: 14px; margin-bottom: 14px; }
-    .clone-panel { background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 14px; padding: 14px; margin-bottom: 14px; }
-    .grade-panel { background: #ecfdf5; border: 1px solid #6ee7b7; border-radius: 14px; padding: 14px; margin-bottom: 16px; }
-    .publish-bar { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 11px 14px; margin-bottom: 14px; }
-    .progress-track { width: 100%; height: 8px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin-top: 8px; }
-    .progress-fill { height: 100%; background: #4338ca; transition: width 0.25s ease; }
-    .points-bar {
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Vazirmatn', Tahoma, 'Segoe UI', sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.75;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* هدر مینیمال */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
       position: sticky;
-      bottom: 10px;
-      z-index: 20;
-      background: #ffffff;
-      border: 2px solid #6366f1;
-      border-radius: 14px;
-      padding: 11px 15px;
-      margin-top: 14px;
-      margin-bottom: 10px;
-      box-shadow: 0 6px 20px rgba(49, 46, 129, 0.14);
+      top: 0;
+      z-index: 30;
+    }
+    .container { max-width: 1000px; width: 100%; margin: 0 auto; }
+    .header-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+    .brand-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 0 4px var(--primary-soft);
+    }
+    .nav-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    /* دکمه‌ها */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-tab-active { background: var(--primary); color: #fff; }
+    .btn-tab-idle { background: var(--surface-muted); color: var(--text-secondary); }
+    .btn-tab-idle:hover { background: #E2E8F0; color: var(--text-main); }
+
+    .btn-primary, .btn-success {
+      background: var(--primary);
+      color: #fff;
+      padding: 11px 20px;
+      font-size: 14px;
+    }
+    .btn-primary { width: 100%; padding: 12px; font-size: 15px; }
+    .btn-primary:hover, .btn-success:hover { background: var(--primary-hover); }
+
+    .btn-teal-soft {
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      border: 1px solid var(--primary-border);
+      padding: 7px 13px;
+      font-size: 12.5px;
+    }
+    .btn-teal-soft:hover { background: #CCFBF1; }
+
+    .btn-warning { background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; padding: 6px 12px; font-size: 12px; }
+    .btn-warning:hover { background: #FDE68A; }
+
+    .btn-dark { background: #1E293B; color: #fff; padding: 8px 14px; font-size: 12.5px; }
+    .btn-dark:hover { background: #0F172A; }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-strong);
+      padding: 7px 12px;
+      font-size: 12.5px;
+    }
+    .btn-outline:hover { background: var(--surface-muted); color: var(--text-main); }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #FECACA;
+      padding: 6px 11px;
+      font-size: 12px;
+    }
+    .btn-danger:hover { background: #FEE2E2; }
+
+    main { padding: 22px 14px; flex: 1; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+      margin-bottom: 16px;
+    }
+    .card-narrow { max-width: 500px; margin: 0 auto; }
+    .card-intro { max-width: 680px; margin: 0 auto; }
+
+    h2 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    h3 { font-size: 15px; font-weight: 700; color: var(--text-main); margin-bottom: 12px; }
+
+    .field { margin-bottom: 14px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary); }
+
+    input[type="text"], input[type="password"], input[type="number"], select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 14px;
+      background: var(--surface);
+      color: var(--text-main);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14);
+    }
+
+    .hidden { display: none !important; }
+
+    .alert-error { background: var(--danger-soft); border: 1px solid #FECACA; color: #991B1B; padding: 12px 14px; border-radius: var(--radius-md); font-size: 13px; margin-bottom: 14px; }
+    .alert-warn { background: var(--amber-soft); border: 1px solid #FDE68A; color: #92400E; padding: 12px 14px; border-radius: var(--radius-md); font-size: 13px; margin-bottom: 14px; }
+    .alert-info { background: var(--primary-soft); border: 1px solid var(--primary-border); color: var(--primary-text); padding: 11px 14px; border-radius: var(--radius-md); font-size: 12.5px; margin-bottom: 14px; }
+
+    .sticky-bar {
+      position: sticky;
+      top: 64px;
+      z-index: 15;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border-strong);
+    }
+    .timer-box {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary-text);
+      padding: 5px 14px;
+      border-radius: var(--radius-md);
+      font-size: 18px;
+      font-weight: 800;
+      direction: ltr;
+    }
+
+    .q-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+    .q-title { font-weight: 700; font-size: 15px; color: var(--text-main); }
+
+    .badge {
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      white-space: nowrap;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .badge-green { background: #DCFCE7; color: #166534; }
+    .badge-red { background: #FEE2E2; color: #991B1B; }
+    .badge-teal { background: #CCFBF1; color: #115E59; }
+    .badge-amber { background: #FEF3C7; color: #92400E; }
+
+    /* کارت‌های لمسی گزینه‌ها */
+    .opt-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 9px;
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 14px;
+      background: var(--surface);
+      transition: all 0.15s ease;
+    }
+    .opt-label:hover { border-color: var(--primary-border); background: #F8FAFC; }
+    .opt-label:has(input:checked) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      font-weight: 700;
+    }
+    .opt-label input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* سوئیچ کشویی مدرن (Toggle) */
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .toggle-row:last-child { border-bottom: none; }
+    .switch-wrap { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
+    .switch-wrap input { opacity: 0; width: 0; height: 0; }
+    .switch-slider {
+      position: absolute;
+      inset: 0;
+      background: #CBD5E1;
+      border-radius: 99px;
+      transition: 0.2s;
+    }
+    .switch-slider::before {
+      content: "";
+      position: absolute;
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+    .switch-wrap input:checked + .switch-slider { background: var(--primary); }
+    .switch-wrap input:checked + .switch-slider::before { transform: translateX(20px); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 12px; }
+    @media (max-width: 720px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+
+    .builder-item {
+      background: var(--bg-page);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+    .flex-between { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .flex-gap { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    /* ردیف آزمون با منوی سه‌نقطه */
+    .exam-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+      margin-bottom: 10px;
+      position: relative;
+    }
+    .exam-row:hover { border-color: var(--border-strong); }
+
+    .menu-wrapper { position: relative; display: inline-block; }
+    .btn-dots {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-main);
+      font-size: 18px;
+      border-radius: 10px;
+    }
+    .btn-dots:hover { background: var(--surface-muted); }
+    .dropdown-menu {
+      position: absolute;
+      left: 0;
+      top: 40px;
+      min-width: 210px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+      padding: 6px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .dropdown-item {
+      width: 100%;
+      justify-content: flex-start;
+      background: transparent;
+      color: var(--text-main);
+      padding: 8px 11px;
+      font-size: 12.5px;
+      font-weight: 500;
+      border-radius: 8px;
+      text-align: right;
+    }
+    .dropdown-item:hover { background: var(--surface-muted); }
+    .dropdown-item.danger { color: var(--danger); }
+    .dropdown-item.danger:hover { background: var(--danger-soft); }
+
+    /* لیست یک‌خطی و ریسپانسیو کارنامه‌ها در پنل دبیر */
+    .sub-row-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      margin-bottom: 8px;
+      transition: border-color 0.15s;
+    }
+    .sub-row-card:hover { border-color: var(--primary); }
+    .sub-row-card.suspended {
+      background: #FFFBEB;
+      border-color: #FDE68A;
+      border-right: 4px solid var(--amber);
+    }
+
+    .center-box { text-align: center; padding: 32px 20px; }
+    .check-circle {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 26px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+    }
+
+    /* کارت‌های آمار فشرده (مناسب موبایل و دسکتاپ) */
+    .stats-compact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+    .stat-num { font-size: 19px; font-weight: 800; color: var(--primary); }
+    @media (max-width: 480px) {
+      .stat-num { font-size: 16px; }
+      .stat-label-sm { font-size: 10.5px !important; }
+    }
+
+    .media-preview { max-width: 100%; max-height: 240px; border-radius: 10px; border: 1px solid var(--border-strong); margin-top: 8px; display: block; }
+    .rec-box { background: var(--bg-page); border: 1.5px dashed var(--border-strong); border-radius: 12px; padding: 12px; margin-top: 8px; }
+    .import-panel { background: var(--primary-soft); border: 1px solid var(--primary-border); border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+    .clone-panel { background: var(--bg-page); border: 1px solid var(--border-strong); border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+    .grade-panel { background: var(--primary-soft); border: 1px solid var(--primary-border); border-radius: 14px; padding: 14px; margin-bottom: 16px; }
+    .publish-bar { background: var(--bg-page); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; }
+
+    .progress-track { width: 100%; height: 7px; background: var(--surface-muted); border-radius: 99px; overflow: hidden; margin-top: 8px; }
+    .progress-fill { height: 100%; background: var(--primary); transition: width 0.25s ease; }
+
+    .points-bar {
+      position: sticky;
+      bottom: 10px;
+      z-index: 20;
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-top: 14px;
+      margin-bottom: 10px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
     }
     .points-total-num {
-      font-size: 19px;
-      font-weight: bold;
-      color: #059669;
-      background: #ecfdf5;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary-text);
+      background: var(--primary-soft);
       padding: 1px 10px;
       border-radius: 8px;
-      border: 1px solid #a7f3d0;
+      border: 1px solid var(--primary-border);
     }
+
+    /* صفحه شروع آزمون */
     .intro-banner {
-      background: linear-gradient(135deg, #312e81 0%, #4338ca 100%);
+      background: linear-gradient(135deg, #0F766E 0%, #0D9488 100%);
       color: #fff;
       border-radius: 14px;
-      padding: 16px 18px;
+      padding: 18px;
       margin-bottom: 14px;
     }
     .intro-student-pill {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
       border-radius: 12px;
       padding: 10px 14px;
       margin-bottom: 14px;
@@ -134,16 +485,16 @@
     }
     @media (max-width: 600px) { .intro-stat-grid { grid-template-columns: 1fr; } }
     .intro-stat-box {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px;
       text-align: center;
     }
     .intro-rules-list {
       list-style: none;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px 14px;
       margin-bottom: 14px;
@@ -156,22 +507,33 @@
       gap: 8px;
     }
     .intro-wish-box {
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
-      color: #065f46;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary-text);
       border-radius: 12px;
       padding: 12px 14px;
       text-align: center;
-      font-weight: bold;
-      font-size: 14px;
+      font-weight: 700;
+      font-size: 13.5px;
       margin-bottom: 14px;
     }
+
+    /* کارت‌های کارنامه دانش‌آموز */
     .rc-card {
-      border: 1px solid #cbd5e1;
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--primary);
       border-radius: 14px;
       padding: 15px;
       margin-bottom: 12px;
-      background: #fff;
+      background: var(--surface);
+    }
+    .rc-card.rc-suspended {
+      border-right-color: var(--amber);
+      background: #FFFDF7;
+    }
+    .rc-card.rc-hidden {
+      border-right-color: #94A3B8;
+      background: var(--bg-page);
     }
     .rc-score-grid {
       display: grid;
@@ -181,21 +543,22 @@
     }
     @media (max-width: 680px) { .rc-score-grid { grid-template-columns: repeat(2, 1fr); } }
     .rc-mini-box {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
       border-radius: 10px;
       padding: 8px 10px;
       text-align: center;
     }
     .rc-feedback-box {
       margin-top: 10px;
-      background: #fffbeb;
-      border: 1px solid #fde68a;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
       border-radius: 10px;
       padding: 9px 12px;
       font-size: 13px;
-      color: #78350f;
+      color: var(--primary-text);
     }
+
     .sub-tabs-bar {
       display: flex;
       justify-content: center;
@@ -203,7 +566,66 @@
       margin-bottom: 16px;
       flex-wrap: wrap;
     }
-    .ans-snippet { font-size: 12px; color: #334155; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 5px 8px; margin-bottom: 4px; max-width: 260px; }
+
+    /* پنجره بازشونده (Modal) برای مشاهده و ویرایش کارنامه دانش‌آموز */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(2px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-card {
+      background: var(--surface);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 620px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+    }
+    .modal-ans-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    /* کارت‌های دبیران در پنل ادمین (جایگزین جدول شلوغ موبایل) */
+    .teacher-admin-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+      background: var(--surface);
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .footer-link {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 8px;
+      text-decoration: underline;
+    }
+    .footer-link:hover { color: var(--primary); background: none; }
+
     .ltr { direction: ltr; display: inline-block; }
   </style>
 </head>
@@ -217,11 +639,15 @@
 
   <header>
     <div class="container header-inner">
-      <div class="brand">سامانه آزمون آنلاین</div>
-      <div class="nav-btns">
-        <button onclick="switchMode('student')" id="btn-mode-student" class="btn-tab-active">پنل دانش‌آموز</button>
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>سامانه آزمون آنلاین</span>
+      </div>
+      <!-- دکمه‌های جابه‌جایی پنل فقط در حالت دبیر و مدیر نمایش داده می‌شوند تا فضای دانش‌آموز خلوت باشد -->
+      <div id="admin-nav-btns" class="nav-btns hidden">
+        <button onclick="switchMode('student')" id="btn-mode-student" class="btn-tab-idle">نمای دانش‌آموز</button>
         <button onclick="switchMode('teacher')" id="btn-mode-teacher" class="btn-tab-idle">پنل دبیران</button>
-        <button onclick="switchMode('admin')" id="btn-mode-admin" class="btn-tab-idle">مدیریت کل (سازنده)</button>
+        <button onclick="switchMode('admin')" id="btn-mode-admin" class="btn-tab-idle">مدیریت کل</button>
       </div>
     </div>
   </header>
@@ -229,19 +655,17 @@
   <main class="container">
     <div id="connection-status" class="alert-info hidden"></div>
 
-    <!-- ================= ۱. بخش دانش‌آموز ================= -->
+    <!-- ================= 1. بخش دانش‌آموز ================= -->
     <section id="student-section">
-      <!-- نوار انتخاب بین شرکت در آزمون و مشاهده کارنامه -->
       <div id="student-sub-tabs" class="sub-tabs-bar">
-        <button type="button" onclick="switchStudentSubTab('take')" id="btn-stu-tab-take" class="btn-tab-idle" style="padding:9px 18px;">📝 شرکت در آزمون</button>
+        <button type="button" onclick="switchStudentSubTab('take')" id="btn-stu-tab-take" class="btn-tab-active" style="padding:9px 18px;">📝 شرکت در آزمون</button>
         <button type="button" onclick="switchStudentSubTab('report')" id="btn-stu-tab-report" class="btn-outline" style="padding:9px 18px; font-size:13px;">📊 کارنامه و نمودار عملکرد من</button>
       </div>
 
-      <!-- ===== زیربخش ۱-الف: ورود و شرکت در آزمون ===== -->
+      <!-- ===== زیربخش 1-الف: ورود و شرکت در آزمون ===== -->
       <div id="student-take-exam-view">
-        <!-- گام اول: انتخاب آزمون و وارد کردن مشخصات -->
         <div id="student-login-box" class="card card-narrow">
-          <div class="flex-between" style="border-bottom:1px solid #e2e8f0; padding-bottom:10px; margin-bottom:14px;">
+          <div class="flex-between" style="border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:14px;">
             <h2 style="border:none; margin:0; padding:0;">ورود به جلسه آزمون</h2>
             <button onclick="loadActiveExamsForStudent(true)" class="btn-outline" title="بروزرسانی لیست">↻ بروزرسانی</button>
           </div>
@@ -266,75 +690,70 @@
           <button onclick="prepareExamIntro()" id="btn-start-exam" class="btn-primary">ادامه و مشاهده مشخصات آزمون</button>
         </div>
 
-        <!-- گام دوم: صفحه شروع و شناسنامه خودکار آزمون -->
+        <!-- صفحه شروع و شناسنامه خودکار آزمون -->
         <div id="exam-intro-box" class="card card-intro hidden">
           <div class="intro-banner">
-            <div style="font-size:11px; opacity:0.85; margin-bottom:3px;">شناسنامه و دستورالعمل جلسه آزمون</div>
-            <div id="intro-exam-title" style="font-size:19px; font-weight:bold;"></div>
+            <div style="font-size:11.5px; opacity:0.9; margin-bottom:3px;">شناسنامه و دستورالعمل جلسه آزمون</div>
+            <div id="intro-exam-title" style="font-size:19px; font-weight:800;"></div>
             <div id="intro-teacher-row" class="hidden" style="font-size:13px; margin-top:4px; opacity:0.95;"></div>
           </div>
 
           <div class="intro-student-pill">
             <div style="font-size:13px;">
-              مشخصات تو: <strong id="intro-student-name" style="color:#312e81;"></strong> | کد: <strong id="intro-student-code" class="ltr"></strong>
+              مشخصات تو: <strong id="intro-student-name" style="color:var(--primary-text);"></strong> | کد: <strong id="intro-student-code" class="ltr"></strong>
             </div>
             <button type="button" onclick="editStudentInfoFromIntro()" class="btn-outline">ویرایش مشخصات</button>
           </div>
 
           <div class="intro-stat-grid">
             <div class="intro-stat-box">
-              <div style="font-size:11px; color:#64748b;">تعداد کل سوالات</div>
-              <div id="intro-total-questions" style="font-size:17px; font-weight:bold; color:#312e81;"></div>
+              <div style="font-size:11.5px; color:var(--text-muted);">تعداد کل سوالات</div>
+              <div id="intro-total-questions" style="font-size:17px; font-weight:800; color:var(--text-main);"></div>
             </div>
             <div class="intro-stat-box">
-              <div style="font-size:11px; color:#64748b;">بارم کل آزمون</div>
-              <div id="intro-total-points" style="font-size:17px; font-weight:bold; color:#059669;"></div>
+              <div style="font-size:11.5px; color:var(--text-muted);">بارم کل آزمون</div>
+              <div id="intro-total-points" style="font-size:17px; font-weight:800; color:var(--primary);"></div>
             </div>
             <div class="intro-stat-box">
-              <div style="font-size:11px; color:#64748b;">زمان و تاریخ برگزاری</div>
-              <div id="intro-time-summary" style="font-size:13px; font-weight:bold; color:#92400e; margin-top:2px;"></div>
+              <div style="font-size:11.5px; color:var(--text-muted);">زمان و تاریخ برگزاری</div>
+              <div id="intro-time-summary" style="font-size:13px; font-weight:700; color:var(--text-main); margin-top:2px;"></div>
             </div>
           </div>
 
-          <!-- تفکیک خودکار سوالات به تستی و تشریحی و سایر -->
           <div style="margin-bottom:14px;">
-            <div style="font-size:12px; font-weight:bold; color:#334155; margin-bottom:6px;">ترکیب سوالات این آزمون:</div>
+            <div style="font-size:12.5px; font-weight:700; color:var(--text-secondary); margin-bottom:6px;">ترکیب سوالات این آزمون:</div>
             <div id="intro-types-breakdown" class="flex-gap"></div>
           </div>
 
-          <!-- توضیحات اختیاری دبیر -->
           <div id="intro-teacher-desc-box" class="alert-info hidden" style="font-size:13px;"></div>
 
-          <!-- قوانین و نکات خودکار جلسه -->
           <ul id="intro-rules-list" class="intro-rules-list"></ul>
 
-          <!-- پیام انگیزشی صمیمی با ضمیر دوم شخص مفرد -->
           <div class="intro-wish-box">
             نفس عمیق بکش و با آرامش شروع کن؛ مطمئنم از پسش برمیای، موفق باشی :)
           </div>
 
-          <button type="button" onclick="confirmAndEnterExam()" id="btn-confirm-enter-exam" class="btn-success" style="width:100%; padding:13px; font-size:15px;">
+          <button type="button" onclick="confirmAndEnterExam()" id="btn-confirm-enter-exam" class="btn-primary" style="padding:13px; font-size:15px;">
             آماده‌ام، شروع رسمی آزمون
           </button>
         </div>
 
-        <!-- گام سوم: اتاق آزمون -->
+        <!-- اتاق آزمون -->
         <div id="exam-room-box" class="hidden">
           <div class="card sticky-bar">
             <div>
-              <div id="active-exam-title" style="font-weight:bold; color:#312e81;"></div>
-              <div id="active-student-info" style="font-size:12px; color:#64748b;"></div>
+              <div id="active-exam-title" style="font-weight:800; color:var(--text-main);"></div>
+              <div id="active-student-info" style="font-size:12px; color:var(--text-muted);"></div>
             </div>
             <div style="text-align:center;">
-              <div style="font-size:10px; color:#64748b;">زمان باقی‌مانده</div>
+              <div style="font-size:10.5px; color:var(--text-muted);">زمان باقی‌مانده</div>
               <div class="timer-box" id="exam-timer">00:00</div>
             </div>
           </div>
 
-          <!-- نوار پیشرفت برای حالت تک‌سوالی یا بخش‌بندی‌شده -->
           <div id="exam-step-header" class="card hidden" style="padding:13px 16px;">
             <div class="flex-between">
-              <strong id="exam-step-label" style="font-size:13px; color:#312e81;"></strong>
+              <strong id="exam-step-label" style="font-size:13px; color:var(--primary-text);"></strong>
               <span id="exam-step-lock-badge" class="badge badge-amber hidden">بازگشت به مرحله قبل مجاز نیست</span>
             </div>
             <div class="progress-track">
@@ -344,35 +763,33 @@
 
           <div id="questions-container"></div>
 
-          <!-- دکمه‌های ناوبری در حالت تک‌سوالی یا بخش‌بندی‌شده -->
           <div id="exam-step-nav-bar" class="card flex-between hidden">
             <button type="button" onclick="goPrevExamStep()" id="btn-step-prev" class="btn-outline" style="padding:10px 18px; font-size:13px;">→ سوال / بخش قبلی</button>
             <div class="flex-gap" style="margin-right:auto;">
-              <button type="button" onclick="goNextExamStep()" id="btn-step-next" class="btn-tab-idle" style="padding:10px 22px; font-size:14px;">سوال / بخش بعدی ←</button>
+              <button type="button" onclick="goNextExamStep()" id="btn-step-next" class="btn-primary" style="width:auto; padding:10px 22px; font-size:14px;">سوال / بخش بعدی ←</button>
               <button type="button" onclick="submitExam(false)" id="btn-step-submit" class="btn-success hidden">ثبت نهایی و ارسال پاسخ‌ها</button>
             </div>
           </div>
 
-          <!-- دکمه ثبت نهایی در حالت نمایش یکجا -->
           <div id="exam-all-submit-bar" class="card" style="text-align:left;">
             <button onclick="submitExam(false)" id="btn-submit-exam" class="btn-success">ثبت نهایی و ارسال پاسخ‌ها</button>
           </div>
         </div>
 
-        <!-- گام چهارم: پایان آزمون -->
+        <!-- پایان آزمون -->
         <div id="exam-finished-box" class="card card-narrow center-box hidden">
           <div class="check-circle">✓</div>
           <h2 style="border:none;">پاسخ‌های شما با موفقیت ثبت شد</h2>
-          <p style="font-size:13px; color:#475569; margin-bottom:14px;">پاسخ‌های شما در سیستم ذخیره شد و در اختیار دبیر قرار گرفت. پس از انتشار کارنامه توسط دبیر، می‌توانی نمره و بازخوردت را ببینی.</p>
-          <button type="button" onclick="goToReportCardAfterExam()" class="btn-tab-idle" style="padding:10px 18px;">📊 مشاهده کارنامه من</button>
+          <p style="font-size:13px; color:var(--text-secondary); margin-bottom:16px;">پاسخ‌های شما در سیستم ذخیره شد و در اختیار دبیر قرار گرفت. پس از انتشار کارنامه توسط دبیر، می‌توانی نمره و بازخوردت را ببینی.</p>
+          <button type="button" onclick="goToReportCardAfterExam()" class="btn-primary" style="width:auto; padding:10px 22px;">📊 مشاهده کارنامه من</button>
         </div>
       </div>
 
-      <!-- ===== زیربخش ۱-ب: کارنامه و نمودار عملکرد دانش‌آموز ===== -->
+      <!-- ===== زیربخش 1-ب: کارنامه و نمودار عملکرد دانش‌آموز ===== -->
       <div id="student-report-view" class="hidden">
         <div id="student-report-login-box" class="card card-narrow">
           <h2>مشاهده کارنامه و نمودار پیشرفت</h2>
-          <p style="font-size:12px; color:#64748b; margin-bottom:12px;">نام و کد دانش‌آموزی / کد ملی خودت را دقیقاً همان‌طور که هنگام آزمون وارد کردی بنویس:</p>
+          <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:14px;">نام و کد دانش‌آموزی / کد ملی خودت را دقیقاً همان‌طور که هنگام آزمون وارد کردی بنویس:</p>
           <div class="field">
             <label>نام و نام خانوادگی</label>
             <input type="text" id="report-student-name" placeholder="مثلاً: سارا محمدی" />
@@ -385,10 +802,10 @@
         </div>
 
         <div id="student-report-dashboard" class="hidden">
-          <div class="card flex-between" style="background:#eef2ff; border-color:#c7d2fe; padding:12px 16px;">
+          <div class="card flex-between" style="padding:13px 16px;">
             <div>
-              <strong id="rc-header-name" style="color:#312e81; font-size:15px;"></strong>
-              <span id="rc-header-code" class="badge badge-blue ltr" style="margin-right:6px;"></span>
+              <strong id="rc-header-name" style="color:var(--text-main); font-size:15px;"></strong>
+              <span id="rc-header-code" class="badge badge-teal ltr" style="margin-right:6px;"></span>
             </div>
             <div class="flex-gap">
               <button type="button" onclick="loadStudentReportCards()" class="btn-outline">↻ بروزرسانی</button>
@@ -396,35 +813,32 @@
             </div>
           </div>
 
-          <!-- آمار کلی دانش‌آموز -->
-          <div class="grid-3" style="margin-bottom:16px;">
+          <div class="stats-compact-grid">
             <div class="stat-card">
               <div class="stat-num" id="rc-stat-count">0</div>
-              <div style="font-size:12px; color:#64748b;">آزمون‌های کارنامه‌دار</div>
+              <div class="stat-label-sm" style="font-size:11.5px; color:var(--text-muted);">آزمون‌های کارنامه‌دار</div>
             </div>
             <div class="stat-card">
-              <div class="stat-num" id="rc-stat-avg" style="color:#059669;">—</div>
-              <div style="font-size:12px; color:#64748b;">میانگین نمره (تراز از ۲۰)</div>
+              <div class="stat-num" id="rc-stat-avg">—</div>
+              <div class="stat-label-sm" style="font-size:11.5px; color:var(--text-muted);">میانگین (تراز از 20)</div>
             </div>
             <div class="stat-card">
-              <div class="stat-num" id="rc-stat-best" style="color:#4338ca;">—</div>
-              <div style="font-size:12px; color:#64748b;">بالاترین نمره (تراز از ۲۰)</div>
+              <div class="stat-num" id="rc-stat-best">—</div>
+              <div class="stat-label-sm" style="font-size:11.5px; color:var(--text-muted);">بالاترین (تراز از 20)</div>
             </div>
           </div>
 
-          <!-- نمودار روند عملکرد در مرورگر -->
           <div id="rc-chart-card" class="card hidden">
-            <div class="flex-between" style="margin-bottom:8px;">
-              <h3 style="margin:0;">📈 نمودار روند پیشرفت نمرات (تراز از ۲۰)</h3>
-              <div class="flex-gap" style="font-size:11px;">
-                <span style="display:inline-flex; align-items:center; gap:4px;"><span style="width:10px; height:10px; background:#4338ca; border-radius:3px; display:inline-block;"></span> نمره تو</span>
-                <span style="display:inline-flex; align-items:center; gap:4px;"><span style="width:10px; height:10px; background:#f59e0b; border-radius:50%; display:inline-block;"></span> میانگین کلاس</span>
+            <div class="flex-between" style="margin-bottom:10px;">
+              <h3 style="margin:0;">📈 روند پیشرفت نمرات (تراز از 20)</h3>
+              <div class="flex-gap" style="font-size:11.5px; color:var(--text-secondary);">
+                <span style="display:inline-flex; align-items:center; gap:5px;"><span style="width:10px; height:10px; background:var(--primary); border-radius:3px; display:inline-block;"></span> نمره تو</span>
+                <span style="display:inline-flex; align-items:center; gap:5px;"><span style="width:10px; height:10px; background:#F59E0B; border-radius:50%; display:inline-block;"></span> میانگین کلاس</span>
               </div>
             </div>
             <div id="rc-chart-container" style="width:100%; overflow-x:auto;"></div>
           </div>
 
-          <!-- لیست کارنامه‌های آزمون‌ها -->
           <div class="card">
             <h3>کارنامه‌های آزمون‌های من</h3>
             <div id="rc-exams-list"></div>
@@ -433,11 +847,11 @@
       </div>
     </section>
 
-    <!-- ================= ۲. بخش دبیران (چندمعلمه) ================= -->
+    <!-- ================= 2. بخش دبیران (چندمعلمه) ================= -->
     <section id="teacher-section" class="hidden">
       <div id="teacher-login-box" class="card card-narrow">
         <h2>ورود به پنل دبیران</h2>
-        <p style="font-size:12px; color:#64748b; margin-bottom:12px;">کد ورود اختصاصی خود را که از مدیر سامانه دریافت کرده‌اید وارد کنید.</p>
+        <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:14px;">کد ورود اختصاصی خود را که از مدیر سامانه دریافت کرده‌اید وارد کنید.</p>
         <div class="field">
           <input type="password" id="teacher-pass-input" placeholder="کد ورود اختصاصی دبیر" onkeydown="if(event.key==='Enter') loginTeacher()" />
         </div>
@@ -445,64 +859,59 @@
       </div>
 
       <div id="teacher-dashboard" class="hidden">
-        <div class="card flex-between" style="background:#eef2ff; border-color:#c7d2fe; padding:12px 16px;">
-          <div>
-            <strong id="logged-teacher-name" style="color:#312e81;"></strong>
-            <span id="logged-teacher-subject" class="badge badge-blue" style="margin-right:6px;"></span>
-            <span id="logged-teacher-expiry" class="badge badge-amber" style="margin-right:4px;"></span>
+        <!-- نوار یکپارچه بالای پنل دبیر -->
+        <div class="card flex-between" style="padding:12px 16px;">
+          <div class="flex-gap">
+            <strong id="logged-teacher-name" style="color:var(--text-main); font-size:14.5px;"></strong>
+            <span id="logged-teacher-subject" class="badge badge-teal"></span>
+            <span id="logged-teacher-expiry" class="badge badge-amber"></span>
           </div>
-          <button onclick="logoutTeacher()" class="btn-outline">خروج از حساب</button>
-        </div>
-
-        <div class="flex-gap" style="margin-bottom:16px;">
-          <button onclick="showTeacherTab('create')" id="tab-create" class="btn-tab-idle">+ ساخت آزمون جدید</button>
-          <button onclick="showTeacherTab('manage')" id="tab-manage" class="btn-outline">آزمون‌های من، ویرایش، کپی و کارنامه‌ها</button>
+          <div class="flex-gap">
+            <button onclick="showTeacherTab('create')" id="tab-create" class="btn-tab-idle">+ ساخت آزمون جدید</button>
+            <button onclick="showTeacherTab('manage')" id="tab-manage" class="btn-tab-active">آزمون‌های من و کارنامه‌ها</button>
+            <button onclick="logoutTeacher()" class="btn-outline">خروج</button>
+          </div>
         </div>
 
         <!-- فرم ساخت، ویرایش و داپلیکیت آزمون -->
-        <div id="teacher-tab-create" class="card">
-          <div class="flex-between" style="border-bottom:1px solid #e2e8f0; padding-bottom:10px; margin-bottom:14px;">
+        <div id="teacher-tab-create" class="card hidden">
+          <div class="flex-between" style="border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:14px;">
             <h3 id="builder-mode-heading" style="margin:0;">تعریف آزمون جدید</h3>
             <button onclick="cancelEditExam()" id="btn-cancel-edit" class="btn-danger hidden">انصراف</button>
           </div>
 
           <div class="grid-2">
             <div class="field">
-              <label>عنوان آزمون (مثلاً: زیست دهم - کلاس ۱۰۱)</label>
+              <label>عنوان آزمون (مثلاً: زیست دهم - کلاس 101)</label>
               <input type="text" id="new-exam-title" placeholder="مثلاً: آزمون مطالعات اجتماعی هشتم" />
             </div>
             <div class="field">
               <label>نوع زمان‌بندی آزمون</label>
               <select id="new-exam-schedule-type" onchange="toggleScheduleInputs()">
-                <option value="timed">زمان‌بندی دقیق با ساعت ایران (مثلاً ۱۰:۰۰ تا ۱۰:۴۵)</option>
+                <option value="timed">زمان‌بندی دقیق با ساعت ایران (مثلاً 10:00 تا 10:45)</option>
                 <option value="duration_only">آزمون آزاد (فقط محدودیت مدت زمان به دقیقه)</option>
               </select>
             </div>
           </div>
 
-          <!-- تنظیمات ساعت ایران ۲۴ ساعتی -->
-          <div id="iran-schedule-inputs" class="card" style="background:#f8fafc; padding:14px; margin-bottom:14px;">
-            <div style="font-size:12px; font-weight:bold; color:#312e81; margin-bottom:8px;">تنظیم بازه برگزاری به وقت رسمی ایران (۲۴ ساعته):</div>
+          <div id="iran-schedule-inputs" class="card" style="background:var(--bg-page); padding:14px; margin-bottom:14px;">
+            <div style="font-size:12.5px; font-weight:700; color:var(--primary-text); margin-bottom:8px;">تنظیم بازه برگزاری به وقت رسمی ایران (24 ساعته):</div>
             <div class="grid-3">
               <div class="field" style="margin:0;">
                 <label>تاریخ شمسی آزمون</label>
                 <input type="text" id="new-exam-date" class="ltr" style="text-align:center;" placeholder="1405/09/20" />
               </div>
               <div class="field" style="margin:0;">
-                <label>ساعت شروع (۲۴ ساعته)</label>
+                <label>ساعت شروع (24 ساعته)</label>
                 <input type="text" id="new-exam-start-time" class="ltr" style="text-align:center;" placeholder="10:00" value="10:00" />
               </div>
               <div class="field" style="margin:0;">
-                <label>ساعت پایان (۲۴ ساعته)</label>
+                <label>ساعت پایان (24 ساعته)</label>
                 <input type="text" id="new-exam-end-time" class="ltr" style="text-align:center;" placeholder="10:45" value="10:45" />
               </div>
             </div>
-            <div style="font-size:11px; color:#64748b; margin-top:6px;">
-              مثال: اگر ساعت شروع <b>10:00</b> و پایان <b>10:45</b> باشد، دانش‌آموزان فقط در همین بازه ۴۵ دقیقه‌ای امکان ورود و پاسخ‌دهی دارند و رأس ۱۰:۴۵ آزمون بسته می‌شود.
-            </div>
           </div>
 
-          <!-- تنظیمات مدت زمان آزاد -->
           <div id="duration-only-input" class="field hidden">
             <label>مدت زمان آزمون از لحظه ورود دانش‌آموز (دقیقه)</label>
             <input type="number" id="new-exam-duration" value="20" min="1" />
@@ -523,8 +932,7 @@
             </div>
           </div>
 
-          <!-- تنظیم وضعیت انتشار کارنامه -->
-          <div class="card" style="background:#f8fafc; padding:13px; margin-bottom:13px;">
+          <div class="card" style="background:var(--bg-page); padding:13px; margin-bottom:14px;">
             <div class="grid-2" style="align-items:end;">
               <div class="field" style="margin:0;">
                 <label>وضعیت انتشار کارنامه برای دانش‌آموزان</label>
@@ -540,112 +948,115 @@
                   <input type="text" id="new-exam-report-date" class="ltr" style="text-align:center;" placeholder="1405/09/21" />
                 </div>
                 <div class="field" style="margin:0;">
-                  <label>ساعت انتشار (۲۴ ساعته)</label>
+                  <label>ساعت انتشار (24 ساعته)</label>
                   <input type="text" id="new-exam-report-time" class="ltr" style="text-align:center;" placeholder="18:00" value="18:00" />
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- تنظیم اجازه بازگشت برای حالت تک‌سوالی و بخش‌بندی‌شده -->
-          <label id="allow-back-option-box" class="check-card hidden" for="new-exam-allow-back" style="background:#eff6ff; border-color:#bfdbfe;">
-            <input type="checkbox" id="new-exam-allow-back" checked />
-            <div>
-              <div style="font-size:13px; font-weight:bold; color:#1e3a8a;">اجازه بازگشت دانش‌آموز به سوال / بخش قبلی</div>
-              <div style="font-size:11px; color:#475569; font-weight:normal;">اگر این تیک را بردارید، دانش‌آموز پس از زدن دکمه «بعدی» دیگر نمی‌تواند به سوالات یا بخش‌های قبلی برگردد و پاسخ خود را ویرایش کند.</div>
-            </div>
-          </label>
+          <!-- تنظیمات اختیاری با کلیدهای کشویی جمع‌وجور -->
+          <div style="border:1px solid var(--border); border-radius:14px; overflow:hidden; margin-bottom:16px;">
+            <label id="allow-back-option-box" class="toggle-row hidden" for="new-exam-allow-back" style="background:var(--primary-soft);">
+              <div>
+                <div style="font-size:13px; font-weight:700; color:var(--primary-text);">اجازه بازگشت دانش‌آموز به سوال / بخش قبلی</div>
+                <div style="font-size:11.5px; color:var(--text-secondary);">با غیرفعال کردن، دانش‌آموز پس از زدن دکمه «بعدی» امکان بازگشت ندارد.</div>
+              </div>
+              <span class="switch-wrap">
+                <input type="checkbox" id="new-exam-allow-back" checked />
+                <span class="switch-slider"></span>
+              </span>
+            </label>
 
-          <!-- گزینه ترتیب تصادفی هوشمند -->
-          <label class="check-card" for="new-exam-shuffle">
-            <input type="checkbox" id="new-exam-shuffle" />
-            <div>
-              <div style="font-size:13px; font-weight:bold; color:#1e293b;">نمایش سوالات با ترتیب تصادفی برای هر دانش‌آموز (با حفظ دسته‌بندی تیپ سوال)</div>
-              <div style="font-size:11px; color:#64748b; font-weight:normal;">سوالات هم‌تیپ پشت سر هم نمایش داده می‌شوند (ابتدا تستی‌ها، سپس صحیح‌غلط‌ها، بعد تشریحی‌ها و...)، اما ترتیب سوالات درون هر بخش برای هر دانش‌آموز تصادفی خواهد بود.</div>
-            </div>
-          </label>
+            <label class="toggle-row" for="new-exam-shuffle">
+              <div>
+                <div style="font-size:13px; font-weight:700; color:var(--text-main);">ترتیب تصادفی سوالات (با حفظ دسته‌بندی تیپ سوال)</div>
+                <div style="font-size:11.5px; color:var(--text-muted);">سوالات هم‌تیپ پشت سر هم می‌مانند، اما ترتیب آن‌ها درون هر بخش تصادفی می‌شود.</div>
+              </div>
+              <span class="switch-wrap">
+                <input type="checkbox" id="new-exam-shuffle" />
+                <span class="switch-slider"></span>
+              </span>
+            </label>
 
-          <!-- گزینه نمایش نام دبیر در صفحه شروع -->
-          <label class="check-card" for="new-exam-show-teacher">
-            <input type="checkbox" id="new-exam-show-teacher" />
-            <div>
-              <div style="font-size:13px; font-weight:bold; color:#1e293b;">نمایش نام دبیر طراح در صفحه شروع آزمون</div>
-              <div style="font-size:11px; color:#64748b; font-weight:normal;">در صورت فعال بودن این گزینه، نام شما به عنوان طراح آزمون در صفحه خوش‌آمدگویی و مشخصات آزمون به دانش‌آموز نمایش داده می‌شود.</div>
-            </div>
-          </label>
+            <label class="toggle-row" for="new-exam-show-teacher">
+              <div>
+                <div style="font-size:13px; font-weight:700; color:var(--text-main);">نمایش نام دبیر طراح در صفحه شروع آزمون</div>
+                <div style="font-size:11.5px; color:var(--text-muted);">نام شما به عنوان طراح آزمون در صفحه خوش‌آمدگویی دانش‌آموز نمایش داده می‌شود.</div>
+              </div>
+              <span class="switch-wrap">
+                <input type="checkbox" id="new-exam-show-teacher" />
+                <span class="switch-slider"></span>
+              </span>
+            </label>
+          </div>
 
-          <div style="border-top:1px solid #e2e8f0; padding-top:14px; margin-top:10px;">
+          <div style="border-top:1px solid var(--border); padding-top:14px;">
             <div class="flex-between" style="margin-bottom:12px;">
               <strong>سوالات آزمون</strong>
               <div class="flex-gap">
-                <button type="button" onclick="toggleBulkImportBox()" class="btn-tab-idle" style="background:#312e81;">⚡ ورود یکجای سوالات (جمینای)</button>
-                <button type="button" onclick="toggleCopyFromExamBox()" class="btn-teal">📚 کپی سوالات از آزمون‌های قبلی</button>
+                <button type="button" onclick="toggleBulkImportBox()" class="btn-teal-soft">⚡ ورود یکجای سوالات (جمینای)</button>
+                <button type="button" onclick="toggleCopyFromExamBox()" class="btn-outline">📚 کپی از آزمون‌های قبلی</button>
                 <button type="button" onclick="addQuestionField('mcq')" class="btn-outline">+ چهارگزینه‌ای</button>
                 <button type="button" onclick="addQuestionField('true_false')" class="btn-outline">+ صحیح/غلط</button>
                 <button type="button" onclick="addQuestionField('descriptive')" class="btn-outline">+ تشریحی</button>
-                <button type="button" onclick="addQuestionField('voice')" class="btn-outline" style="border-color:#6366f1; color:#312e81;">+ پاسخ ویسی</button>
-                <button type="button" onclick="addQuestionField('image')" class="btn-outline" style="border-color:#059669; color:#065f46;">+ پاسخ تصویری</button>
+                <button type="button" onclick="addQuestionField('voice')" class="btn-outline">+ پاسخ ویسی</button>
+                <button type="button" onclick="addQuestionField('image')" class="btn-outline">+ پاسخ تصویری</button>
               </div>
             </div>
 
-            <!-- پنل ورود یکجای سوالات از جمینای -->
             <div id="bulk-import-box" class="import-panel hidden">
               <div class="flex-between" style="margin-bottom:8px;">
-                <strong style="font-size:13px; color:#312e81;">ورود یکجای سوالات (پشتیبانی از چهارگزینه‌ای، صحیح‌غلط، تشریحی، ویسی و تصویری)</strong>
-                <button type="button" onclick="copyGeminiPromptForBulk()" class="btn-outline" style="border-color:#4f46e5; color:#312e81;">📋 کپی پرامپت استاندارد برای جمینای</button>
+                <strong style="font-size:13px; color:var(--primary-text);">ورود یکجای سوالات (چهارگزینه‌ای، صحیح‌غلط، تشریحی، ویسی و تصویری)</strong>
+                <button type="button" onclick="copyGeminiPromptForBulk()" class="btn-outline">📋 کپی پرامپت استاندارد برای جمینای</button>
               </div>
-              <p style="font-size:12px; color:#334155; margin-bottom:8px;">
+              <p style="font-size:12px; color:var(--text-secondary); margin-bottom:8px;">
                 منبع درسی (PDF یا عکس کتاب) را همراه پرامپت بالا به جمینای بدهید و خروجی آن را در کادر زیر Paste کنید:
               </p>
-              <textarea id="bulk-import-textarea" rows="7" dir="auto" placeholder='خروجی جمینای را اینجا بچسبانید...'></textarea>
+              <textarea id="bulk-import-textarea" rows="6" dir="auto" placeholder='خروجی جمینای را اینجا بچسبانید...'></textarea>
               <div class="flex-gap" style="margin-top:10px;">
-                <button type="button" onclick="processBulkImport(false)" class="btn-success" style="padding:8px 16px; font-size:13px;">+ افزودن یکجا به سوالات آزمون</button>
+                <button type="button" onclick="processBulkImport(false)" class="btn-success" style="padding:8px 16px; font-size:13px;">+ افزودن یکجا به سوالات</button>
                 <button type="button" onclick="processBulkImport(true)" class="btn-warning">جایگزینی به جای سوالات فعلی</button>
-                <button type="button" onclick="toggleBulkImportBox()" class="btn-outline">بستن کادر</button>
+                <button type="button" onclick="toggleBulkImportBox()" class="btn-outline">بستن</button>
               </div>
             </div>
 
-            <!-- پنل کپی سوالات از آزمون‌های قبلی -->
             <div id="copy-from-exam-box" class="clone-panel hidden">
-              <strong style="font-size:13px; color:#0f766e; display:block; margin-bottom:6px;">افزودن سوالات از آزمون‌های قبلی شما:</strong>
-              <p style="font-size:12px; color:#334155; margin-bottom:8px;">
-                آزمون مبدا را انتخاب کنید تا تمام سوالات آن (همراه با گزینه‌ها، بارم و تصاویر ضمیمه) به این آزمون اضافه شوند:
-              </p>
+              <strong style="font-size:13px; color:var(--text-main); display:block; margin-bottom:6px;">افزودن سوالات از آزمون‌های قبلی شما:</strong>
               <div class="flex-gap">
                 <select id="copy-source-exam-select" style="flex:1; min-width:220px;">
                   <option value="">در حال بارگذاری لیست آزمون‌های شما...</option>
                 </select>
-                <button type="button" onclick="importQuestionsFromPreviousExam()" id="btn-import-prev-q" class="btn-teal" style="padding:9px 16px;">+ افزودن سوالات این آزمون</button>
+                <button type="button" onclick="importQuestionsFromPreviousExam()" id="btn-import-prev-q" class="btn-teal-soft" style="padding:9px 16px;">+ افزودن سوالات</button>
                 <button type="button" onclick="toggleCopyFromExamBox()" class="btn-outline">بستن</button>
               </div>
             </div>
 
             <div id="builder-questions-list"></div>
 
-            <!-- نوار زنده محاسبه بارم و تعداد سوالات -->
             <div id="points-tracker-bar" class="points-bar">
               <div class="flex-gap">
-                <span style="font-size:13px; font-weight:bold; color:#312e81;">جمع بارم تا الان:</span>
+                <span style="font-size:13px; font-weight:700;">جمع بارم تا الان:</span>
                 <span id="live-total-points" class="points-total-num">0</span>
-                <span style="font-size:13px; font-weight:bold;">نمره</span>
-                <span id="live-questions-count" class="badge badge-blue">0 سوال</span>
-                <span id="live-breakdown" style="font-size:11px; color:#475569;"></span>
+                <span style="font-size:13px; font-weight:700;">نمره</span>
+                <span id="live-questions-count" class="badge badge-teal">0 سوال</span>
+                <span id="live-breakdown" style="font-size:11.5px; color:var(--text-secondary);"></span>
               </div>
               <div class="flex-gap">
-                <label for="target-exam-points" style="margin:0; font-size:12px; color:#334155;">سقف نمره مدنظر:</label>
-                <input type="number" id="target-exam-points" value="20" min="0" step="0.5" oninput="updateTotalPointsSummary()" onchange="updateTotalPointsSummary()" style="width:72px; padding:5px 8px; text-align:center; font-weight:bold;" />
+                <label for="target-exam-points" style="margin:0; font-size:12px;">سقف نمره:</label>
+                <input type="number" id="target-exam-points" value="20" min="0" step="0.5" oninput="updateTotalPointsSummary()" onchange="updateTotalPointsSummary()" style="width:70px; padding:5px 8px; text-align:center; font-weight:700;" />
                 <span id="live-target-status" class="badge badge-amber">20 نمره باقی‌مانده تا 20</span>
               </div>
             </div>
           </div>
 
-          <button onclick="saveNewOrEditedExam()" id="btn-save-exam" class="btn-success" style="width:100%; margin-top:10px;">ذخیره و انتشار آزمون</button>
+          <button onclick="saveNewOrEditedExam()" id="btn-save-exam" class="btn-primary" style="margin-top:10px;">ذخیره و انتشار آزمون</button>
         </div>
 
         <!-- تب مدیریت آزمون‌های دبیر -->
-        <div id="teacher-tab-manage" class="hidden">
+        <div id="teacher-tab-manage">
           <div class="card">
-            <div class="flex-between" style="margin-bottom:10px;">
+            <div class="flex-between" style="margin-bottom:12px;">
               <h3 style="margin:0;">لیست آزمون‌های شما</h3>
               <button onclick="loadTeacherExams()" class="btn-outline">↻ بروزرسانی</button>
             </div>
@@ -653,63 +1064,61 @@
           </div>
 
           <div id="submissions-panel" class="card hidden">
-            <div class="flex-between" style="border-bottom:1px solid #e2e8f0; padding-bottom:12px; margin-bottom:12px;">
+            <div class="flex-between" style="border-bottom:1px solid var(--border); padding-bottom:12px; margin-bottom:12px;">
               <div>
                 <h3 id="selected-exam-heading" style="margin-bottom:2px;"></h3>
-                <div id="selected-exam-count" style="font-size:12px; color:#64748b;"></div>
+                <div id="selected-exam-count" style="font-size:12px; color:var(--text-muted);"></div>
               </div>
               <div class="flex-gap">
-                <button onclick="copyForGemini('teacher')" class="btn-tab-idle">۱. کپی پاسخ‌ها برای تصحیح در جمینای</button>
-                <button onclick="toggleGradeImportBox('teacher')" class="btn-teal" style="padding:8px 14px; font-size:13px;">۲. 📥 ثبت نمرات نهایی در کارنامه</button>
-                <button onclick="exportCSV('teacher')" class="btn-dark">دانلود کارنامه اکسل (CSV)</button>
+                <button onclick="copyForGemini('teacher')" class="btn-teal-soft">1. کپی پاسخ‌ها برای جمینای</button>
+                <button onclick="toggleGradeImportBox('teacher')" class="btn-primary" style="width:auto; padding:7px 14px; font-size:12.5px;">2. 📥 ثبت نمرات نهایی</button>
+                <button onclick="exportCSV('teacher')" class="btn-dark">اکسل (CSV)</button>
               </div>
             </div>
 
-            <!-- نوار کنترل انتشار / عدم انتشار / زمان‌بندی کارنامه برای دانش‌آموزان -->
             <div id="teacher-publish-control-bar" class="publish-bar">
               <div class="flex-between">
                 <div class="flex-gap">
-                  <strong style="font-size:13px; color:#1e293b;">وضعیت نمایش کارنامه برای دانش‌آموزان:</strong>
+                  <span style="font-size:12.5px; font-weight:700;">وضعیت کارنامه دانش‌آموزان:</span>
                   <span id="teacher-rc-status-badge" class="badge badge-amber">مخفی</span>
                 </div>
                 <div class="flex-gap">
-                  <button type="button" onclick="updateReportCardPublishSetting('teacher', 'published')" class="btn-success" style="padding:6px 12px; font-size:12px;">✅ انتشار کارنامه</button>
-                  <button type="button" onclick="updateReportCardPublishSetting('teacher', 'hidden')" class="btn-outline">🔒 عدم انتشار (مخفی)</button>
-                  <button type="button" onclick="toggleInlineReportSchedule('teacher')" class="btn-warning">⏰ زمان‌بندی انتشار</button>
+                  <button type="button" onclick="updateReportCardPublishSetting('teacher', 'published')" class="btn-teal-soft">✓ انتشار کارنامه</button>
+                  <button type="button" onclick="updateReportCardPublishSetting('teacher', 'hidden')" class="btn-outline">🔒 مخفی</button>
+                  <button type="button" onclick="toggleInlineReportSchedule('teacher')" class="btn-outline">⏰ زمان‌بندی</button>
                 </div>
               </div>
-              <div id="teacher-inline-rc-schedule" class="flex-gap hidden" style="margin-top:10px; padding-top:10px; border-top:1px dashed #cbd5e1;">
+              <div id="teacher-inline-rc-schedule" class="flex-gap hidden" style="margin-top:10px; padding-top:10px; border-top:1px dashed var(--border-strong);">
                 <span style="font-size:12px;">تاریخ شمسی:</span>
-                <input type="text" id="teacher-inline-rc-date" class="ltr" style="width:125px; padding:5px 8px; text-align:center;" placeholder="1405/09/21" />
-                <span style="font-size:12px;">ساعت (۲۴ ساعته):</span>
-                <input type="text" id="teacher-inline-rc-time" class="ltr" style="width:90px; padding:5px 8px; text-align:center;" placeholder="18:00" value="18:00" />
-                <button type="button" onclick="updateReportCardPublishSetting('teacher', 'scheduled')" class="btn-tab-idle" style="padding:6px 12px; font-size:12px;">ثبت زمان انتشار</button>
+                <input type="text" id="teacher-inline-rc-date" class="ltr" style="width:120px; padding:5px 8px; text-align:center;" placeholder="1405/09/21" />
+                <span style="font-size:12px;">ساعت (24 ساعته):</span>
+                <input type="text" id="teacher-inline-rc-time" class="ltr" style="width:85px; padding:5px 8px; text-align:center;" placeholder="18:00" value="18:00" />
+                <button type="button" onclick="updateReportCardPublishSetting('teacher', 'scheduled')" class="btn-primary" style="width:auto; padding:6px 14px; font-size:12px;">ثبت زمان</button>
               </div>
             </div>
 
-            <!-- کادر بارگذاری نمرات نهایی از جمینای -->
             <div id="grade-import-box" class="grade-panel hidden">
-              <strong style="font-size:13px; color:#065f46; display:block; margin-bottom:6px;">ثبت خودکار نمرات نهایی در کارنامه آزمون:</strong>
-              <p style="font-size:12px; color:#334155; margin-bottom:8px;">
-                پس از تصحیح توسط جمینای، کل خروجی جمینای را کپی کرده و در کادر زیر Paste کنید تا نمره تستی، نمره تشریحی و نمره کل هر دانش‌آموز در کارنامه درج شود:
+              <strong style="font-size:13px; color:var(--primary-text); display:block; margin-bottom:6px;">ثبت خودکار نمرات نهایی در کارنامه آزمون:</strong>
+              <p style="font-size:12px; color:var(--text-secondary); margin-bottom:8px;">
+                پس از تصحیح توسط جمینای، کل خروجی جمینای را کپی کرده و در کادر زیر Paste کنید تا نمره تستی، نمره تشریحی، نمره کل و بازخورد هر دانش‌آموز در کارنامه درج شود:
               </p>
               <textarea id="grade-import-textarea" rows="5" dir="auto" placeholder="پاسخ و جدول تصحیح جمینای را اینجا Paste کنید..."></textarea>
               <div class="flex-gap" style="margin-top:10px;">
-                <button type="button" onclick="applyGradesFromGemini('teacher')" id="btn-apply-grades" class="btn-success" style="padding:8px 18px; font-size:13px;">✓ اعمال و ذخیره نمرات در کارنامه</button>
-                <button type="button" onclick="toggleGradeImportBox('teacher')" class="btn-outline">بستن کادر</button>
+                <button type="button" onclick="applyGradesFromGemini('teacher')" id="btn-apply-grades" class="btn-success" style="padding:8px 18px; font-size:13px;">✓ اعمال و ذخیره نمرات</button>
+                <button type="button" onclick="toggleGradeImportBox('teacher')" class="btn-outline">بستن</button>
               </div>
             </div>
 
-            <div id="submissions-table-wrapper" class="table-wrap"></div>
+            <div id="submissions-table-wrapper"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= ۳. بخش مدیریت کل (سازنده سامانه) ================= -->
+    <!-- ================= 3. بخش مدیریت کل (سازنده سامانه) ================= -->
     <section id="admin-section" class="hidden">
       <div id="admin-login-box" class="card card-narrow">
-        <h2>ورود به پنل مدیریت کل (سازنده)</h2>
+        <h2>ورود به پنل مدیریت کل</h2>
         <div class="field">
           <input type="password" id="admin-pass-input" placeholder="رمز مدیریت کل را وارد کنید" onkeydown="if(event.key==='Enter') loginSuperAdmin()" />
         </div>
@@ -717,18 +1126,18 @@
       </div>
 
       <div id="admin-dashboard" class="hidden">
-        <div class="grid-3" style="margin-bottom:16px;">
+        <div class="stats-compact-grid">
           <div class="stat-card">
             <div class="stat-num" id="stat-teachers-count">0</div>
-            <div style="font-size:12px; color:#64748b;">تعداد دبیران ثبت‌شده</div>
+            <div class="stat-label-sm" style="font-size:11.5px; color:var(--text-muted);">دبیران ثبت‌شده</div>
           </div>
           <div class="stat-card">
             <div class="stat-num" id="stat-exams-count">0</div>
-            <div style="font-size:12px; color:#64748b;">کل آزمون‌های سامانه</div>
+            <div class="stat-label-sm" style="font-size:11.5px; color:var(--text-muted);">کل آزمون‌ها</div>
           </div>
           <div class="stat-card">
             <div class="stat-num" id="stat-subs-count">0</div>
-            <div style="font-size:12px; color:#64748b;">کل پاسخ‌نامه‌های ارسالی</div>
+            <div class="stat-label-sm" style="font-size:11.5px; color:var(--text-muted);">پاسخ‌نامه‌های ارسالی</div>
           </div>
         </div>
 
@@ -746,7 +1155,7 @@
             <div class="field" style="margin:0;">
               <label>کد ورود اختصاصی</label>
               <div style="display:flex; gap:6px;">
-                <input type="text" id="admin-new-t-code" class="ltr" style="text-align:center;" placeholder="مثلاً: 7421" />
+                <input type="text" id="admin-new-t-code" class="ltr" style="text-align:center;" placeholder="7421" />
                 <button onclick="generateRandomTeacherCode()" class="btn-outline" title="تولید کد تصادفی">تصادفی</button>
               </div>
             </div>
@@ -755,10 +1164,10 @@
               <input type="text" id="admin-new-t-expires" class="ltr" style="text-align:center;" placeholder="1405/12/29" />
             </div>
           </div>
-          <div style="font-size:11px; color:#64748b; margin-top:6px;">
-            اگر تاریخ انقضا وارد کنید (مثلاً <b>1405/12/29</b>)، حساب دبیر پس از پایان آن روز به صورت خودکار <b>تعلیق</b> می‌شود و تمام آزمون‌ها و داده‌هایش محفوظ می‌ماند تا در صورت تمدید مجدداً فعال شود. برای دسترسی نامحدود، کادر تاریخ را خالی بگذارید.
+          <div style="font-size:11.5px; color:var(--text-muted); margin-top:8px;">
+            در صورت وارد کردن تاریخ انقضا (مثلاً <b>1405/12/29</b>)، حساب دبیر پس از پایان آن روز به صورت خودکار <b>تعلیق</b> می‌شود و تمام آزمون‌ها و داده‌هایش محفوظ می‌ماند. برای دسترسی نامحدود، کادر تاریخ را خالی بگذارید.
           </div>
-          <button onclick="createTeacherAccount()" class="btn-success" style="margin-top:12px;">افزودن دبیر و فعال‌سازی دسترسی</button>
+          <button onclick="createTeacherAccount()" class="btn-success" style="margin-top:12px;">افزودن دبیر و فعال‌سازی</button>
         </div>
 
         <div class="card">
@@ -766,7 +1175,7 @@
             <h3 style="margin:0;">لیست دبیران و مدیریت دسترسی‌ها</h3>
             <button onclick="loadSuperAdminData()" class="btn-outline">↻ بروزرسانی</button>
           </div>
-          <div id="admin-teachers-list" class="table-wrap"></div>
+          <div id="admin-teachers-list"></div>
         </div>
 
         <div class="card">
@@ -778,32 +1187,91 @@
         </div>
 
         <div id="admin-submissions-panel" class="card hidden">
-          <div class="flex-between" style="border-bottom:1px solid #e2e8f0; padding-bottom:12px; margin-bottom:14px;">
+          <div class="flex-between" style="border-bottom:1px solid var(--border); padding-bottom:12px; margin-bottom:14px;">
             <div>
               <h3 id="admin-selected-exam-heading" style="margin-bottom:2px;"></h3>
-              <div id="admin-selected-exam-count" style="font-size:12px; color:#64748b;"></div>
+              <div id="admin-selected-exam-count" style="font-size:12px; color:var(--text-muted);"></div>
             </div>
             <div class="flex-gap">
-              <button onclick="copyForGemini('admin')" class="btn-tab-idle">۱. کپی پاسخ‌ها برای جمینای</button>
-              <button onclick="toggleGradeImportBox('admin')" class="btn-teal" style="padding:8px 14px; font-size:13px;">۲. 📥 ثبت نمرات نهایی</button>
-              <button onclick="exportCSV('admin')" class="btn-dark">دانلود کارنامه اکسل (CSV)</button>
+              <button onclick="copyForGemini('admin')" class="btn-teal-soft">1. کپی پاسخ‌ها برای جمینای</button>
+              <button onclick="toggleGradeImportBox('admin')" class="btn-primary" style="width:auto; padding:7px 14px; font-size:12.5px;">2. 📥 ثبت نمرات نهایی</button>
+              <button onclick="exportCSV('admin')" class="btn-dark">اکسل (CSV)</button>
             </div>
           </div>
 
           <div id="admin-grade-import-box" class="grade-panel hidden">
-            <strong style="font-size:13px; color:#065f46; display:block; margin-bottom:6px;">ثبت خودکار نمرات نهایی در کارنامه آزمون:</strong>
+            <strong style="font-size:13px; color:var(--primary-text); display:block; margin-bottom:6px;">ثبت خودکار نمرات نهایی در کارنامه آزمون:</strong>
             <textarea id="admin-grade-import-textarea" rows="5" dir="auto" placeholder="پاسخ و جدول تصحیح جمینای را اینجا Paste کنید..."></textarea>
             <div class="flex-gap" style="margin-top:10px;">
-              <button type="button" onclick="applyGradesFromGemini('admin')" id="btn-admin-apply-grades" class="btn-success" style="padding:8px 18px; font-size:13px;">✓ اعمال و ذخیره نمرات در کارنامه</button>
-              <button type="button" onclick="toggleGradeImportBox('admin')" class="btn-outline">بستن کادر</button>
+              <button type="button" onclick="applyGradesFromGemini('admin')" id="btn-admin-apply-grades" class="btn-success" style="padding:8px 18px; font-size:13px;">✓ اعمال و ذخیره نمرات</button>
+              <button type="button" onclick="toggleGradeImportBox('admin')" class="btn-outline">بستن</button>
             </div>
           </div>
 
-          <div id="admin-submissions-table-wrapper" class="table-wrap"></div>
+          <div id="admin-submissions-table-wrapper"></div>
         </div>
       </div>
     </section>
   </main>
+
+  <!-- پنجره یکپارچه مشاهده پاسخ‌ها، ویرایش نمره، ویرایش بازخورد و تعلیق نتیجه -->
+  <div id="submission-detail-modal" class="modal-backdrop hidden" onclick="if(event.target === this) closeSubmissionModal()">
+    <div class="modal-card">
+      <div class="flex-between" style="border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:14px;">
+        <div>
+          <strong id="modal-stu-name" style="font-size:16px; color:var(--text-main);"></strong>
+          <span id="modal-stu-code" class="badge badge-teal ltr" style="margin-right:6px;"></span>
+        </div>
+        <button type="button" onclick="closeSubmissionModal()" class="btn-outline" style="padding:5px 10px;">✕ بستن</button>
+      </div>
+
+      <div id="modal-auto-score-info" class="alert-info" style="margin-bottom:12px;"></div>
+
+      <div id="modal-answers-section" style="margin-bottom:14px;"></div>
+
+      <div style="border-top:1px solid var(--border); padding-top:14px;">
+        <div id="modal-manual-score-field" class="field">
+          <label id="modal-manual-score-label">نمره بخش تشریحی و سایر</label>
+          <input type="number" id="modal-manual-score-input" step="0.25" min="0" oninput="updateModalFinalPreview()" />
+          <div id="modal-final-preview" style="font-size:12px; color:var(--primary-text); font-weight:700; margin-top:4px;"></div>
+        </div>
+
+        <div class="field">
+          <label>بازخورد دبیر (قابل مشاهده در کارنامه دانش‌آموز)</label>
+          <textarea id="modal-feedback-input" rows="3" placeholder="توضیح یا بازخورد خود را برای این دانش‌آموز بنویسید..."></textarea>
+        </div>
+
+        <label class="toggle-row" for="modal-suspend-checkbox" style="background:var(--amber-soft); border:1px solid #FDE68A; border-radius:12px; margin-bottom:14px;">
+          <div>
+            <div style="font-size:13px; font-weight:700; color:#92400E;">تعلیق نتیجه این دانش‌آموز</div>
+            <div style="font-size:11.5px; color:#78350F;">با فعال بودن تعلیق، نمره این آزمون در میانگین کلاس و نمودار پیشرفت دانش‌آموز محاسبه نمی‌شود تا زمانی که نمره اصلاح یا تعلیق برداشته شود.</div>
+          </div>
+          <span class="switch-wrap">
+            <input type="checkbox" id="modal-suspend-checkbox" />
+            <span class="switch-slider"></span>
+          </span>
+        </label>
+
+        <div class="flex-between">
+          <button type="button" id="btn-modal-delete-sub" class="btn-danger">🗑️ حذف کامل این پاسخ‌نامه</button>
+          <div class="flex-gap">
+            <button type="button" onclick="closeSubmissionModal()" class="btn-outline">انصراف</button>
+            <button type="button" onclick="saveSubmissionModalChanges()" id="btn-modal-save" class="btn-primary" style="width:auto; padding:9px 20px;">✓ ذخیره تغییرات کارنامه</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <span>سامانه آزمون آنلاین</span>
+      <span style="margin:0 6px;">•</span>
+      <button type="button" onclick="switchMode('teacher')" class="footer-link">ورود به پنل دبیران</button>
+      <span style="margin:0 4px;">|</span>
+      <button type="button" onclick="switchMode('admin')" class="footer-link">مدیریت کل</button>
+    </div>
+  </footer>
 
 <script>
   // ==================== متغیرهای سراسری ====================
@@ -828,6 +1296,8 @@
   let adminManageData = { exam: null, questions: [], submissions: [] };
   let adminAllTeachers = [];
   let adminAllExams = [];
+
+  let modalContext = { subId: null, target: null };
 
   // ==================== ارتباط سریع با Supabase ====================
   function sbHeaders(extra = {}) {
@@ -863,9 +1333,11 @@
     return Date.now() + serverTimeOffsetMs;
   }
 
-  // ==================== تبدیل دقیق تاریخ شمسی و ساعت ایران ====================
-  function toEnglishDigits(str) {
-    return String(str || "").replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+  // ==================== یکدست‌سازی اعداد به لاتین و تبدیل تاریخ شمسی ====================
+  function toLatinDigits(str) {
+    return String(str ?? "")
+      .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+      .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
   }
 
   function getTodayShamsiStr() {
@@ -880,7 +1352,7 @@
       const y = parts.find(p => p.type === "year").value;
       const m = parts.find(p => p.type === "month").value;
       const d = parts.find(p => p.type === "day").value;
-      return `${y}/${m}/${d}`;
+      return toLatinDigits(`${y}/${m}/${d}`);
     } catch (e) {
       return "1405/09/20";
     }
@@ -910,8 +1382,8 @@
   }
 
   function buildIranIsoTimestamp(shamsiDateStr, time24Str) {
-    const cleanDate = toEnglishDigits(shamsiDateStr).trim();
-    const cleanTime = toEnglishDigits(time24Str).trim();
+    const cleanDate = toLatinDigits(shamsiDateStr).trim();
+    const cleanTime = toLatinDigits(time24Str).trim();
     const dParts = cleanDate.split(/[\/\-]/);
     const tParts = cleanTime.split(":");
     if (dParts.length !== 3 || tParts.length < 2) return null;
@@ -1022,13 +1494,34 @@
     await loadActiveExamsForStudent(false);
   };
 
+  // بستن منوهای کشویی سه‌نقطه هنگام کلیک در فضای خالی صفحه
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".menu-wrapper")) {
+      document.querySelectorAll(".dropdown-menu").forEach(m => m.classList.add("hidden"));
+    }
+  });
+
+  function toggleExamRowMenu(examId, e) {
+    e.stopPropagation();
+    const targetMenu = document.getElementById(`exam-menu-${examId}`);
+    const isCurrentlyHidden = targetMenu.classList.contains("hidden");
+    document.querySelectorAll(".dropdown-menu").forEach(m => m.classList.add("hidden"));
+    if (isCurrentlyHidden) {
+      targetMenu.classList.remove("hidden");
+    }
+  }
+
   function escapeHtml(text) {
     if (text === null || text === undefined) return "";
-    return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    return toLatinDigits(String(text))
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
   }
 
   function normalizeFa(str) {
-    return toEnglishDigits(String(str || "")).replace(/ي/g, "ی").replace(/ك/g, "ک").trim();
+    return toLatinDigits(String(str || "")).replace(/ي/g, "ی").replace(/ك/g, "ک").trim();
   }
 
   function normalizeNameKey(str) {
@@ -1041,17 +1534,25 @@
     document.getElementById("teacher-section").classList.toggle("hidden", mode !== "teacher");
     document.getElementById("admin-section").classList.toggle("hidden", mode !== "admin");
 
-    document.getElementById("btn-mode-student").className = mode === "student" ? "btn-tab-active" : "btn-tab-idle";
-    document.getElementById("btn-mode-teacher").className = mode === "teacher" ? "btn-tab-active" : "btn-tab-idle";
-    document.getElementById("btn-mode-admin").className = mode === "admin" ? "btn-tab-active" : "btn-tab-idle";
+    // در نمای دانش‌آموز نوار بالای مدیریتی مخفی می‌شود تا صفحه کاملاً خلوت بماند
+    const adminNav = document.getElementById("admin-nav-btns");
+    if (mode === "student") {
+      adminNav.classList.add("hidden");
+    } else {
+      adminNav.classList.remove("hidden");
+      document.getElementById("btn-mode-student").className = "btn-tab-idle";
+      document.getElementById("btn-mode-teacher").className = mode === "teacher" ? "btn-tab-active" : "btn-tab-idle";
+      document.getElementById("btn-mode-admin").className = mode === "admin" ? "btn-tab-active" : "btn-tab-idle";
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function switchStudentSubTab(subTab) {
     document.getElementById("student-take-exam-view").classList.toggle("hidden", subTab !== "take");
     document.getElementById("student-report-view").classList.toggle("hidden", subTab !== "report");
 
-    document.getElementById("btn-stu-tab-take").className = subTab === "take" ? "btn-tab-idle" : "btn-outline";
-    document.getElementById("btn-stu-tab-report").className = subTab === "report" ? "btn-tab-idle" : "btn-outline";
+    document.getElementById("btn-stu-tab-take").className = subTab === "take" ? "btn-tab-active" : "btn-outline";
+    document.getElementById("btn-stu-tab-report").className = subTab === "report" ? "btn-tab-active" : "btn-outline";
 
     if (subTab === "report") {
       const nVal = document.getElementById("student-name").value.trim();
@@ -1070,7 +1571,7 @@
     loadStudentReportCards();
   }
 
-  // ==================== ۱-الف. منطق دانش‌آموز + صفحه شروع و شناسنامه آزمون ====================
+  // ==================== 1-الف. منطق دانش‌آموز + صفحه شروع و شناسنامه آزمون ====================
   function groupQuestionsByType(rawQuestions) {
     const typeOrder = ["mcq", "true_false", "descriptive", "voice", "image"];
     const groups = {};
@@ -1195,8 +1696,8 @@
     }
     select.innerHTML = list.map(ex => {
       const timeLabel = ex.schedule_type === "timed" && ex.start_time_str && ex.end_time_str
-        ? `ساعت ${ex.start_time_str} تا ${ex.end_time_str}`
-        : `${ex.duration_minutes} دقیقه`;
+        ? `${toLatinDigits(ex.start_time_str)} تا ${toLatinDigits(ex.end_time_str)}`
+        : `${toLatinDigits(ex.duration_minutes)} دقیقه`;
       return `<option value="${ex.id}" ${ex.id === presetExamId ? "selected" : ""}>${escapeHtml(ex.title)} (${timeLabel})</option>`;
     }).join("");
     updateSelectedExamScheduleInfo();
@@ -1215,17 +1716,19 @@
       const nowMs = getTrueNowMs();
       const startMs = new Date(ex.start_at).getTime();
       const endMs = new Date(ex.end_at).getTime();
+      const sTime = toLatinDigits(ex.start_time_str);
+      const eTime = toLatinDigits(ex.end_time_str);
       let stateText = "";
       if (nowMs < startMs) {
-        stateText = `<br><b>وضعیت:</b> آزمون هنوز شروع نشده است (شروع رأس ساعت ${ex.start_time_str}).`;
+        stateText = `<br><b>وضعیت:</b> آزمون هنوز شروع نشده است (شروع رأس ساعت ${sTime}).`;
       } else if (nowMs > endMs) {
-        stateText = `<br><b style="color:#b91c1c;">وضعیت:</b> مهلت این آزمون در ساعت ${ex.end_time_str} به پایان رسیده است.`;
+        stateText = `<br><b style="color:var(--danger);">وضعیت:</b> مهلت این آزمون در ساعت ${eTime} به پایان رسیده است.`;
       } else {
-        stateText = `<br><b style="color:#059669;">وضعیت:</b> جلسه آزمون هم‌اکنون باز است.`;
+        stateText = `<br><b style="color:var(--primary-text);">وضعیت:</b> جلسه آزمون هم‌اکنون باز است.`;
       }
-      box.innerHTML = `تاریخ برگزاری: <b>${escapeHtml(ex.exam_date_shamsi || "")}</b> | ساعت <b>${escapeHtml(ex.start_time_str)}</b> تا <b>${escapeHtml(ex.end_time_str)}</b> (به وقت ایران)${stateText}`;
+      box.innerHTML = `تاریخ برگزاری: <b class="ltr">${escapeHtml(ex.exam_date_shamsi || "")}</b> | ساعت <b class="ltr">${sTime}</b> تا <b class="ltr">${eTime}</b> (به وقت ایران)${stateText}`;
     } else {
-      box.innerHTML = `مدت زمان پاسخ‌گویی: <b>${ex.duration_minutes} دقیقه</b> از لحظه شروع رسمی آزمون.`;
+      box.innerHTML = `مدت زمان پاسخ‌گویی: <b>${toLatinDigits(ex.duration_minutes)} دقیقه</b> از لحظه شروع رسمی آزمون.`;
     }
   }
 
@@ -1269,7 +1772,7 @@
       if (examData.schedule_type === "timed" && examData.end_at) {
         const endMs = new Date(examData.end_at).getTime();
         if (nowMs >= endMs) {
-          alert(`مهلت شرکت در این آزمون در ساعت ${examData.end_time_str} به پایان رسیده است.`);
+          alert(`مهلت شرکت در این آزمون در ساعت ${toLatinDigits(examData.end_time_str)} به پایان رسیده است.`);
           btn.disabled = false;
           btn.innerText = "ادامه و مشاهده مشخصات آزمون";
           return;
@@ -1308,7 +1811,7 @@
     document.getElementById("student-login-box").classList.add("hidden");
     document.getElementById("exam-intro-box").classList.remove("hidden");
 
-    document.getElementById("intro-exam-title").innerText = exam.title;
+    document.getElementById("intro-exam-title").innerText = toLatinDigits(exam.title);
     const teacherRow = document.getElementById("intro-teacher-row");
     if (exam.show_teacher_name && teacherName) {
       teacherRow.classList.remove("hidden");
@@ -1333,15 +1836,15 @@
     document.getElementById("intro-total-points").innerText = `از ${totalPoints} نمره`;
 
     if (exam.schedule_type === "timed" && exam.start_time_str && exam.end_time_str) {
-      document.getElementById("intro-time-summary").innerHTML = `${escapeHtml(exam.exam_date_shamsi || "")}<br>ساعت ${escapeHtml(exam.start_time_str)} تا ${escapeHtml(exam.end_time_str)}`;
+      document.getElementById("intro-time-summary").innerHTML = `<span class="ltr">${escapeHtml(exam.exam_date_shamsi || "")}</span><br><span class="ltr">${escapeHtml(exam.start_time_str)} - ${escapeHtml(exam.end_time_str)}</span>`;
     } else {
-      document.getElementById("intro-time-summary").innerText = `${exam.duration_minutes} دقیقه از لحظه شروع`;
+      document.getElementById("intro-time-summary").innerText = `${toLatinDigits(exam.duration_minutes)} دقیقه از شروع`;
     }
 
     const breakdownContainer = document.getElementById("intro-types-breakdown");
     const badges = [];
-    if (counts.mcq > 0) badges.push(`<span class="badge badge-blue" style="font-size:12px; padding:5px 11px;">چهارگزینه‌ای (تستی): ${counts.mcq} سوال</span>`);
-    if (counts.true_false > 0) badges.push(`<span class="badge badge-blue" style="font-size:12px; padding:5px 11px;">صحیح و غلط: ${counts.true_false} سوال</span>`);
+    if (counts.mcq > 0) badges.push(`<span class="badge badge-teal" style="font-size:12px; padding:5px 11px;">چهارگزینه‌ای: ${counts.mcq} سوال</span>`);
+    if (counts.true_false > 0) badges.push(`<span class="badge badge-teal" style="font-size:12px; padding:5px 11px;">صحیح و غلط: ${counts.true_false} سوال</span>`);
     if (counts.descriptive > 0) badges.push(`<span class="badge badge-amber" style="font-size:12px; padding:5px 11px;">تشریحی متنی: ${counts.descriptive} سوال</span>`);
     if (counts.voice > 0) badges.push(`<span class="badge badge-amber" style="font-size:12px; padding:5px 11px;">پاسخ ویسی: ${counts.voice} سوال</span>`);
     if (counts.image > 0) badges.push(`<span class="badge badge-green" style="font-size:12px; padding:5px 11px;">پاسخ تصویری: ${counts.image} سوال</span>`);
@@ -1358,28 +1861,28 @@
     const rules = [];
     const mode = exam.display_mode || "all_in_one";
     if (mode === "all_in_one") {
-      rules.push("📄 تمام سوالات به صورت یکجا در یک صفحه نمایش داده می‌شوند و می‌توانی آزادانه بین آن‌ها جابه‌جا شوی.");
+      rules.push("تمام سوالات به صورت یکجا در یک صفحه نمایش داده می‌شوند و می‌توانی آزادانه بین آن‌ها جابه‌جا شوی.");
     } else if (mode === "one_by_one") {
-      rules.push("➡️ سوالات به صورت تکی (هر سوال در یک صفحه) نمایش داده می‌شوند.");
+      rules.push("سوالات به صورت تکی (هر سوال در یک صفحه) نمایش داده می‌شوند.");
     } else if (mode === "by_type") {
-      rules.push("📑 سوالات بر اساس نوع (چهارگزینه‌ای، صحیح‌غلط، تشریحی و...) در بخش‌های مجزا قرار گرفته‌اند.");
+      rules.push("سوالات بر اساس نوع (چهارگزینه‌ای، صحیح‌غلط، تشریحی و...) در بخش‌های مجزا قرار گرفته‌اند.");
     }
 
     if (mode !== "all_in_one" && exam.allow_back === false) {
-      rules.push(`<span style="color:#b91c1c; font-weight:bold;">⚠️ توجه مهم: امکان بازگشت به سوال یا بخش قبلی وجود ندارد؛ قبل از زدن دکمه «بعدی» از پاسخ خودت مطمئن شو.</span>`);
+      rules.push(`<span style="color:var(--danger); font-weight:700;">توجه مهم: امکان بازگشت به سوال یا بخش قبلی وجود ندارد؛ قبل از زدن دکمه «بعدی» از پاسخ خودت مطمئن شو.</span>`);
     }
 
     if (exam.shuffle_questions) {
-      rules.push("🔀 ترتیب نمایش سوالات درون هر بخش به صورت تصادفی چیده شده است.");
+      rules.push("ترتیب نمایش سوالات درون هر بخش به صورت تصادفی چیده شده است.");
     }
 
     if (counts.voice > 0 || counts.image > 0) {
-      rules.push("🎙️ این آزمون سوال ویسی یا تصویری دارد؛ مطمئن شو دسترسی میکروفون یا دوربین مرورگرت باز است.");
+      rules.push("این آزمون سوال ویسی یا تصویری دارد؛ مطمئن شو دسترسی میکروفون یا دوربین مرورگرت باز است.");
     }
 
-    rules.push("✅ پاسخ‌های انتخاب‌شده در حافظه مرورگر ذخیره می‌شوند، اما حتماً قبل از اتمام زمان دکمه «ثبت نهایی و ارسال پاسخ‌ها» را بزن.");
+    rules.push("پاسخ‌های انتخاب‌شده در حافظه مرورگر ذخیره می‌شوند، اما حتماً قبل از اتمام زمان دکمه «ثبت نهایی و ارسال پاسخ‌ها» را بزن.");
 
-    document.getElementById("intro-rules-list").innerHTML = rules.map(r => `<li><span>•</span><div>${r}</div></li>`).join("");
+    document.getElementById("intro-rules-list").innerHTML = rules.map(r => `<li><span style="color:var(--primary); font-weight:bold;">•</span><div>${r}</div></li>`).join("");
 
     clearInterval(introCountdownInterval);
     const confirmBtn = document.getElementById("btn-confirm-enter-exam");
@@ -1391,7 +1894,7 @@
         const diffSec = Math.ceil((startMs - getTrueNowMs()) / 1000);
         if (diffSec > 0) {
           confirmBtn.disabled = true;
-          confirmBtn.innerText = `شروع آزمون رأس ساعت ${exam.start_time_str} (${formatDurationCountdown(diffSec)} باقی‌مانده)`;
+          confirmBtn.innerText = `شروع آزمون رأس ساعت ${toLatinDigits(exam.start_time_str)} (${formatDurationCountdown(diffSec)} باقی‌مانده)`;
         } else {
           clearInterval(introCountdownInterval);
           confirmBtn.disabled = false;
@@ -1426,11 +1929,11 @@
       const startMs = new Date(exam.start_at).getTime();
       const endMs = new Date(exam.end_at).getTime();
       if (nowMs < startMs) {
-        alert(`هنوز زمان شروع آزمون نرسیده است (شروع رأس ساعت ${exam.start_time_str}).`);
+        alert(`هنوز زمان شروع آزمون نرسیده است (شروع رأس ساعت ${toLatinDigits(exam.start_time_str)}).`);
         return;
       }
       if (nowMs >= endMs) {
-        alert(`مهلت شرکت در این آزمون در ساعت ${exam.end_time_str} به پایان رسیده است.`);
+        alert(`مهلت شرکت در این آزمون در ساعت ${toLatinDigits(exam.end_time_str)} به پایان رسیده است.`);
         return;
       }
       targetEndTimeMs = endMs;
@@ -1458,7 +1961,7 @@
     document.getElementById("student-sub-tabs").classList.add("hidden");
     document.getElementById("exam-intro-box").classList.add("hidden");
     document.getElementById("exam-room-box").classList.remove("hidden");
-    document.getElementById("active-exam-title").innerText = exam.title;
+    document.getElementById("active-exam-title").innerText = toLatinDigits(exam.title);
     document.getElementById("active-student-info").innerText = `${studentName} | کد: ${studentCode}`;
 
     renderCurrentExamStep();
@@ -1579,12 +2082,12 @@
         `).join("");
       } else if (q.type === "true_false") {
         inputHtml = `
-          <div class="flex-gap">
-            <label class="opt-label" style="flex:1;">
+          <div class="grid-2">
+            <label class="opt-label" style="margin-bottom:0;">
               <input type="radio" name="q_${q.id}" value="true" ${prevVal === "true" ? "checked" : ""} onchange="saveLocalAnswer('${storageKeyAns}', '${q.id}', 'true')" />
               <span>صحیح</span>
             </label>
-            <label class="opt-label" style="flex:1;">
+            <label class="opt-label" style="margin-bottom:0;">
               <input type="radio" name="q_${q.id}" value="false" ${prevVal === "false" ? "checked" : ""} onchange="saveLocalAnswer('${storageKeyAns}', '${q.id}', 'false')" />
               <span>غلط</span>
             </label>
@@ -1593,11 +2096,11 @@
       } else if (q.type === "voice") {
         inputHtml = `
           <div class="rec-box">
-            <div style="font-size:12px; color:#475569; margin-bottom:8px;">پاسخ خود را با میکروفون ضبط کنید (یا فایل صوتی انتخاب نمایید):</div>
+            <div style="font-size:12px; color:var(--text-secondary); margin-bottom:8px;">پاسخ خود را با میکروفون ضبط کنید (یا فایل صوتی انتخاب نمایید):</div>
             <div class="flex-gap">
-              <button type="button" id="btn-rec-start-${q.id}" onclick="startVoiceRecording('${q.id}', '${storageKeyAns}')" class="btn-tab-idle">🎙️ شروع ضبط صدا</button>
+              <button type="button" id="btn-rec-start-${q.id}" onclick="startVoiceRecording('${q.id}', '${storageKeyAns}')" class="btn-teal-soft">🎙️ شروع ضبط صدا</button>
               <button type="button" id="btn-rec-stop-${q.id}" onclick="stopVoiceRecording('${q.id}')" class="btn-danger hidden">⏹️ توقف و ثبت ویس</button>
-              <span id="rec-status-${q.id}" style="font-size:12px; font-weight:bold; color:#b91c1c;"></span>
+              <span id="rec-status-${q.id}" style="font-size:12px; font-weight:700; color:var(--danger);"></span>
             </div>
             <div style="margin-top:8px;">
               <input type="file" accept="audio/*" onchange="handleStudentAudioFile(this, '${q.id}', '${storageKeyAns}')" style="font-size:12px;" />
@@ -1610,9 +2113,9 @@
       } else if (q.type === "image") {
         inputHtml = `
           <div class="rec-box">
-            <div style="font-size:12px; color:#475569; margin-bottom:8px;">عکس برگه یا تصویر پاسخ خود را بگیرید یا از گالری انتخاب کنید:</div>
+            <div style="font-size:12px; color:var(--text-secondary); margin-bottom:8px;">عکس برگه یا تصویر پاسخ خود را بگیرید یا از گالری انتخاب کنید:</div>
             <input type="file" accept="image/*" onchange="handleStudentImageUpload(this, '${q.id}', '${storageKeyAns}')" />
-            <div id="img-status-${q.id}" style="font-size:12px; color:#1e40af; margin-top:4px;"></div>
+            <div id="img-status-${q.id}" style="font-size:12px; color:var(--primary-text); margin-top:4px;"></div>
             <div id="img-preview-${q.id}">
               ${prevVal ? `<img src="${escapeHtml(prevVal)}" class="media-preview" />` : ""}
             </div>
@@ -1626,7 +2129,7 @@
         <div class="card">
           <div class="q-header">
             <div class="q-title">${displayNum}. ${escapeHtml(q.question_text)}</div>
-            <span class="badge">${q.points} نمره</span>
+            <span class="badge badge-teal">${toLatinDigits(q.points)} نمره</span>
           </div>
           ${qMediaHtml}
           <div style="margin-top:8px;">${inputHtml}</div>
@@ -1662,7 +2165,7 @@
 
       startBtn.classList.add("hidden");
       stopBtn.classList.remove("hidden");
-      statusEl.style.color = "#b91c1c";
+      statusEl.style.color = "var(--danger)";
       statusEl.innerText = "در حال ضبط: 00:00";
 
       const tickInt = setInterval(() => {
@@ -1676,7 +2179,7 @@
         stream.getTracks().forEach(t => t.stop());
         stopBtn.classList.add("hidden");
         startBtn.classList.remove("hidden");
-        statusEl.style.color = "#1e40af";
+        statusEl.style.color = "var(--primary-text)";
         statusEl.innerText = "در حال آپلود ویس...";
 
         try {
@@ -1685,10 +2188,10 @@
           const url = await uploadMediaToStorage(blob, `answers/${currentExam.id}`, `${safePrefix}_${qId}.webm`);
           saveLocalAnswer(storageKeyAns, qId, url);
           document.getElementById(`voice-preview-${qId}`).innerHTML = `<audio controls src="${url}" style="width:100%; height:36px;"></audio>`;
-          statusEl.style.color = "#059669";
+          statusEl.style.color = "#166534";
           statusEl.innerText = "✓ ویس با موفقیت ذخیره شد";
         } catch (err) {
-          statusEl.style.color = "#b91c1c";
+          statusEl.style.color = "var(--danger)";
           statusEl.innerText = "خطا در آپلود: " + err.message;
         }
       };
@@ -1710,7 +2213,7 @@
     const file = input.files && input.files[0];
     if (!file) return;
     const statusEl = document.getElementById(`rec-status-${qId}`);
-    statusEl.style.color = "#1e40af";
+    statusEl.style.color = "var(--primary-text)";
     statusEl.innerText = "در حال آپلود فایل صوتی...";
     try {
       const safePrefix = getSafeStudentFilePrefix();
@@ -1718,10 +2221,10 @@
       const url = await uploadMediaToStorage(file, `answers/${currentExam.id}`, `${safePrefix}_${qId}.${rawExt}`);
       saveLocalAnswer(storageKeyAns, qId, url);
       document.getElementById(`voice-preview-${qId}`).innerHTML = `<audio controls src="${url}" style="width:100%; height:36px;"></audio>`;
-      statusEl.style.color = "#059669";
+      statusEl.style.color = "#166534";
       statusEl.innerText = "✓ فایل صوتی ذخیره شد";
     } catch (e) {
-      statusEl.style.color = "#b91c1c";
+      statusEl.style.color = "var(--danger)";
       statusEl.innerText = e.message;
     }
   }
@@ -1730,7 +2233,7 @@
     const file = input.files && input.files[0];
     if (!file) return;
     const statusEl = document.getElementById(`img-status-${qId}`);
-    statusEl.style.color = "#1e40af";
+    statusEl.style.color = "var(--primary-text)";
     statusEl.innerText = "در حال فشرده‌سازی و آپلود تصویر...";
     try {
       const compressed = await compressImageFile(file);
@@ -1738,10 +2241,10 @@
       const url = await uploadMediaToStorage(compressed, `answers/${currentExam.id}`, `${safePrefix}_${qId}.jpg`);
       saveLocalAnswer(storageKeyAns, qId, url);
       document.getElementById(`img-preview-${qId}`).innerHTML = `<img src="${url}" class="media-preview" />`;
-      statusEl.style.color = "#059669";
+      statusEl.style.color = "#166534";
       statusEl.innerText = "✓ تصویر با موفقیت ذخیره شد";
     } catch (e) {
-      statusEl.style.color = "#b91c1c";
+      statusEl.style.color = "var(--danger)";
       statusEl.innerText = e.message;
     }
   }
@@ -1804,7 +2307,8 @@
         answers: studentAnswersMap,
         auto_score: autoScore,
         max_auto_score: maxAutoScore,
-        max_total_score: maxTotalScore
+        max_total_score: maxTotalScore,
+        is_suspended: false
       };
       if (!hasManualQuestions) {
         payload.manual_score = 0;
@@ -1831,7 +2335,7 @@
     }
   }
 
-  // ==================== ۱-ب. کارنامه و نمودار پیشرفت دانش‌آموز ====================
+  // ==================== 1-ب. کارنامه و نمودار پیشرفت دانش‌آموز ====================
   function resetStudentReportView() {
     document.getElementById("student-report-dashboard").classList.add("hidden");
     document.getElementById("student-report-login-box").classList.remove("hidden");
@@ -1851,7 +2355,7 @@
     btn.innerText = "در حال دریافت کارنامه...";
 
     try {
-      const subs = await sbFetch(`submissions?select=id,exam_id,student_name,student_code,auto_score,max_auto_score,manual_score,final_score,max_total_score,teacher_feedback,submitted_at&student_code=eq.${encodeURIComponent(inputCode)}&order=submitted_at.asc`);
+      const subs = await sbFetch(`submissions?select=id,exam_id,student_name,student_code,auto_score,max_auto_score,manual_score,final_score,max_total_score,teacher_feedback,is_suspended,submitted_at&student_code=eq.${encodeURIComponent(inputCode)}&order=submitted_at.asc`);
 
       const targetNameKey = normalizeNameKey(inputName);
       const matchedSubs = (subs || []).filter(s => normalizeNameKey(s.student_name) === targetNameKey);
@@ -1866,15 +2370,15 @@
 
       const [examsList, allClassSubs] = await Promise.all([
         sbFetch(`exams?select=id,title,exam_date_shamsi,report_card_mode,report_card_at,report_card_date_shamsi,report_card_time_str&id=${idFilter}`),
-        sbFetch(`submissions?select=exam_id,auto_score,max_auto_score,final_score,max_total_score&exam_id=${idFilter}`)
+        sbFetch(`submissions?select=exam_id,auto_score,max_auto_score,final_score,max_total_score,is_suspended&exam_id=${idFilter}`)
       ]);
 
       const examMap = new Map((examsList || []).map(ex => [ex.id, ex]));
 
-      // محاسبه میانگین کلاس برای هر آزمون در مرورگر
+      // محاسبه میانگین کلاس با حذف نمرات معلق‌شده
       const classAvgMap = new Map();
       examIds.forEach(eid => {
-        const rows = (allClassSubs || []).filter(r => r.exam_id === eid);
+        const rows = (allClassSubs || []).filter(r => r.exam_id === eid && !r.is_suspended);
         const scores = rows.map(r => {
           const maxTot = Number(r.max_total_score) || 0;
           const maxAuto = Number(r.max_auto_score) || 0;
@@ -1902,12 +2406,13 @@
     document.getElementById("student-report-login-box").classList.add("hidden");
     document.getElementById("student-report-dashboard").classList.remove("hidden");
 
-    document.getElementById("rc-header-name").innerText = `کارنامه تحصیلی: ${displayName}`;
+    document.getElementById("rc-header-name").innerText = `کارنامه: ${displayName}`;
     document.getElementById("rc-header-code").innerText = `کد: ${studentCode}`;
 
-    // داده‌های آزمون‌های منتشرشده برای آمار و نمودار
+    // داده‌های آزمون‌های منتشرشده و غیرمعلق برای آمار و نمودار
     const chartPoints = [];
     chronoSubs.forEach(sub => {
+      if (sub.is_suspended) return;
       const ex = examMap.get(sub.exam_id);
       if (!ex || !isReportCardPublished(ex)) return;
 
@@ -1928,8 +2433,8 @@
           : null;
 
         chartPoints.push({
-          title: ex.title,
-          date: ex.exam_date_shamsi || "",
+          title: toLatinDigits(ex.title),
+          date: toLatinDigits(ex.exam_date_shamsi || ""),
           score20: norm20,
           avg20: avgNorm20
         });
@@ -1940,8 +2445,8 @@
     if (chartPoints.length > 0) {
       const avgAll = Math.round((chartPoints.reduce((a, b) => a + b.score20, 0) / chartPoints.length) * 100) / 100;
       const bestAll = Math.max(...chartPoints.map(p => p.score20));
-      document.getElementById("rc-stat-avg").innerText = `${avgAll} از ۲۰`;
-      document.getElementById("rc-stat-best").innerText = `${bestAll} از ۲۰`;
+      document.getElementById("rc-stat-avg").innerText = `${avgAll} از 20`;
+      document.getElementById("rc-stat-best").innerText = `${bestAll} از 20`;
       renderStudentSvgChart(chartPoints);
     } else {
       document.getElementById("rc-stat-avg").innerText = "—";
@@ -1949,30 +2454,50 @@
       document.getElementById("rc-chart-card").classList.add("hidden");
     }
 
-    // رندر کارت‌های کارنامه (جدیدترین بالا)
     const listContainer = document.getElementById("rc-exams-list");
     const reversedSubs = [...chronoSubs].reverse();
 
     listContainer.innerHTML = reversedSubs.map(sub => {
       const ex = examMap.get(sub.exam_id) || { title: "آزمون", report_card_mode: "hidden" };
       const published = isReportCardPublished(ex);
-      const dateTag = ex.exam_date_shamsi ? `<span class="badge" style="margin-right:6px;">${escapeHtml(ex.exam_date_shamsi)}</span>` : "";
+      const dateTag = ex.exam_date_shamsi ? `<span class="badge ltr" style="margin-right:6px;">${escapeHtml(ex.exam_date_shamsi)}</span>` : "";
 
-      if (!published) {
-        let waitMsg = "پاسخ‌نامه شما با موفقیت ثبت شده و در انتظار تایید و انتشار کارنامه توسط دبیر است.";
-        if (ex.report_card_mode === "scheduled" && ex.report_card_date_shamsi) {
-          waitMsg = `پاسخ‌نامه شما ثبت شده است. کارنامه این آزمون در تاریخ <b>${escapeHtml(ex.report_card_date_shamsi)}</b> ساعت <b>${escapeHtml(ex.report_card_time_str || "00:00")}</b> قابل مشاهده خواهد بود.`;
-        }
+      if (sub.is_suspended) {
+        const reasonHtml = sub.teacher_feedback
+          ? `<div class="rc-feedback-box" style="background:var(--amber-soft); border-color:#FDE68A; color:#92400E;"><strong>توضیح دبیر:</strong> ${escapeHtml(sub.teacher_feedback)}</div>`
+          : "";
         return `
-          <div class="rc-card" style="background:#f8fafc;">
+          <div class="rc-card rc-suspended">
             <div class="flex-between">
               <div>
                 <strong>${escapeHtml(ex.title)}</strong>
                 ${dateTag}
               </div>
-              <span class="badge badge-amber">⏳ کارنامه هنوز منتشر نشده</span>
+              <span class="badge badge-amber">⏸ نتیجه در حالت تعلیق</span>
             </div>
-            <div style="font-size:12px; color:#475569; margin-top:8px;">${waitMsg}</div>
+            <div style="font-size:12.5px; color:#78350F; margin-top:8px;">
+              نتیجه این آزمون با نظر دبیر به صورت موقت در حالت تعلیق قرار دارد و در میانگین کل و نمودار پیشرفت شما محاسبه نشده است.
+            </div>
+            ${reasonHtml}
+          </div>
+        `;
+      }
+
+      if (!published) {
+        let waitMsg = "پاسخ‌نامه شما با موفقیت ثبت شده و در انتظار تایید و انتشار کارنامه توسط دبیر است.";
+        if (ex.report_card_mode === "scheduled" && ex.report_card_date_shamsi) {
+          waitMsg = `پاسخ‌نامه شما ثبت شده است. کارنامه این آزمون در تاریخ <b class="ltr">${escapeHtml(ex.report_card_date_shamsi)}</b> ساعت <b class="ltr">${escapeHtml(ex.report_card_time_str || "00:00")}</b> قابل مشاهده خواهد بود.`;
+        }
+        return `
+          <div class="rc-card rc-hidden">
+            <div class="flex-between">
+              <div>
+                <strong>${escapeHtml(ex.title)}</strong>
+                ${dateTag}
+              </div>
+              <span class="badge">⏳ کارنامه هنوز منتشر نشده</span>
+            </div>
+            <div style="font-size:12.5px; color:var(--text-secondary); margin-top:8px;">${waitMsg}</div>
           </div>
         `;
       }
@@ -1989,11 +2514,11 @@
 
       const manualDisplay = maxManual === 0
         ? "ندارد"
-        : (hasManualScore ? `${sub.manual_score} از ${maxManual}` : "در حال تصحیح");
+        : (hasManualScore ? `${toLatinDigits(sub.manual_score)} از ${maxManual}` : "در حال تصحیح");
 
       const finalDisplay = effectiveFinal !== null
         ? `${effectiveFinal} از ${maxTot}`
-        : `${sub.auto_score} + ؟ از ${maxTot}`;
+        : `${toLatinDigits(sub.auto_score)} + ? از ${maxTot}`;
 
       const classAvg = classAvgMap.get(sub.exam_id);
       let avgDisplay = "—";
@@ -2001,9 +2526,9 @@
       if (classAvg !== undefined) {
         avgDisplay = `${classAvg} از ${maxTot}`;
         if (effectiveFinal !== null) {
-          if (effectiveFinal > classAvg) compareHint = `<div style="font-size:10px; color:#059669;">بالاتر از میانگین</div>`;
-          else if (effectiveFinal === classAvg) compareHint = `<div style="font-size:10px; color:#1e40af;">هم‌سطح میانگین</div>`;
-          else compareHint = `<div style="font-size:10px; color:#d97706;">قابل ارتقا</div>`;
+          if (effectiveFinal > classAvg) compareHint = `<div style="font-size:10.5px; color:var(--primary-text); font-weight:600;">بالاتر از میانگین</div>`;
+          else if (effectiveFinal === classAvg) compareHint = `<div style="font-size:10.5px; color:var(--text-secondary);">هم‌سطح میانگین</div>`;
+          else compareHint = `<div style="font-size:10.5px; color:var(--amber);">قابل ارتقا</div>`;
         }
       }
 
@@ -2015,28 +2540,28 @@
         <div class="rc-card">
           <div class="flex-between">
             <div>
-              <strong style="font-size:15px; color:#1e293b;">${escapeHtml(ex.title)}</strong>
+              <strong style="font-size:15px; color:var(--text-main);">${escapeHtml(ex.title)}</strong>
               ${dateTag}
             </div>
-            <span class="badge badge-green">✓ کارنامه منتشر شده</span>
+            <span class="badge badge-teal">✓ کارنامه منتشر شده</span>
           </div>
 
           <div class="rc-score-grid">
             <div class="rc-mini-box">
-              <div style="font-size:11px; color:#64748b;">تستی و صحیح‌غلط</div>
-              <div style="font-weight:bold; color:#1e40af; font-size:14px;">${sub.auto_score} از ${maxAuto}</div>
+              <div style="font-size:11px; color:var(--text-muted);">تستی و صحیح‌غلط</div>
+              <div style="font-weight:700; color:var(--text-main); font-size:14px;">${toLatinDigits(sub.auto_score)} از ${maxAuto}</div>
             </div>
             <div class="rc-mini-box">
-              <div style="font-size:11px; color:#64748b;">تشریحی و سایر</div>
-              <div style="font-weight:bold; color:#334155; font-size:14px;">${manualDisplay}</div>
+              <div style="font-size:11px; color:var(--text-muted);">تشریحی و سایر</div>
+              <div style="font-weight:700; color:var(--text-main); font-size:14px;">${manualDisplay}</div>
             </div>
-            <div class="rc-mini-box" style="background:#ecfdf5; border-color:#a7f3d0;">
-              <div style="font-size:11px; color:#065f46;">نمره کل نهایی</div>
-              <div style="font-weight:bold; color:#059669; font-size:16px;">${finalDisplay}</div>
+            <div class="rc-mini-box" style="background:var(--primary-soft); border-color:var(--primary-border);">
+              <div style="font-size:11px; color:var(--primary-text);">نمره کل نهایی</div>
+              <div style="font-weight:800; color:var(--primary); font-size:16px;">${finalDisplay}</div>
             </div>
             <div class="rc-mini-box">
-              <div style="font-size:11px; color:#64748b;">میانگین کلاس</div>
-              <div style="font-weight:bold; color:#475569; font-size:14px;">${avgDisplay}</div>
+              <div style="font-size:11px; color:var(--text-muted);">میانگین کلاس</div>
+              <div style="font-weight:700; color:var(--text-secondary); font-size:14px;">${avgDisplay}</div>
               ${compareHint}
             </div>
           </div>
@@ -2052,11 +2577,11 @@
     chartCard.classList.remove("hidden");
 
     const count = points.length;
-    const colW = 110;
-    const width = Math.max(360, count * colW + 60);
-    const height = 210;
-    const padTop = 28;
-    const padBottom = 46;
+    const colW = count === 1 ? 220 : 155;
+    const width = Math.max(340, count * colW + 70);
+    const height = 230;
+    const padTop = 30;
+    const padBottom = 58;
     const chartH = height - padTop - padBottom;
 
     const getY = (val) => padTop + chartH - ((Math.min(20, Math.max(0, val)) / 20) * chartH);
@@ -2065,8 +2590,8 @@
     [0, 5, 10, 15, 20].forEach(tick => {
       const y = getY(tick);
       gridLines += `
-        <line x1="32" y1="${y}" x2="${width - 14}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="3,3" />
-        <text x="26" y="${y + 4}" font-size="10" fill="#64748b" text-anchor="end">${tick}</text>
+        <line x1="34" y1="${y}" x2="${width - 16}" y2="${y}" stroke="#E2E8F0" stroke-dasharray="3,3" />
+        <text x="27" y="${y + 4}" font-size="10.5" fill="#64748B" text-anchor="end">${tick}</text>
       `;
     });
 
@@ -2074,35 +2599,47 @@
     let avgPolylinePts = [];
 
     points.forEach((p, idx) => {
-      const cx = 40 + idx * colW + colW / 2;
-      const barW = 34;
+      const cx = 42 + idx * colW + colW / 2;
+      const barW = 36;
       const barX = cx - barW / 2;
       const barY = getY(p.score20);
-      const barH = Math.max(2, (padTop + chartH) - barY);
-      const shortTitle = p.title.length > 14 ? p.title.slice(0, 13) + "…" : p.title;
+      const barH = Math.max(3, (padTop + chartH) - barY);
+
+      // تقسیم عنوان بلند به 2 خط بدون بریدگی زشت
+      const words = p.title.split(" ");
+      let line1 = p.title;
+      let line2 = "";
+      if (p.title.length > 18 && words.length > 1) {
+        const mid = Math.ceil(words.length / 2);
+        line1 = words.slice(0, mid).join(" ");
+        line2 = words.slice(mid).join(" ");
+      }
 
       barsHtml += `
-        <rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" rx="6" fill="#4338ca" opacity="0.88" />
-        <text x="${cx}" y="${barY - 6}" font-size="11" font-weight="bold" fill="#312e81" text-anchor="middle">${p.score20}</text>
-        <text x="${cx}" y="${height - 24}" font-size="10" fill="#334155" text-anchor="middle">${escapeHtml(shortTitle)}</text>
-        <text x="${cx}" y="${height - 10}" font-size="9" fill="#64748b" text-anchor="middle">${escapeHtml(p.date)}</text>
+        <rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" rx="7" fill="#0D9488" opacity="0.92" />
+        <text x="${cx}" y="${barY - 7}" font-size="11.5" font-weight="800" fill="#115E59" text-anchor="middle">${p.score20}</text>
+        <text x="${cx}" y="${height - 36}" font-size="10.5" font-weight="600" fill="#1E293B" text-anchor="middle">${escapeHtml(line1)}</text>
+        ${line2 ? `<text x="${cx}" y="${height - 22}" font-size="10" fill="#334155" text-anchor="middle">${escapeHtml(line2)}</text>` : ""}
+        <text x="${cx}" y="${height - 8}" font-size="9.5" fill="#64748B" text-anchor="middle">${escapeHtml(p.date)}</text>
       `;
 
       if (p.avg20 !== null) {
         const ay = getY(p.avg20);
         avgPolylinePts.push(`${cx},${ay}`);
         barsHtml += `
-          <circle cx="${cx}" cy="${ay}" r="4.5" fill="#f59e0b" stroke="#fff" stroke-width="1.5" />
+          <circle cx="${cx}" cy="${ay}" r="5" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2" />
+          <rect x="${barX + barW + 5}" y="${ay - 9}" width="38" height="17" rx="5" fill="#FFFBEB" stroke="#FDE68A" />
+          <text x="${barX + barW + 24}" y="${ay + 3}" font-size="9.5" font-weight="700" fill="#92400E" text-anchor="middle">${p.avg20}</text>
         `;
       }
     });
 
     const avgLineHtml = avgPolylinePts.length > 1
-      ? `<polyline fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4,3" points="${avgPolylinePts.join(" ")}" />`
+      ? `<polyline fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-dasharray="4,3" points="${avgPolylinePts.join(" ")}" />`
       : "";
 
     container.innerHTML = `
-      <svg width="100%" viewBox="0 0 ${width} ${height}" style="min-width:${Math.min(width, 420)}px; max-height:230px;">
+      <svg width="100%" viewBox="0 0 ${width} ${height}" style="min-width:${Math.min(width, 360)}px; max-height:245px;">
         ${gridLines}
         ${barsHtml}
         ${avgLineHtml}
@@ -2110,7 +2647,7 @@
     `;
   }
 
-  // ==================== ۲. منطق دبیران + انتشار کارنامه + پاکسازی رسانه ====================
+  // ==================== 2. منطق دبیران ====================
   function toggleDisplayModeOptions() {
     const mode = document.getElementById("new-exam-display-mode").value;
     document.getElementById("allow-back-option-box").classList.toggle("hidden", mode === "all_in_one");
@@ -2128,7 +2665,7 @@
     let manualPts = 0;
 
     items.forEach(item => {
-      const val = parseFloat(toEnglishDigits(item.querySelector(".q-points").value));
+      const val = parseFloat(toLatinDigits(item.querySelector(".q-points").value));
       const pts = isNaN(val) ? 0 : val;
       total += pts;
       const type = item.dataset.type;
@@ -2151,29 +2688,29 @@
     totalEl.innerText = total;
     countEl.innerText = `${items.length} سوال`;
     breakEl.innerText = items.length > 0
-      ? `(تستی/صحیح‌غلط: ${autoPts} | تشریحی/سایر: ${manualPts})`
+      ? `(تستی: ${autoPts} | تشریحی: ${manualPts})`
       : "";
 
     const targetInput = document.getElementById("target-exam-points");
     const statusEl = document.getElementById("live-target-status");
-    const targetVal = parseFloat(toEnglishDigits(targetInput ? targetInput.value : ""));
+    const targetVal = parseFloat(toLatinDigits(targetInput ? targetInput.value : ""));
 
     if (isNaN(targetVal) || targetVal <= 0) {
       statusEl.className = "badge";
-      statusEl.innerText = "بدون سقف مشخص";
+      statusEl.innerText = "بدون سقف";
       return;
     }
 
     const diff = Math.round((targetVal - total) * 100) / 100;
     if (diff === 0) {
       statusEl.className = "badge badge-green";
-      statusEl.innerText = `✓ دقیقاً تکمیل شد (${total} از ${targetVal})`;
+      statusEl.innerText = `✓ تکمیل شد (${total} از ${targetVal})`;
     } else if (diff > 0) {
       statusEl.className = "badge badge-amber";
       statusEl.innerText = `${diff} نمره باقی‌مانده تا ${targetVal}`;
     } else {
       statusEl.className = "badge badge-red";
-      statusEl.innerText = `⚠️ ${Math.abs(diff)} نمره بیشتر از ${targetVal}`;
+      statusEl.innerText = `${Math.abs(diff)} نمره بیشتر از ${targetVal}`;
     }
   }
 
@@ -2203,7 +2740,7 @@
             body: JSON.stringify({ is_active: false })
           }).catch(() => {});
         }
-        alert(`مهلت استفاده شما از سامانه در تاریخ ${teacher.expires_date_shamsi || ""} به پایان رسیده و حساب شما به حالت تعلیق درآمده است.\nتمام آزمون‌ها و اطلاعات شما محفوظ است؛ برای تمدید دسترسی با مدیر سامانه تماس بگیرید.`);
+        alert(`مهلت استفاده شما از سامانه در تاریخ ${toLatinDigits(teacher.expires_date_shamsi || "")} به پایان رسیده و حساب شما به حالت تعلیق درآمده است.\nتمام آزمون‌ها و اطلاعات شما محفوظ است؛ برای تمدید دسترسی با مدیر سامانه تماس بگیرید.`);
         return;
       }
 
@@ -2215,13 +2752,13 @@
       loggedTeacher = teacher;
       document.getElementById("teacher-login-box").classList.add("hidden");
       document.getElementById("teacher-dashboard").classList.remove("hidden");
-      document.getElementById("logged-teacher-name").innerText = `خوش آمدید، ${teacher.name}`;
+      document.getElementById("logged-teacher-name").innerText = teacher.name;
       document.getElementById("logged-teacher-subject").innerText = teacher.subject || "دبیر";
 
       const expBadge = document.getElementById("logged-teacher-expiry");
       if (teacher.expires_date_shamsi) {
         expBadge.classList.remove("hidden");
-        expBadge.innerText = `اعتبار تا: ${teacher.expires_date_shamsi}`;
+        expBadge.innerText = `اعتبار تا: ${toLatinDigits(teacher.expires_date_shamsi)}`;
       } else {
         expBadge.classList.add("hidden");
       }
@@ -2247,8 +2784,8 @@
   function showTeacherTab(tab) {
     document.getElementById("teacher-tab-create").classList.toggle("hidden", tab !== "create");
     document.getElementById("teacher-tab-manage").classList.toggle("hidden", tab !== "manage");
-    document.getElementById("tab-create").className = tab === "create" ? "btn-tab-idle" : "btn-outline";
-    document.getElementById("tab-manage").className = tab === "manage" ? "btn-tab-idle" : "btn-outline";
+    document.getElementById("tab-create").className = tab === "create" ? "btn-tab-active" : "btn-tab-idle";
+    document.getElementById("tab-manage").className = tab === "manage" ? "btn-tab-active" : "btn-tab-idle";
     if (tab === "manage") loadTeacherExams();
   }
 
@@ -2321,7 +2858,7 @@
       alert("خطا در دریافت سوالات آزمون قبلی: " + e.message);
     } finally {
       btn.disabled = false;
-      btn.innerText = "+ افزودن سوالات این آزمون";
+      btn.innerText = "+ افزودن سوالات";
     }
   }
 
@@ -2352,7 +2889,7 @@
 
 نکات مهم:
 - مقدار type می‌تواند یکی از موارد mcq (چهارگزینه‌ای)، true_false (صحیح و غلط)، descriptive (تشریحی)، voice (پاسخ ویسی) یا image (پاسخ تصویری) باشد.
-- در سوالات چهارگزینه‌ای، مقدار answer باید دقیقاً یکی از ۴ متن داخل options باشد.
+- در سوالات چهارگزینه‌ای، مقدار answer باید دقیقاً یکی از 4 متن داخل options باشد.
 - در سوالات صحیح و غلط، مقدار answer باید فقط "true" (برای صحیح) یا "false" (برای غلط) باشد.`;
 
     navigator.clipboard.writeText(promptText);
@@ -2387,7 +2924,7 @@
         } else if (/^(پاسخ|جواب|کلید|معیار|answer)\s*:/i.test(line)) {
           answer = line.split(":").slice(1).join(":").trim();
         } else if (/^(بارم|نمره|points)\s*:/i.test(line)) {
-          const p = parseFloat(toEnglishDigits(line.split(":").slice(1).join(":")));
+          const p = parseFloat(toLatinDigits(line.split(":").slice(1).join(":")));
           if (!isNaN(p)) points = p;
         } else if (!question) {
           question = line;
@@ -2415,9 +2952,9 @@
     if (["text", "essay", "short_answer"].includes(rawType)) rawType = "descriptive";
     if (!["mcq", "true_false", "descriptive", "voice", "image"].includes(rawType)) rawType = "descriptive";
 
-    const qText = String(item.question || item.question_text || item.title || "").trim();
-    const points = parseFloat(toEnglishDigits(item.points ?? 1)) || 1;
-    let options = Array.isArray(item.options) ? item.options.map(o => String(o).trim()) : [];
+    const qText = toLatinDigits(String(item.question || item.question_text || item.title || "").trim());
+    const points = parseFloat(toLatinDigits(item.points ?? 1)) || 1;
+    let options = Array.isArray(item.options) ? item.options.map(o => toLatinDigits(String(o).trim())) : [];
     let ans = item.answer !== undefined ? item.answer : (item.correct_answer !== undefined ? item.correct_answer : "");
 
     if (rawType === "mcq") {
@@ -2428,14 +2965,14 @@
       if (letterMap[normAns.toLowerCase()] !== undefined && options[letterMap[normAns.toLowerCase()]]) {
         ans = options[letterMap[normAns.toLowerCase()]];
       } else {
-        ans = String(ans).trim();
+        ans = toLatinDigits(String(ans).trim());
       }
     } else if (rawType === "true_false") {
       const normAns = normalizeFa(String(ans)).toLowerCase();
       ans = (ans === false || ["false", "غلط", "نادرست", "0"].includes(normAns)) ? "false" : "true";
       options = null;
     } else {
-      ans = String(ans || "").trim();
+      ans = toLatinDigits(String(ans || "").trim());
       options = null;
     }
 
@@ -2564,19 +3101,19 @@
         <div class="grid-2" style="margin-top:8px;">
           ${[1,2,3,4].map(n => `
             <div style="display:flex; align-items:center; gap:6px;">
-              <input type="radio" name="correct_${uid}" value="${n}" ${n === checkedIdx ? "checked" : ""} />
+              <input type="radio" name="correct_${uid}" value="${n}" ${n === checkedIdx ? "checked" : ""} style="accent-color:var(--primary);" />
               <input type="text" class="q-opt-${n}" value="${escapeHtml(opts[n - 1] || "")}" placeholder="گزینه ${n}" />
             </div>
           `).join("")}
         </div>
-        <div style="font-size:11px; color:#64748b; margin-top:4px;">دایره کنار گزینه صحیح را انتخاب کنید.</div>
+        <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">دایره کنار گزینه صحیح را انتخاب کنید.</div>
       `;
     } else if (type === "true_false") {
       const isFalse = existingQ && (existingQ.correct_answer === "false" || existingQ.correct_answer === false);
       bodyHtml = `
         <div class="flex-gap" style="margin-top:8px; font-size:13px;">
-          <label style="display:flex; align-items:center; gap:5px; margin:0;"><input type="radio" name="correct_${uid}" value="true" ${!isFalse ? "checked" : ""} /> پاسخ صحیح: <b>صحیح</b></label>
-          <label style="display:flex; align-items:center; gap:5px; margin:0;"><input type="radio" name="correct_${uid}" value="false" ${isFalse ? "checked" : ""} /> پاسخ صحیح: <b>غلط</b></label>
+          <label style="display:flex; align-items:center; gap:5px; margin:0;"><input type="radio" name="correct_${uid}" value="true" ${!isFalse ? "checked" : ""} style="accent-color:var(--primary);" /> پاسخ صحیح: <b>صحیح</b></label>
+          <label style="display:flex; align-items:center; gap:5px; margin:0;"><input type="radio" name="correct_${uid}" value="false" ${isFalse ? "checked" : ""} style="accent-color:var(--primary);" /> پاسخ صحیح: <b>غلط</b></label>
         </div>
       `;
     } else {
@@ -2585,7 +3122,7 @@
         : type === "image"
         ? "توضیح یا پاسخ نمونه برای تصویر ارسالی دانش‌آموز..."
         : "پاسخ نمونه و معیار تصحیح (برای جمینای)...";
-      bodyHtml = `<textarea class="q-rubric" style="margin-top:8px; background:#fffbeb;" rows="2" placeholder="${placeholder}">${escapeHtml(existingQ ? existingQ.correct_answer : "")}</textarea>`;
+      bodyHtml = `<textarea class="q-rubric" style="margin-top:8px;" rows="2" placeholder="${placeholder}">${escapeHtml(existingQ ? existingQ.correct_answer : "")}</textarea>`;
     }
 
     const existingMedia = existingQ && existingQ.media_url ? existingQ.media_url : "";
@@ -2600,17 +3137,17 @@
 
     div.innerHTML = `
       <div class="flex-between" style="margin-bottom:8px;">
-        <span class="badge badge-blue">${typeLabel}</span>
+        <span class="badge badge-teal">${typeLabel}</span>
         <div class="flex-gap">
           <span style="font-size:12px;">بارم:</span>
-          <input type="number" step="0.25" min="0" value="${existingQ ? existingQ.points : 1}" oninput="updateTotalPointsSummary()" onchange="updateTotalPointsSummary()" class="q-points" style="width:65px; padding:4px; text-align:center;" />
-          <button type="button" onclick="duplicateSingleQuestion(this)" class="btn-outline" style="padding:4px 9px;" title="تکثیر این سوال">کپی سوال</button>
+          <input type="number" step="0.25" min="0" value="${existingQ ? toLatinDigits(existingQ.points) : 1}" oninput="updateTotalPointsSummary()" onchange="updateTotalPointsSummary()" class="q-points" style="width:65px; padding:4px; text-align:center;" />
+          <button type="button" onclick="duplicateSingleQuestion(this)" class="btn-outline" style="padding:4px 9px;" title="تکثیر این سوال">کپی</button>
           <button type="button" onclick="removeBuilderQuestion(this)" class="btn-danger">حذف</button>
         </div>
       </div>
       <input type="text" class="q-text" value="${escapeHtml(existingQ ? existingQ.question_text : "")}" placeholder="صورت سوال را بنویسید..." />
       <div style="margin-top:8px; font-size:12px;">
-        <label style="font-weight:normal; color:#475569;">تصویر ضمیمه سوال (اختیاری - نمودار، نقشه یا شکل):</label>
+        <label style="font-weight:normal; color:var(--text-muted);">تصویر ضمیمه سوال (اختیاری - نمودار، نقشه یا شکل):</label>
         <input type="file" accept="image/*" onchange="handleQuestionMediaUpload(this, '${uid}')" style="font-size:12px; padding:5px;" />
         <input type="hidden" class="q-media-url" value="${escapeHtml(existingMedia)}" />
         <div id="q-media-preview-${uid}">
@@ -2671,7 +3208,7 @@
     const file = input.files && input.files[0];
     if (!file) return;
     const previewBox = document.getElementById(`q-media-preview-${uid}`);
-    previewBox.innerHTML = `<span style="font-size:12px; color:#1e40af;">در حال آپلود تصویر سوال...</span>`;
+    previewBox.innerHTML = `<span style="font-size:12px; color:var(--primary-text);">در حال آپلود تصویر سوال...</span>`;
     try {
       const compressed = await compressImageFile(file);
       const url = await uploadMediaToStorage(compressed, "questions", `${uid}.jpg`);
@@ -2679,14 +3216,14 @@
       item.querySelector(".q-media-url").value = url;
       previewBox.innerHTML = `<img src="${url}" class="media-preview" style="max-height:140px;" />`;
     } catch (e) {
-      previewBox.innerHTML = `<span style="font-size:12px; color:#b91c1c;">${e.message}</span>`;
+      previewBox.innerHTML = `<span style="font-size:12px; color:var(--danger);">${e.message}</span>`;
     }
   }
 
   async function saveNewOrEditedExam() {
     if (!loggedTeacher) return;
-    const title = document.getElementById("new-exam-title").value.trim();
-    const desc = document.getElementById("new-exam-desc").value.trim();
+    const title = toLatinDigits(document.getElementById("new-exam-title").value.trim());
+    const desc = toLatinDigits(document.getElementById("new-exam-desc").value.trim());
     const displayMode = document.getElementById("new-exam-display-mode").value;
     const reportMode = document.getElementById("new-exam-report-mode").value;
     const allowBack = document.getElementById("new-exam-allow-back").checked;
@@ -2700,7 +3237,7 @@
       return;
     }
 
-    let duration = parseInt(document.getElementById("new-exam-duration").value, 10) || 20;
+    let duration = parseInt(toLatinDigits(document.getElementById("new-exam-duration").value), 10) || 20;
     let dateShamsi = null;
     let startTimeStr = null;
     let endTimeStr = null;
@@ -2708,15 +3245,15 @@
     let endAtIso = null;
 
     if (scheduleType === "timed") {
-      dateShamsi = toEnglishDigits(document.getElementById("new-exam-date").value).trim();
-      startTimeStr = toEnglishDigits(document.getElementById("new-exam-start-time").value).trim();
-      endTimeStr = toEnglishDigits(document.getElementById("new-exam-end-time").value).trim();
+      dateShamsi = toLatinDigits(document.getElementById("new-exam-date").value).trim();
+      startTimeStr = toLatinDigits(document.getElementById("new-exam-start-time").value).trim();
+      endTimeStr = toLatinDigits(document.getElementById("new-exam-end-time").value).trim();
 
       startAtIso = buildIranIsoTimestamp(dateShamsi, startTimeStr);
       endAtIso = buildIranIsoTimestamp(dateShamsi, endTimeStr);
 
       if (!startAtIso || !endAtIso) {
-        alert("فرمت تاریخ شمسی (مثلاً 1405/09/20) یا ساعت ۲۴ ساعته (مثلاً 10:00 و 10:45) صحیح نیست.");
+        alert("فرمت تاریخ شمسی (مثلاً 1405/09/20) یا ساعت 24 ساعته (مثلاً 10:00 و 10:45) صحیح نیست.");
         return;
       }
       const diffMins = Math.round((new Date(endAtIso).getTime() - new Date(startAtIso).getTime()) / 60000);
@@ -2731,8 +3268,8 @@
     let reportTimeStr = null;
     let reportAtIso = null;
     if (reportMode === "scheduled") {
-      reportDateShamsi = toEnglishDigits(document.getElementById("new-exam-report-date").value).trim();
-      reportTimeStr = toEnglishDigits(document.getElementById("new-exam-report-time").value).trim();
+      reportDateShamsi = toLatinDigits(document.getElementById("new-exam-report-date").value).trim();
+      reportTimeStr = toLatinDigits(document.getElementById("new-exam-report-time").value).trim();
       reportAtIso = buildIranIsoTimestamp(reportDateShamsi, reportTimeStr);
       if (!reportAtIso) {
         alert("فرمت تاریخ یا ساعت انتشار کارنامه صحیح نیست (مثال: 1405/09/21 و 18:00).");
@@ -2797,20 +3334,20 @@
         const type = item.dataset.type;
         const uid = item.dataset.uid;
         const qid = item.dataset.qid;
-        const qText = item.querySelector(".q-text").value.trim();
+        const qText = toLatinDigits(item.querySelector(".q-text").value.trim());
         const mediaUrl = item.querySelector(".q-media-url").value.trim() || null;
-        const points = parseFloat(item.querySelector(".q-points").value) || 1;
+        const points = parseFloat(toLatinDigits(item.querySelector(".q-points").value)) || 1;
         let options = null;
         let correctAnswer = "";
 
         if (type === "mcq") {
-          options = [1,2,3,4].map(n => item.querySelector(`.q-opt-${n}`).value.trim());
+          options = [1,2,3,4].map(n => toLatinDigits(item.querySelector(`.q-opt-${n}`).value.trim()));
           const checkedNum = parseInt(item.querySelector(`input[name="correct_${uid}"]:checked`).value, 10);
           correctAnswer = options[checkedNum - 1];
         } else if (type === "true_false") {
           correctAnswer = item.querySelector(`input[name="correct_${uid}"]:checked`).value;
         } else {
-          correctAnswer = item.querySelector(".q-rubric").value.trim();
+          correctAnswer = toLatinDigits(item.querySelector(".q-rubric").value.trim());
         }
 
         const qObj = {
@@ -2876,31 +3413,31 @@
 
       if (isDuplicate) {
         editingExamId = null;
-        document.getElementById("builder-mode-heading").innerText = `داپلیکیت (کپی) از آزمون: ${ex.title}`;
+        document.getElementById("builder-mode-heading").innerText = `داپلیکیت (کپی) از آزمون: ${toLatinDigits(ex.title)}`;
         document.getElementById("btn-cancel-edit").classList.remove("hidden");
         document.getElementById("btn-save-exam").innerText = "انتشار به عنوان آزمون جدید";
-        document.getElementById("new-exam-title").value = `${ex.title} (کپی)`;
+        document.getElementById("new-exam-title").value = `${toLatinDigits(ex.title)} (کپی)`;
       } else {
         editingExamId = ex.id;
-        document.getElementById("builder-mode-heading").innerText = `ویرایش آزمون: ${ex.title}`;
+        document.getElementById("builder-mode-heading").innerText = `ویرایش آزمون: ${toLatinDigits(ex.title)}`;
         document.getElementById("btn-cancel-edit").classList.remove("hidden");
         document.getElementById("btn-save-exam").innerText = "بروزرسانی و ذخیره تغییرات";
-        document.getElementById("new-exam-title").value = ex.title || "";
+        document.getElementById("new-exam-title").value = toLatinDigits(ex.title || "");
       }
 
-      document.getElementById("new-exam-desc").value = ex.description || "";
+      document.getElementById("new-exam-desc").value = toLatinDigits(ex.description || "");
       document.getElementById("new-exam-display-mode").value = ex.display_mode || "all_in_one";
       document.getElementById("new-exam-report-mode").value = ex.report_card_mode || "hidden";
-      document.getElementById("new-exam-report-date").value = ex.report_card_date_shamsi || getTodayShamsiStr();
-      document.getElementById("new-exam-report-time").value = ex.report_card_time_str || "18:00";
+      document.getElementById("new-exam-report-date").value = toLatinDigits(ex.report_card_date_shamsi || getTodayShamsiStr());
+      document.getElementById("new-exam-report-time").value = toLatinDigits(ex.report_card_time_str || "18:00");
       document.getElementById("new-exam-allow-back").checked = ex.allow_back !== false;
       document.getElementById("new-exam-shuffle").checked = Boolean(ex.shuffle_questions);
       document.getElementById("new-exam-show-teacher").checked = Boolean(ex.show_teacher_name);
       document.getElementById("new-exam-schedule-type").value = ex.schedule_type || "duration_only";
-      document.getElementById("new-exam-date").value = ex.exam_date_shamsi || getTodayShamsiStr();
-      document.getElementById("new-exam-start-time").value = ex.start_time_str || "10:00";
-      document.getElementById("new-exam-end-time").value = ex.end_time_str || "10:45";
-      document.getElementById("new-exam-duration").value = ex.duration_minutes || 20;
+      document.getElementById("new-exam-date").value = toLatinDigits(ex.exam_date_shamsi || getTodayShamsiStr());
+      document.getElementById("new-exam-start-time").value = toLatinDigits(ex.start_time_str || "10:00");
+      document.getElementById("new-exam-end-time").value = toLatinDigits(ex.end_time_str || "10:45");
+      document.getElementById("new-exam-duration").value = toLatinDigits(ex.duration_minutes || 20);
       toggleScheduleInputs();
       toggleDisplayModeOptions();
       toggleReportScheduleInputs();
@@ -2929,13 +3466,13 @@
   function getReportStatusBadgeHtml(ex) {
     const mode = ex.report_card_mode || "hidden";
     if (mode === "published") {
-      return `<span class="badge badge-green" style="margin-right:4px;">کارنامه منتشر شده</span>`;
+      return `<span class="badge badge-teal">کارنامه منتشر شده</span>`;
     }
     if (mode === "scheduled") {
       const pub = isReportCardPublished(ex);
-      return `<span class="badge ${pub ? 'badge-green' : 'badge-amber'}" style="margin-right:4px;">کارنامه: ${escapeHtml(ex.report_card_date_shamsi || "")} (${escapeHtml(ex.report_card_time_str || "")})</span>`;
+      return `<span class="badge ${pub ? 'badge-teal' : 'badge-amber'}">کارنامه: <span class="ltr">${escapeHtml(ex.report_card_date_shamsi || "")} (${escapeHtml(ex.report_card_time_str || "")})</span></span>`;
     }
-    return `<span class="badge badge-amber" style="margin-right:4px;">کارنامه مخفی</span>`;
+    return `<span class="badge badge-amber">کارنامه مخفی</span>`;
   }
 
   async function loadTeacherExams() {
@@ -2946,31 +3483,38 @@
       const data = await sbFetch(`exams?teacher_id=eq.${loggedTeacher.id}&order=created_at.desc`);
       teacherExamsCache = data || [];
       if (teacherExamsCache.length === 0) {
-        listEl.innerHTML = `<div style="font-size:13px; color:#64748b;">شما هنوز آزمونی نساخته‌اید. روی «+ ساخت آزمون جدید» کلیک کنید.</div>`;
+        listEl.innerHTML = `<div style="font-size:13px; color:var(--text-muted);">شما هنوز آزمونی نساخته‌اید. روی «+ ساخت آزمون جدید» کلیک کنید.</div>`;
         return;
       }
       listEl.innerHTML = teacherExamsCache.map(ex => {
         const link = `${window.location.origin}${window.location.pathname}?exam=${ex.id}`;
         const timeInfo = ex.schedule_type === "timed" && ex.start_time_str
-          ? `${escapeHtml(ex.exam_date_shamsi || "")} | ${ex.start_time_str} تا ${ex.end_time_str}`
-          : `${ex.duration_minutes} دقیقه`;
+          ? `<span class="ltr">${escapeHtml(ex.exam_date_shamsi || "")}</span> | <span class="ltr">${escapeHtml(ex.start_time_str)} تا ${escapeHtml(ex.end_time_str)}</span>`
+          : `${toLatinDigits(ex.duration_minutes)} دقیقه`;
         const rcBadge = getReportStatusBadgeHtml(ex);
         return `
           <div class="exam-row">
             <div>
-              <strong>${escapeHtml(ex.title)}</strong>
-              <span class="badge ${ex.is_active ? 'badge-green' : 'badge-red'}" style="margin-right:6px;">${ex.is_active ? 'فعال' : 'بسته'}</span>
-              ${rcBadge}
-              <div style="font-size:11px; color:#64748b; margin-top:2px;">زمان‌بندی: ${timeInfo}</div>
+              <div class="flex-gap" style="margin-bottom:4px;">
+                <strong style="font-size:14.5px;">${escapeHtml(ex.title)}</strong>
+                <span class="badge ${ex.is_active ? 'badge-green' : 'badge-red'}">${ex.is_active ? 'فعال' : 'بسته'}</span>
+                ${rcBadge}
+              </div>
+              <div style="font-size:12px; color:var(--text-muted);">زمان‌بندی: ${timeInfo}</div>
             </div>
             <div class="flex-gap">
+              <button onclick="viewSubmissions('${ex.id}', 'teacher')" class="btn-primary" style="width:auto; padding:7px 14px; font-size:12.5px;">کارنامه و پاسخ‌ها</button>
               <button onclick="navigator.clipboard.writeText('${link}'); alert('لینک مستقیم آزمون کپی شد')" class="btn-outline">کپی لینک</button>
-              <button onclick="duplicateExam('${ex.id}')" class="btn-teal" title="ساخت آزمون جدید از روی این آزمون برای کلاس دیگر">کپی</button>
-              <button onclick="startEditExam('${ex.id}')" class="btn-warning">ویرایش</button>
-              <button onclick="toggleExamStatus('${ex.id}', ${!ex.is_active}, 'teacher')" class="btn-outline">${ex.is_active ? 'بستن' : 'فعال‌سازی'}</button>
-              <button onclick="cleanupExamMedia('${ex.id}', 'teacher')" class="btn-outline" title="حذف فایل‌های ویس و عکس برای آزادسازی فضای سرور بدون حذف نمرات">🧹 پاکسازی ویس و عکس</button>
-              <button onclick="viewSubmissions('${ex.id}', 'teacher')" class="btn-tab-idle" style="padding:6px 12px; font-size:12px;">کارنامه و پاسخ‌ها</button>
-              <button onclick="deleteExam('${ex.id}', 'teacher')" class="btn-danger" title="حذف کامل آزمون">حذف</button>
+              <div class="menu-wrapper">
+                <button type="button" onclick="toggleExamRowMenu('${ex.id}', event)" class="btn-dots" title="گزینه‌های بیشتر">⋮</button>
+                <div id="exam-menu-${ex.id}" class="dropdown-menu hidden">
+                  <button type="button" onclick="startEditExam('${ex.id}')" class="dropdown-item">✏️ ویرایش آزمون</button>
+                  <button type="button" onclick="duplicateExam('${ex.id}')" class="dropdown-item">📑 کپی (داپلیکیت) آزمون</button>
+                  <button type="button" onclick="toggleExamStatus('${ex.id}', ${!ex.is_active}, 'teacher')" class="dropdown-item">${ex.is_active ? '🔒 بستن آزمون' : '🔓 فعال‌سازی آزمون'}</button>
+                  <button type="button" onclick="cleanupExamMedia('${ex.id}', 'teacher')" class="dropdown-item">🧹 پاکسازی ویس و عکس‌ها</button>
+                  <button type="button" onclick="deleteExam('${ex.id}', 'teacher')" class="dropdown-item danger">🗑️ حذف کامل آزمون</button>
+                </div>
+              </div>
             </div>
           </div>
         `;
@@ -3071,7 +3615,7 @@
     loadActiveExamsForStudent(true);
   }
 
-  // ==================== کارنامه آزمون، انتشار کارنامه و ثبت نمرات جمینای ====================
+  // ==================== کارنامه آزمون، پنجره مدیریت دانش‌آموز و ثبت نمرات جمینای ====================
   function toggleGradeImportBox(target) {
     const prefix = target === "teacher" ? "" : "admin-";
     document.getElementById(`${prefix}grade-import-box`).classList.toggle("hidden");
@@ -3088,20 +3632,20 @@
     if (!badge || !exam) return;
     const mode = exam.report_card_mode || "hidden";
     if (mode === "published") {
-      badge.className = "badge badge-green";
-      badge.innerText = "✓ کارنامه منتشر شده است (دانش‌آموزان می‌بینند)";
+      badge.className = "badge badge-teal";
+      badge.innerText = "✓ کارنامه منتشر شده است";
     } else if (mode === "scheduled") {
       const pub = isReportCardPublished(exam);
-      badge.className = pub ? "badge badge-green" : "badge badge-amber";
+      badge.className = pub ? "badge badge-teal" : "badge badge-amber";
       badge.innerText = pub
-        ? `✓ منتشر شده (زمان‌بندی: ${exam.report_card_date_shamsi} - ${exam.report_card_time_str})`
-        : `⏰ زمان‌بندی انتشار: ${exam.report_card_date_shamsi} ساعت ${exam.report_card_time_str}`;
+        ? `✓ منتشر شده (${toLatinDigits(exam.report_card_date_shamsi)} - ${toLatinDigits(exam.report_card_time_str)})`
+        : `⏰ زمان‌بندی انتشار: ${toLatinDigits(exam.report_card_date_shamsi)} ساعت ${toLatinDigits(exam.report_card_time_str)}`;
     } else {
       badge.className = "badge badge-amber";
-      badge.innerText = "🔒 کارنامه مخفی است (عدم انتشار)";
+      badge.innerText = "🔒 کارنامه مخفی است";
     }
-    document.getElementById("teacher-inline-rc-date").value = exam.report_card_date_shamsi || getTodayShamsiStr();
-    document.getElementById("teacher-inline-rc-time").value = exam.report_card_time_str || "18:00";
+    document.getElementById("teacher-inline-rc-date").value = toLatinDigits(exam.report_card_date_shamsi || getTodayShamsiStr());
+    document.getElementById("teacher-inline-rc-time").value = toLatinDigits(exam.report_card_time_str || "18:00");
   }
 
   async function updateReportCardPublishSetting(target, newMode) {
@@ -3113,11 +3657,11 @@
     let reportAtIso = null;
 
     if (newMode === "scheduled") {
-      reportDateShamsi = toEnglishDigits(document.getElementById("teacher-inline-rc-date").value).trim();
-      reportTimeStr = toEnglishDigits(document.getElementById("teacher-inline-rc-time").value).trim();
+      reportDateShamsi = toLatinDigits(document.getElementById("teacher-inline-rc-date").value).trim();
+      reportTimeStr = toLatinDigits(document.getElementById("teacher-inline-rc-time").value).trim();
       reportAtIso = buildIranIsoTimestamp(reportDateShamsi, reportTimeStr);
       if (!reportAtIso) {
-        alert("فرمت تاریخ شمسی (مثلاً 1405/09/21) یا ساعت ۲۴ ساعته (مثلاً 18:00) صحیح نیست.");
+        alert("فرمت تاریخ شمسی (مثلاً 1405/09/21) یا ساعت 24 ساعته (مثلاً 18:00) صحیح نیست.");
         return;
       }
     }
@@ -3154,17 +3698,6 @@
     }
   }
 
-  async function deleteSingleSubmission(subId, studentName, target) {
-    if (!confirm(`آیا از حذف پاسخ‌نامه «${studentName}» از کارنامه این آزمون مطمئن هستید؟`)) return;
-    const pack = target === "teacher" ? teacherManageData : adminManageData;
-    try {
-      await sbFetch(`submissions?id=eq.${subId}`, { method: "DELETE" });
-      await viewSubmissions(pack.exam.id, target);
-    } catch (e) {
-      alert("خطا در حذف پاسخ‌نامه: " + e.message);
-    }
-  }
-
   async function viewSubmissions(examId, target) {
     const [exams, questions, submissions] = await Promise.all([
       sbFetch(`exams?id=eq.${examId}`),
@@ -3184,123 +3717,219 @@
     const prefix = target === "teacher" ? "" : "admin-";
     const panel = document.getElementById(`${prefix}submissions-panel`);
     panel.classList.remove("hidden");
-    document.getElementById(`${prefix}selected-exam-heading`).innerText = `کارنامه و نتایج: ${exam.title}`;
+    document.getElementById(`${prefix}selected-exam-heading`).innerText = `کارنامه و نتایج: ${toLatinDigits(exam.title)}`;
     document.getElementById(`${prefix}selected-exam-count`).innerText = `تعداد شرکت‌کنندگان: ${submissions.length} نفر`;
 
-    const manualQuestions = (questions || []).filter(q => ["descriptive", "voice", "image"].includes(q.type));
     const wrapper = document.getElementById(`${prefix}submissions-table-wrapper`);
 
     if (submissions.length === 0) {
-      wrapper.innerHTML = `<div style="font-size:13px; color:#64748b;">هنوز دانش‌آموزی پاسخ ثبت نکرده است.</div>`;
+      wrapper.innerHTML = `<div style="font-size:13px; color:var(--text-muted);">هنوز دانش‌آموزی پاسخ ثبت نکرده است.</div>`;
       return;
     }
 
-    wrapper.innerHTML = `
-      <table>
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>نام دانش‌آموز</th>
-            <th>کد</th>
-            <th>تستی و صحیح‌غلط</th>
-            <th>تشریحی و سایر</th>
-            <th>نمره کل (کارنامه)</th>
-            ${manualQuestions.length > 0 ? `<th>پاسخ‌های تشریحی / ویس / تصویر</th>` : ""}
-            <th>بازخورد</th>
-            <th>حذف</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${submissions.map((sub, idx) => {
-            const maxManual = Math.round(((Number(sub.max_total_score) || 0) - (Number(sub.max_auto_score) || 0)) * 100) / 100;
-            const hasManualScore = sub.manual_score !== null && sub.manual_score !== undefined;
-            const hasFinalScore = sub.final_score !== null && sub.final_score !== undefined;
+    // رندر ردیف‌های یک‌خطی و مرتب (بدون جدول اسکرول‌دار و بدون ستون‌های باریک در موبایل)
+    wrapper.innerHTML = submissions.map((sub, idx) => {
+      const maxTot = Number(sub.max_total_score) || 0;
+      const maxAuto = Number(sub.max_auto_score) || 0;
+      const maxManual = Math.round((maxTot - maxAuto) * 100) / 100;
+      const hasManualScore = sub.manual_score !== null && sub.manual_score !== undefined;
+      const hasFinalScore = sub.final_score !== null && sub.final_score !== undefined;
 
-            let manualCellHtml = "";
-            if (maxManual === 0) {
-              manualCellHtml = `<span style="color:#64748b; font-size:12px;">ندارد (0)</span>`;
-            } else if (hasManualScore) {
-              manualCellHtml = `<strong>${sub.manual_score}</strong> از ${maxManual} <button type="button" onclick="editSingleStudentScore('${sub.id}', '${target}')" class="btn-outline" style="padding:2px 6px; font-size:11px; margin-right:4px;" title="ویرایش نمره تشریحی">✏️</button>`;
-            } else {
-              manualCellHtml = `<span class="badge badge-amber">در انتظار تصحیح</span> <button type="button" onclick="editSingleStudentScore('${sub.id}', '${target}')" class="btn-outline" style="padding:2px 6px; font-size:11px; margin-right:4px;" title="ثبت دستی نمره تشریحی">ثبت دستی</button>`;
-            }
+      let statusBadge = "";
+      if (sub.is_suspended) {
+        statusBadge = `<span class="badge badge-amber">⏸ معلق</span>`;
+      } else if (hasFinalScore || maxManual === 0) {
+        const finalVal = hasFinalScore ? toLatinDigits(sub.final_score) : toLatinDigits(sub.auto_score);
+        statusBadge = `<span class="badge badge-teal" style="font-size:12.5px;">نمره کل: ${finalVal} از ${maxTot}</span>`;
+      } else {
+        statusBadge = `<span class="badge badge-amber">تستی: ${toLatinDigits(sub.auto_score)} از ${maxAuto} | در انتظار تصحیح</span>`;
+      }
 
-            let finalCellHtml = "";
-            if (hasFinalScore) {
-              finalCellHtml = `<span class="badge badge-green" style="font-size:13px;">${sub.final_score} از ${sub.max_total_score}</span>`;
-            } else if (maxManual === 0) {
-              finalCellHtml = `<span class="badge badge-green" style="font-size:13px;">${sub.auto_score} از ${sub.max_total_score}</span>`;
-            } else {
-              finalCellHtml = `<span style="color:#64748b; font-weight:bold;">${sub.auto_score} + ؟ از ${sub.max_total_score}</span>`;
-            }
+      const fbPreview = sub.teacher_feedback
+        ? `<div style="font-size:11.5px; color:var(--text-muted); margin-top:3px;">💬 ${escapeHtml(sub.teacher_feedback.length > 65 ? sub.teacher_feedback.slice(0, 65) + "..." : sub.teacher_feedback)}</div>`
+        : "";
 
-            const answersDetailsHtml = manualQuestions.map((mq, i) => {
-              const val = (sub.answers || {})[mq.id] || "";
-              const tag = mq.type === "voice" ? "ویس" : mq.type === "image" ? "تصویر" : "تشریحی";
-              if (!val) return `<div class="ans-snippet"><b>${tag} ${i + 1}:</b> بدون پاسخ</div>`;
-              if (val.startsWith("[")) return `<div class="ans-snippet" style="color:#64748b;"><b>${tag} ${i + 1}:</b> ${escapeHtml(val)}</div>`;
-              if (mq.type === "voice") {
-                return `<div class="ans-snippet"><b>${tag} ${i + 1}:</b><br><audio controls src="${escapeHtml(val)}" style="height:30px; width:190px; margin-top:4px;"></audio></div>`;
-              }
-              if (mq.type === "image") {
-                return `<div class="ans-snippet"><b>${tag} ${i + 1}:</b><br><a href="${escapeHtml(val)}" target="_blank"><img src="${escapeHtml(val)}" style="max-height:65px; border-radius:6px; border:1px solid #cbd5e1; margin-top:4px;" /></a></div>`;
-              }
-              return `<div class="ans-snippet"><b>${tag} ${i + 1}:</b> ${escapeHtml(val)}</div>`;
-            }).join("");
-
-            return `
-              <tr>
-                <td>${idx + 1}</td>
-                <td><strong>${escapeHtml(sub.student_name)}</strong></td>
-                <td>${escapeHtml(sub.student_code)}</td>
-                <td style="color:#1e40af; font-weight:bold;">${sub.auto_score} از ${sub.max_auto_score}</td>
-                <td>${manualCellHtml}</td>
-                <td>${finalCellHtml}</td>
-                ${manualQuestions.length > 0 ? `<td>${answersDetailsHtml}</td>` : ""}
-                <td style="font-size:12px; color:#475569; max-width:200px;">${escapeHtml(sub.teacher_feedback || "—")}</td>
-                <td><button type="button" onclick="deleteSingleSubmission('${sub.id}', '${escapeHtml(sub.student_name)}', '${target}')" class="btn-danger" title="حذف از کارنامه">🗑️</button></td>
-              </tr>
-            `;
-          }).join("")}
-        </tbody>
-      </table>
-    `;
+      return `
+        <div class="sub-row-card ${sub.is_suspended ? 'suspended' : ''}">
+          <div style="flex:1; min-width:200px;">
+            <div class="flex-gap">
+              <span style="font-size:12px; color:var(--text-muted); font-weight:700;">${idx + 1}.</span>
+              <strong style="font-size:14px;">${escapeHtml(sub.student_name)}</strong>
+              <span class="badge ltr">${escapeHtml(sub.student_code)}</span>
+            </div>
+            ${fbPreview}
+          </div>
+          <div class="flex-gap">
+            ${statusBadge}
+            <button type="button" onclick="openSubmissionModal('${sub.id}', '${target}')" class="btn-outline">مشاهده و ویرایش</button>
+          </div>
+        </div>
+      `;
+    }).join("");
   }
 
-  async function editSingleStudentScore(subId, target) {
+  function openSubmissionModal(subId, target) {
     const pack = target === "teacher" ? teacherManageData : adminManageData;
     const sub = pack.submissions.find(s => s.id === subId);
     if (!sub) return;
 
-    const maxManual = Math.round(((Number(sub.max_total_score) || 0) - (Number(sub.max_auto_score) || 0)) * 100) / 100;
-    const currentManual = sub.manual_score !== null && sub.manual_score !== undefined ? sub.manual_score : "";
+    modalContext = { subId, target };
 
-    const rawScore = prompt(
-      `نمره بخش «تشریحی و سایر» را برای ${sub.student_name} وارد کنید (سقف: ${maxManual} نمره):`,
-      currentManual
-    );
-    if (rawScore === null) return;
+    document.getElementById("modal-stu-name").innerText = sub.student_name;
+    document.getElementById("modal-stu-code").innerText = `کد: ${toLatinDigits(sub.student_code)}`;
 
-    const parsedManual = parseFloat(toEnglishDigits(rawScore));
-    if (isNaN(parsedManual) || parsedManual < 0) {
-      alert("لطفاً یک عدد معتبر وارد کنید.");
-      return;
+    const maxTot = Number(sub.max_total_score) || 0;
+    const maxAuto = Number(sub.max_auto_score) || 0;
+    const maxManual = Math.round((maxTot - maxAuto) * 100) / 100;
+
+    document.getElementById("modal-auto-score-info").innerHTML = `نمره بخش تستی و صحیح‌غلط: <strong>${toLatinDigits(sub.auto_score)} از ${maxAuto}</strong> | سقف کل آزمون: <strong>${maxTot} نمره</strong>`;
+
+    // نمایش پاسخ‌های تشریحی، ویسی و تصویری دانش‌آموز
+    const manualQuestions = (pack.questions || []).filter(q => ["descriptive", "voice", "image"].includes(q.type));
+    const ansSection = document.getElementById("modal-answers-section");
+
+    if (manualQuestions.length === 0) {
+      ansSection.innerHTML = `<div style="font-size:12.5px; color:var(--text-muted);">این آزمون سوال تشریحی، ویسی یا تصویری ندارد.</div>`;
+    } else {
+      ansSection.innerHTML = `<div style="font-size:12.5px; font-weight:700; margin-bottom:6px; color:var(--text-secondary);">پاسخ‌های دانش‌آموز به سوالات غیرتستی:</div>` +
+        manualQuestions.map((mq, i) => {
+          const val = (sub.answers || {})[mq.id] || "";
+          const tag = mq.type === "voice" ? "سوال ویسی" : mq.type === "image" ? "سوال تصویری" : "سوال تشریحی";
+          let contentHtml = "";
+          if (!val) {
+            contentHtml = `<span style="color:var(--text-muted);">بدون پاسخ</span>`;
+          } else if (val.startsWith("[")) {
+            contentHtml = `<span style="color:var(--text-muted);">${escapeHtml(val)}</span>`;
+          } else if (mq.type === "voice") {
+            contentHtml = `<audio controls src="${escapeHtml(val)}" style="width:100%; height:34px; margin-top:4px;"></audio>`;
+          } else if (mq.type === "image") {
+            contentHtml = `<a href="${escapeHtml(val)}" target="_blank"><img src="${escapeHtml(val)}" class="media-preview" style="max-height:180px;" /></a>`;
+          } else {
+            contentHtml = `<div style="color:var(--text-main); white-space:pre-wrap; margin-top:3px;">${escapeHtml(val)}</div>`;
+          }
+          return `
+            <div class="modal-ans-box">
+              <div style="font-weight:700; color:var(--primary-text); font-size:12px;">${tag} ${i + 1} (${toLatinDigits(mq.points)} نمره): ${escapeHtml(mq.question_text)}</div>
+              ${contentHtml}
+            </div>
+          `;
+        }).join("");
     }
 
-    const finalScore = Math.round(((Number(sub.auto_score) || 0) + parsedManual) * 100) / 100;
+    // تنظیم فیلد نمره تشریحی
+    const manualField = document.getElementById("modal-manual-score-field");
+    const manualInput = document.getElementById("modal-manual-score-input");
+    if (maxManual === 0) {
+      manualField.classList.add("hidden");
+      manualInput.value = "0";
+    } else {
+      manualField.classList.remove("hidden");
+      document.getElementById("modal-manual-score-label").innerText = `نمره بخش تشریحی و سایر (از ${maxManual} نمره):`;
+      manualInput.value = sub.manual_score !== null && sub.manual_score !== undefined ? toLatinDigits(sub.manual_score) : "";
+    }
+    updateModalFinalPreview();
+
+    // تنظیم بازخورد و تعلیق
+    document.getElementById("modal-feedback-input").value = toLatinDigits(sub.teacher_feedback || "");
+    document.getElementById("modal-suspend-checkbox").checked = Boolean(sub.is_suspended);
+
+    // دکمه حذف
+    document.getElementById("btn-modal-delete-sub").onclick = async () => {
+      if (!confirm(`آیا از حذف کامل پاسخ‌نامه «${sub.student_name}» مطمئن هستید؟`)) return;
+      try {
+        await sbFetch(`submissions?id=eq.${sub.id}`, { method: "DELETE" });
+        closeSubmissionModal();
+        await viewSubmissions(pack.exam.id, target);
+      } catch (e) {
+        alert("خطا در حذف پاسخ‌نامه: " + e.message);
+      }
+    };
+
+    document.getElementById("submission-detail-modal").classList.remove("hidden");
+  }
+
+  function updateModalFinalPreview() {
+    const { subId, target } = modalContext;
+    if (!subId || !target) return;
+    const pack = target === "teacher" ? teacherManageData : adminManageData;
+    const sub = pack.submissions.find(s => s.id === subId);
+    if (!sub) return;
+
+    const autoVal = Number(sub.auto_score) || 0;
+    const maxTot = Number(sub.max_total_score) || 0;
+    const rawManual = toLatinDigits(document.getElementById("modal-manual-score-input").value).trim();
+    const previewEl = document.getElementById("modal-final-preview");
+
+    if (rawManual === "") {
+      previewEl.innerText = `نمره کل فعلی: ${autoVal} + (در انتظار ثبت نمره تشریحی) از ${maxTot}`;
+    } else {
+      const mVal = parseFloat(rawManual) || 0;
+      const fVal = Math.round((autoVal + mVal) * 100) / 100;
+      previewEl.innerText = `نمره کل محاسبه‌شده در کارنامه: ${fVal} از ${maxTot}`;
+    }
+  }
+
+  function closeSubmissionModal() {
+    document.getElementById("submission-detail-modal").classList.add("hidden");
+    modalContext = { subId: null, target: null };
+  }
+
+  async function saveSubmissionModalChanges() {
+    const { subId, target } = modalContext;
+    if (!subId || !target) return;
+
+    const pack = target === "teacher" ? teacherManageData : adminManageData;
+    const sub = pack.submissions.find(s => s.id === subId);
+    if (!sub) return;
+
+    const maxTot = Number(sub.max_total_score) || 0;
+    const maxAuto = Number(sub.max_auto_score) || 0;
+    const maxManual = Math.round((maxTot - maxAuto) * 100) / 100;
+    const autoVal = Number(sub.auto_score) || 0;
+
+    const rawManual = toLatinDigits(document.getElementById("modal-manual-score-input").value).trim();
+    let manualVal = null;
+    let finalVal = null;
+
+    if (maxManual === 0) {
+      manualVal = 0;
+      finalVal = autoVal;
+    } else if (rawManual !== "") {
+      const parsed = parseFloat(rawManual);
+      if (isNaN(parsed) || parsed < 0) {
+        alert("لطفاً برای نمره تشریحی یک عدد معتبر وارد کنید.");
+        return;
+      }
+      manualVal = parsed;
+      finalVal = Math.round((autoVal + parsed) * 100) / 100;
+    }
+
+    const feedbackVal = toLatinDigits(document.getElementById("modal-feedback-input").value.trim());
+    const isSuspended = document.getElementById("modal-suspend-checkbox").checked;
+
+    const btn = document.getElementById("btn-modal-save");
+    btn.disabled = true;
+    btn.innerText = "در حال ذخیره...";
 
     try {
       await sbFetch(`submissions?id=eq.${subId}`, {
         method: "PATCH",
         headers: { "Prefer": "return=minimal" },
         body: JSON.stringify({
-          manual_score: parsedManual,
-          final_score: finalScore
+          manual_score: manualVal,
+          final_score: finalVal,
+          teacher_feedback: feedbackVal || null,
+          is_suspended: isSuspended
         })
       });
+
+      closeSubmissionModal();
       await viewSubmissions(pack.exam.id, target);
     } catch (e) {
-      alert("خطا در ذخیره نمره: " + e.message);
+      alert("خطا در ذخیره تغییرات: " + e.message);
+    } finally {
+      btn.disabled = false;
+      btn.innerText = "✓ ذخیره تغییرات کارنامه";
     }
   }
 
@@ -3323,7 +3952,7 @@
       if (cells.length === 0) continue;
 
       const extractNum = (txt) => {
-        const m = toEnglishDigits(txt || "").match(/(\d+(?:\.\d+)?)/);
+        const m = toLatinDigits(txt || "").match(/(\d+(?:\.\d+)?)/);
         return m ? parseFloat(m[1]) : null;
       };
 
@@ -3392,10 +4021,10 @@
         if (!sub) return;
 
         let manualVal = entry.manual_score !== undefined && entry.manual_score !== null
-          ? parseFloat(toEnglishDigits(entry.manual_score))
+          ? parseFloat(toLatinDigits(entry.manual_score))
           : null;
         let finalVal = entry.final_score !== undefined && entry.final_score !== null
-          ? parseFloat(toEnglishDigits(entry.final_score))
+          ? parseFloat(toLatinDigits(entry.final_score))
           : null;
 
         const autoVal = Number(sub.auto_score) || 0;
@@ -3409,7 +4038,7 @@
         if (manualVal === null || isNaN(manualVal)) return;
 
         matchedCount++;
-        const feedbackStr = String(entry.feedback || "").trim();
+        const feedbackStr = toLatinDigits(String(entry.feedback || "").trim());
 
         updatePromises.push(sbFetch(`submissions?id=eq.${sub.id}`, {
           method: "PATCH",
@@ -3436,7 +4065,7 @@
       alert("خطا در ذخیره نمرات: " + e.message);
     } finally {
       btn.disabled = false;
-      btn.innerText = "✓ اعمال و ذخیره نمرات در کارنامه";
+      btn.innerText = "✓ اعمال و ذخیره نمرات";
     }
   }
 
@@ -3448,10 +4077,10 @@
     const manualQuestions = questions.filter(q => ["descriptive", "voice", "image"].includes(q.type));
 
     let text = `لطفاً پاسخ‌های تشریحی دانش‌آموزان زیر را بر اساس «پاسخ نمونه و بارم» هر سوال به صورت مفهومی تصحیح کن، نمره تشریحی را با نمره تستی/صحیح‌غلط جمع بزن و در خروجی خود حتماً این دو بخش را ارائه بده:\n`;
-    text += `۱) یک جدول کامل و مرتب قابل کپی در اکسل (شامل نام، کد دانش‌آموزی، نمره تستی، نمره تشریحی، نمره کل از ${submissions[0].max_total_score} و بازخورد کوتاه).\n`;
-    text += `۲) در انتهای پاسخ خود، یک بلوک کد JSON دقیقاً با فرمت زیر قرار بده تا با یک کلیک در کارنامه سامانه آزمون ثبت شود:\n`;
+    text += `1) یک جدول کامل و مرتب قابل کپی در اکسل (شامل نام، کد دانش‌آموزی، نمره تستی، نمره تشریحی، نمره کل از ${toLatinDigits(submissions[0].max_total_score)} و بازخورد کوتاه).\n`;
+    text += `2) در انتهای پاسخ خود، یک بلوک کد JSON دقیقاً با فرمت زیر قرار بده تا با یک کلیک در کارنامه سامانه آزمون ثبت شود:\n`;
     text += "```json\n[\n  {\"code\": \"کد دانش‌آموزی\", \"name\": \"نام دانش‌آموز\", \"manual_score\": 10, \"final_score\": 16, \"feedback\": \"بازخورد کوتاه\"}\n]\n```\n\n";
-    text += `=== عنوان آزمون: ${exam.title} ===\n`;
+    text += `=== عنوان آزمون: ${toLatinDigits(exam.title)} ===\n`;
 
     if (manualQuestions.length === 0) {
       text += `(این آزمون سوال تشریحی ندارد)\n\n`;
@@ -3459,24 +4088,24 @@
       text += `=== سوالات تشریحی و معیار تصحیح دبیر ===\n`;
       manualQuestions.forEach((q, idx) => {
         const tag = q.type === "voice" ? "ویسی" : q.type === "image" ? "تصویری" : "تشریحی";
-        text += `سوال ${tag} ${idx + 1} (بارم: ${q.points} نمره): ${q.question_text}\n`;
-        text += `پاسخ نمونه دبیر: ${q.correct_answer || "تعیین نشده"}\n\n`;
+        text += `سوال ${tag} ${idx + 1} (بارم: ${toLatinDigits(q.points)} نمره): ${toLatinDigits(q.question_text)}\n`;
+        text += `پاسخ نمونه دبیر: ${toLatinDigits(q.correct_answer || "تعیین نشده")}\n\n`;
       });
     }
 
     text += `=== پاسخ‌های دانش‌آموزان (${submissions.length} نفر) ===\n`;
     submissions.forEach((sub, idx) => {
-      text += `${idx + 1}. نام: ${sub.student_name} | کد: ${sub.student_code} | نمره بخش تستی/صحیح‌غلط: ${sub.auto_score} از ${sub.max_auto_score}\n`;
+      text += `${idx + 1}. نام: ${sub.student_name} | کد: ${toLatinDigits(sub.student_code)} | نمره بخش تستی/صحیح‌غلط: ${toLatinDigits(sub.auto_score)} از ${toLatinDigits(sub.max_auto_score)}\n`;
       manualQuestions.forEach((q, qIdx) => {
         const tag = q.type === "voice" ? "لینک فایل ویس" : q.type === "image" ? "لینک فایل تصویر" : "پاسخ تشریحی";
-        const ans = ((sub.answers || {})[q.id] || "بدون پاسخ").replace(/\n/g, " ");
+        const ans = toLatinDigits((sub.answers || {})[q.id] || "بدون پاسخ").replace(/\n/g, " ");
         text += `   - ${tag} ${qIdx + 1}: ${ans}\n`;
       });
       text += `\n`;
     });
 
     navigator.clipboard.writeText(text);
-    alert("پاسخ‌ها و دستورالعمل صدور کارنامه کپی شد! در جمینای Paste کنید و پس از دریافت نتیجه، خروجی را از دکمه «ثبت نمرات نهایی در کارنامه» وارد کنید.");
+    alert("پاسخ‌ها و دستورالعمل صدور کارنامه کپی شد! در جمینای Paste کنید و پس از دریافت نتیجه، خروجی را از دکمه «ثبت نمرات نهایی» وارد کنید.");
   }
 
   function exportCSV(target) {
@@ -3489,6 +4118,7 @@
     const headers = [
       "نام دانش‌آموز",
       "کد دانش‌آموزی",
+      "وضعیت",
       "نمره تستی/صحیح‌غلط",
       "سقف تستی",
       "نمره تشریحی/سایر",
@@ -3500,18 +4130,19 @@
     csv += headers.join(",") + "\n";
 
     submissions.forEach(sub => {
-      const mScore = sub.manual_score !== null && sub.manual_score !== undefined ? sub.manual_score : "";
-      const fScore = sub.final_score !== null && sub.final_score !== undefined ? sub.final_score : "";
+      const mScore = sub.manual_score !== null && sub.manual_score !== undefined ? toLatinDigits(sub.manual_score) : "";
+      const fScore = sub.final_score !== null && sub.final_score !== undefined ? toLatinDigits(sub.final_score) : "";
       const row = [
         `"${sub.student_name.replace(/"/g, '""')}"`,
-        `"${sub.student_code}"`,
-        sub.auto_score,
-        sub.max_auto_score,
+        `"${toLatinDigits(sub.student_code)}"`,
+        sub.is_suspended ? "معلق" : "عادی",
+        toLatinDigits(sub.auto_score),
+        toLatinDigits(sub.max_auto_score),
         mScore,
         fScore,
-        sub.max_total_score,
-        `"${(sub.teacher_feedback || "").replace(/"/g, '""').replace(/\n/g, ' ')}"`,
-        ...manualQuestions.map(q => `"${((sub.answers || {})[q.id] || "").replace(/"/g, '""').replace(/\n/g, ' ')}"`)
+        toLatinDigits(sub.max_total_score),
+        `"${toLatinDigits(sub.teacher_feedback || "").replace(/"/g, '""').replace(/\n/g, ' ')}"`,
+        ...manualQuestions.map(q => `"${toLatinDigits((sub.answers || {})[q.id] || "").replace(/"/g, '""').replace(/\n/g, ' ')}"`)
       ];
       csv += row.join(",") + "\n";
     });
@@ -3524,7 +4155,7 @@
     a.click();
   }
 
-  // ==================== ۳. منطق پنل مدیریت کل + محدوده زمانی معلم ====================
+  // ==================== 3. منطق پنل مدیریت کل ====================
   function loginSuperAdmin() {
     const pass = document.getElementById("admin-pass-input").value;
     if (pass !== MASTER_ADMIN_PASSWORD) {
@@ -3569,7 +4200,7 @@
       document.getElementById("stat-exams-count").innerText = adminAllExams.length;
       document.getElementById("stat-subs-count").innerText = (subs || []).length;
 
-      renderAdminTeachersTable();
+      renderAdminTeachersList();
       renderAdminExamsList(null);
     } catch (e) {
       alert("خطا در بارگذاری اطلاعات مدیریت کل: " + e.message);
@@ -3580,7 +4211,7 @@
     const name = document.getElementById("admin-new-t-name").value.trim();
     const subject = document.getElementById("admin-new-t-subject").value.trim();
     const code = normalizeFa(document.getElementById("admin-new-t-code").value);
-    const expiresDateShamsi = toEnglishDigits(document.getElementById("admin-new-t-expires").value).trim();
+    const expiresDateShamsi = toLatinDigits(document.getElementById("admin-new-t-expires").value).trim();
 
     if (!name || !code) {
       alert("نام دبیر و کد ورود اختصاصی الزامی است.");
@@ -3624,14 +4255,14 @@
     const teacher = adminAllTeachers.find(t => t.id === teacherId);
     if (!teacher) return;
 
-    const currentVal = teacher.expires_date_shamsi || "";
+    const currentVal = toLatinDigits(teacher.expires_date_shamsi || "");
     const input = prompt(
       `تعیین یا تمدید تاریخ پایان اعتبار برای «${teacher.name}» (فرمت شمسی مثل 1406/03/31).\nاگر می‌خواهید دسترسی نامحدود باشد، کادر را خالی بگذارید و OK بزنید:`,
       currentVal
     );
     if (input === null) return;
 
-    const cleanDate = toEnglishDigits(input).trim();
+    const cleanDate = toLatinDigits(input).trim();
     let expiresAtIso = null;
 
     if (cleanDate) {
@@ -3666,67 +4297,55 @@
   function renderAdminTeachersTable() {
     const container = document.getElementById("admin-teachers-list");
     if (adminAllTeachers.length === 0) {
-      container.innerHTML = `<div style="font-size:13px; color:#64748b;">هنوز دبیری تعریف نشده است. از فرم بالا اولین دبیر را اضافه کنید.</div>`;
+      container.innerHTML = `<div style="font-size:13px; color:var(--text-muted);">هنوز دبیری تعریف نشده است.</div>`;
       return;
     }
 
-    container.innerHTML = `
-      <table>
-        <thead>
-          <tr>
-            <th>نام دبیر</th>
-            <th>درس</th>
-            <th>کد ورود</th>
-            <th>محدوده زمانی</th>
-            <th>تعداد آزمون</th>
-            <th>وضعیت</th>
-            <th>عملیات مدیریت</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${adminAllTeachers.map(t => {
-            const examCount = adminAllExams.filter(ex => ex.teacher_id === t.id).length;
-            const expired = isTeacherExpired(t);
-            let statusBadge = `<span class="badge badge-green">فعال</span>`;
-            if (expired) {
-              statusBadge = `<span class="badge badge-red">معلق (پایان مهلت)</span>`;
-            } else if (!t.is_active) {
-              statusBadge = `<span class="badge badge-red">معلق دستی</span>`;
-            }
+    // چیدمان کارتی ریسپانسیو به جای جدول فشرده در موبایل
+    container.innerHTML = adminAllTeachers.map(t => {
+      const examCount = adminAllExams.filter(ex => ex.teacher_id === t.id).length;
+      const expired = isTeacherExpired(t);
+      let statusBadge = `<span class="badge badge-green">فعال</span>`;
+      if (expired) {
+        statusBadge = `<span class="badge badge-red">معلق (پایان مهلت)</span>`;
+      } else if (!t.is_active) {
+        statusBadge = `<span class="badge badge-red">معلق دستی</span>`;
+      }
 
-            const expiryLabel = t.expires_date_shamsi
-              ? `<span class="badge ${expired ? 'badge-red' : 'badge-amber'} ltr">تا ${escapeHtml(t.expires_date_shamsi)}</span>`
-              : `<span class="badge">نامحدود</span>`;
+      const expiryLabel = t.expires_date_shamsi
+        ? `<span class="badge ${expired ? 'badge-red' : 'badge-amber'} ltr">تا ${escapeHtml(t.expires_date_shamsi)}</span>`
+        : `<span class="badge">نامحدود</span>`;
 
-            return `
-              <tr>
-                <td><strong>${escapeHtml(t.name)}</strong></td>
-                <td>${escapeHtml(t.subject || "—")}</td>
-                <td><span class="badge badge-blue ltr">${escapeHtml(t.access_code)}</span></td>
-                <td>${expiryLabel}</td>
-                <td>${examCount} آزمون</td>
-                <td>${statusBadge}</td>
-                <td>
-                  <div class="flex-gap">
-                    <button onclick="navigator.clipboard.writeText('${escapeHtml(t.access_code)}'); alert('کد ورود دبیر کپی شد')" class="btn-outline">کپی کد</button>
-                    <button onclick="editTeacherExpiry('${t.id}')" class="btn-teal">تمدید / تاریخ انقضا</button>
-                    <button onclick="renderAdminExamsList('${t.id}')" class="btn-tab-idle" style="padding:5px 10px; font-size:12px;">بررسی آزمون‌ها</button>
-                    <button onclick="toggleTeacherSuspend('${t.id}', ${!t.is_active})" class="btn-warning">${t.is_active && !expired ? 'تعلیق' : 'رفع تعلیق'}</button>
-                    <button onclick="deleteTeacherAccount('${t.id}', '${escapeHtml(t.name)}')" class="btn-danger">حذف</button>
-                  </div>
-                </td>
-              </tr>
-            `;
-          }).join("")}
-        </tbody>
-      </table>
-    `;
+      return `
+        <div class="teacher-admin-card">
+          <div class="flex-between" style="margin-bottom:8px;">
+            <div class="flex-gap">
+              <strong style="font-size:14.5px;">${escapeHtml(t.name)}</strong>
+              ${t.subject ? `<span class="badge badge-teal">${escapeHtml(t.subject)}</span>` : ""}
+              ${statusBadge}
+            </div>
+            <div class="flex-gap" style="font-size:12px;">
+              <span>کد ورود: <strong class="badge badge-teal ltr">${escapeHtml(t.access_code)}</strong></span>
+              <span>اعتبار: ${expiryLabel}</span>
+              <span class="badge">${examCount} آزمون</span>
+            </div>
+          </div>
+          <div class="flex-gap">
+            <button onclick="navigator.clipboard.writeText('${escapeHtml(t.access_code)}'); alert('کد ورود دبیر کپی شد')" class="btn-outline">کپی کد</button>
+            <button onclick="editTeacherExpiry('${t.id}')" class="btn-teal-soft">تمدید / تاریخ انقضا</button>
+            <button onclick="renderAdminExamsList('${t.id}')" class="btn-outline">بررسی آزمون‌ها</button>
+            <button onclick="toggleTeacherSuspend('${t.id}', ${!t.is_active})" class="btn-warning">${t.is_active && !expired ? 'تعلیق' : 'رفع تعلیق'}</button>
+            <button onclick="deleteTeacherAccount('${t.id}', '${escapeHtml(t.name)}')" class="btn-danger">حذف</button>
+          </div>
+        </div>
+      `;
+    }).join("");
   }
 
   async function toggleTeacherSuspend(teacherId, newStatus) {
     const teacher = adminAllTeachers.find(t => t.id === teacherId);
     if (newStatus && teacher && isTeacherExpired(teacher)) {
-      if (confirm(`مهلت این دبیر در تاریخ ${teacher.expires_date_shamsi} به پایان رسیده است. آیا مایلید تاریخ انقضای جدیدی برای تمدید وارد کنید؟`)) {
+      if (confirm(`مهلت این دبیر در تاریخ ${toLatinDigits(teacher.expires_date_shamsi)} به پایان رسیده است. آیا مایلید تاریخ انقضای جدیدی برای تمدید وارد کنید؟`)) {
         await editTeacherExpiry(teacherId);
         return;
       }
@@ -3762,24 +4381,24 @@
     }
 
     if (list.length === 0) {
-      container.innerHTML = `<div style="font-size:13px; color:#64748b;">آزمونی یافت نشد.</div>`;
+      container.innerHTML = `<div style="font-size:13px; color:var(--text-muted);">آزمونی یافت نشد.</div>`;
       return;
     }
 
     container.innerHTML = list.map(ex => {
       const owner = adminAllTeachers.find(t => t.id === ex.teacher_id);
-      const ownerName = owner ? owner.name : "بدون دبیر (آزمون قبلی)";
+      const ownerName = owner ? owner.name : "بدون دبیر";
       return `
         <div class="exam-row">
-          <div>
+          <div class="flex-gap">
             <strong>${escapeHtml(ex.title)}</strong>
-            <span class="badge badge-blue" style="margin-right:6px;">دبیر: ${escapeHtml(ownerName)}</span>
-            <span class="badge ${ex.is_active ? 'badge-green' : 'badge-red'}" style="margin-right:4px;">${ex.is_active ? 'فعال' : 'بسته'}</span>
+            <span class="badge badge-teal">دبیر: ${escapeHtml(ownerName)}</span>
+            <span class="badge ${ex.is_active ? 'badge-green' : 'badge-red'}">${ex.is_active ? 'فعال' : 'بسته'}</span>
           </div>
           <div class="flex-gap">
+            <button onclick="viewSubmissions('${ex.id}', 'admin')" class="btn-primary" style="width:auto; padding:6px 13px; font-size:12px;">کارنامه و پاسخ‌ها</button>
             <button onclick="toggleExamStatus('${ex.id}', ${!ex.is_active}, 'admin')" class="btn-outline">${ex.is_active ? 'بستن' : 'فعال‌سازی'}</button>
-            <button onclick="viewSubmissions('${ex.id}', 'admin')" class="btn-tab-idle" style="padding:6px 12px; font-size:12px;">کارنامه و پاسخ‌ها</button>
-            <button onclick="deleteExam('${ex.id}', 'admin')" class="btn-danger">حذف آزمون</button>
+            <button onclick="deleteExam('${ex.id}', 'admin')" class="btn-danger">حذف</button>
           </div>
         </div>
       `;
